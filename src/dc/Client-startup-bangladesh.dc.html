@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Startup Bangladesh — the mekanik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+body:has(.site[data-theme="dark"]){background:#0B0B0C}
+.site{--bg:#FFFFFF;--ink:#111111;--muted:#6B6B6B;--body2:#3F3F46;--rule:#E6E6E6;--accent:#0062FF;--ph:#F2F3F6;--ph-ink:#7A7A85;--card:#FAFAFB;transition:background-color .3s ease,color .3s ease}
+.site[data-theme="dark"]{--bg:#0B0B0C;--ink:#F2F2F2;--muted:#9A9AA3;--body2:#C4C4CB;--rule:#26262A;--accent:#5AA9FF;--ph:#17171A;--ph-ink:#8A8A94;--card:#121215}
+a{color:inherit}a:hover{color:var(--accent)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.label{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.h2{margin:0;font-size:clamp(32px,3.6vw,54px);font-weight:600;line-height:1;letter-spacing:-0.05em}
+.p{margin:0;font-size:18px;line-height:1.6;letter-spacing:-0.01em;color:var(--body2)}
+.p strong{color:var(--ink)}
+.ph{position:relative;background:var(--ph);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ph-ink);font-size:13px;line-height:1.4;padding:16px;box-sizing:border-box}
+.chap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:28px;padding:104px 0 0}
+.chap-head{grid-column:1 / span 4}
+.chap-body{grid-column:6 / -1;display:flex;flex-direction:column;gap:18px}
+.num{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+.kicker{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.k-problem{background:#FFE9E7;color:#B42318}
+.k-fix{background:#E6EFFF;color:#0047B8}
+.site[data-theme="dark"] .k-problem{background:#3A1512;color:#FF9A8F}
+.site[data-theme="dark"] .k-fix{background:#0F2447;color:#9CC4FF}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rule);font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+a.chip:hover{border-color:var(--accent);color:var(--accent)}
+.theme{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--rule);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.theme:hover{border-color:var(--accent);color:var(--accent)}
+.nav a{text-decoration:none;font-size:15px;font-weight:500;letter-spacing:-0.01em;padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover{border-bottom-color:var(--accent)}
+.toc a{text-decoration:none;display:flex;gap:10px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule);font-size:15px;font-weight:500}
+.tab{font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer}
+.box{border:1px solid var(--rule);border-radius:14px;padding:22px;box-sizing:border-box;background:var(--card)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;padding:9px 0;border-top:1px solid var(--rule)}
+.check:first-child{border-top:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 18px 34px minmax(0,1.1fr);align-items:center;gap:10px;padding:7px 8px;border-radius:10px;font-size:13px}
+.row.hit{background:var(--accent);color:#FFFFFF}
+.row.hit .muted{color:rgba(255,255,255,.8)}
+.muted{color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.node{min-height:84px;border-radius:12px;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;font-weight:600;letter-spacing:-0.02em}
+.node small{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.node.auto{background:var(--accent);color:#FFFFFF}
+.node.human{border:1.5px solid var(--rule);color:var(--ink)}
+.bar{height:44px;border-radius:8px;display:flex;align-items:center;padding:0 14px;box-sizing:border-box;font-size:14px;font-weight:600;white-space:nowrap}
+.try{display:flex;flex-direction:column;gap:12px;flex:none}
+.try .imgs{display:flex;gap:12px;height:300px}
+.try .imgs img{height:300px;width:auto;display:block}
+.next:hover{background:#004FD1 !important;color:#FFFFFF !important}
+@media (max-width:900px){
+.chap-head,.chap-body{grid-column:1 / -1 !important}
+.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hide-m{display:none !important}
+.top{flex-direction:column;align-items:flex-start !important}
+.stack > *{grid-column:1 / -1 !important}
+.stack{grid-template-columns:minmax(0,1fr) !important}
+.try{flex:1 1 100%}
+.try .imgs{height:auto}
+.try .imgs img{height:auto;width:100%;max-width:100%;min-width:0}
+}
+.site[data-theme="dark"] .logo-adapt{filter:invert(1) hue-rotate(180deg)}
+</style>
+</helmet>
+<div class="site" data-theme="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; min-height: 100vh;">
+
+  <!-- TOP BAR (shared) -->
+  <header class="top" style="display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 18px 28px; border-bottom: 1px solid var(--rule);">
+    <a href="Home-alt.dc.html" style="text-decoration: none; display: flex; align-items: baseline; gap: 12px;">
+      <span style="font-weight: 600; font-size: 24px; letter-spacing: -0.045em;">the mekanik</span>
+      <span class="hide-m" style="font-size: 13px; color: var(--muted);">a person in progress</span>
+    </a>
+    <nav aria-label="Main" class="nav" style="display: flex; gap: 28px; flex-wrap: wrap; align-items: center;">
+      <a href="Home-alt.dc.html">Desk</a>
+      <a href="Home-alt.dc.html#desk">Work</a>
+      <a href="Where-ive-worked.dc.html" aria-current="page" style="border-bottom-color: var(--accent);">Where I’ve worked</a>
+      <a href="Off-the-clock.dc.html">Off the clock</a>
+      <button type="button" class="theme" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path></svg></sc-if>
+      </button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- HERO -->
+    <section aria-label="Introduction" style="padding: 28px 0 0;">
+      <nav aria-label="Breadcrumb" style="font-size: 13px; color: var(--muted); display: flex; gap: 8px;"><a href="Where-ive-worked.dc.html" style="text-decoration: none;">Where I’ve worked</a><span aria-hidden="true">/</span><span style="color: var(--ink);">Startup Bangladesh</span></nav>
+      <div class="stack" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; align-items: end; padding: 56px 0 40px;">
+        <div style="grid-column: 1 / span 8; display: flex; flex-direction: column; gap: 24px;">
+          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <span role="img" aria-label="Startup Bangladesh Limited logo" style="display: flex; align-items: center; gap: 10px;"><img src="/_blob/f4e1a1e821d7afd1bc5ad89bd9794323" alt="" style="height: 48px; width: auto; display: block;"><img src="/_blob/80f8a8a24347defa5bac1fbebb07dcb6" alt="" class="logo-adapt" style="height: 40px; width: auto; display: block;"></span>
+            <p class="label">Internship · Sep – Dec 2026</p>
+          </div>
+          <h1 style="margin: 0; font-size: clamp(56px, 8.4vw, 132px); font-weight: 600; line-height: .86; letter-spacing: -0.065em;">Startup<br>Bangladesh</h1>
+          <p style="margin: 0; max-width: 760px; font-size: clamp(20px, 2vw, 27px); line-height: 1.3; letter-spacing: -0.03em;">I ran the day-to-day social media for a government-backed venture capital company. I <span style="color: var(--accent);">replaced its template-based posts with a design system</span> and <span style="color: var(--accent);">automated the daily search for startup news</span>.</p>
+        </div>
+        <dl style="grid-column: 9 / -1; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; font-size: 14px;">
+          <div><dt style="color: var(--muted); margin-bottom: 4px;">Role</dt><dd style="margin: 0; font-weight: 600;">Digital Marketing &amp; Communications Intern</dd></div>
+          <div><dt style="color: var(--muted); margin-bottom: 4px;">When</dt><dd style="margin: 0; font-weight: 600;">Sep – Dec 2026</dd></div>
+          <div><dt style="color: var(--muted); margin-bottom: 4px;">Team</dt><dd style="margin: 0; font-weight: 600;">Impact &amp; Ecosystem</dd></div>
+          <div><dt style="color: var(--muted); margin-bottom: 4px;">Channels</dt><dd style="margin: 0; font-weight: 600;">Facebook, LinkedIn, X</dd></div>
+          <div style="grid-column: 1 / -1;"><dt style="color: var(--muted); margin-bottom: 8px;">Tools</dt><dd style="margin: 0; display: flex; flex-wrap: wrap; gap: 6px;"><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Apify</span><span class="chip">Canva</span><span class="chip">Buffer</span><span class="chip">Google Sheets</span></dd></div>
+          <div style="grid-column: 1 / -1;"><dt style="color: var(--muted); margin-bottom: 8px;">Work types</dt><dd style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px;"><a class="chip" href="Work-branding.dc.html">Design &amp; Branding</a><a class="chip" href="Work-systems.dc.html#sbl">Systems</a><a class="chip" href="#fix-3">Campaigns</a></dd></div>
+        </dl>
+      </div>
+      <div aria-hidden="true" style="height: 6px; background: linear-gradient(90deg, #652D90 0%, #26A9E0 30%, #37B34A 52%, #FAAF40 76%, #EC1C24 100%);"></div>
+    </section>
+
+    <!-- AT A GLANCE -->
+    <section aria-label="At a glance" style="padding: 64px 0 0;">
+      <div class="stack" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--ink);">
+        <div style="padding: 22px 20px 0 0;"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1;">90+</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">posts in 10 weeks</p></div>
+        <div style="padding: 22px 20px 0; border-left: 1px solid var(--rule);"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1;">1.1M</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">views and impressions</p></div>
+        <div style="padding: 22px 20px 0; border-left: 1px solid var(--rule);"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1;">10,400</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">new followers on Facebook and LinkedIn</p></div>
+        <div style="padding: 22px 20px 0; border-left: 1px solid var(--rule);"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1; color: var(--accent);">~85%</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">less time finding daily news</p></div>
+        <div style="padding: 22px 0 0 20px; border-left: 1px solid var(--rule);"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1;">3 → 1</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">platforms, one publishing tool</p></div>
+      </div>
+      <p style="margin: 18px 0 0; font-size: 12px; color: var(--muted); max-width: 760px;">Views, impressions and followers cover the 10 weeks I ran the accounts. They show how the pages did in that time, not results caused by my work alone.</p>
+    </section>
+
+    <!-- CHAPTER INDEX -->
+    <nav aria-label="Chapters" class="toc stack" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 88px 0 0;">
+      <p class="label" style="grid-column: 1 / span 4; padding-top: 14px;">On this page</p>
+      <div class="stack" style="grid-column: 6 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px;">
+        <a href="#role"><span class="num">01</span>The role</a>
+        <a href="#problem-1"><span class="num">02</span>Problem: posts didn’t look like one brand</a>
+        <a href="#fix-1"><span class="num">03</span>Fix: a layout library built with Claude</a>
+        <a href="#problem-2"><span class="num">04</span>Problem: finding news took 30–40 min a day</a>
+        <a href="#fix-2"><span class="num">05</span>Fix: an automated news digest</a>
+        <a href="#fix-3"><span class="num">06</span>Fix: one tool to publish everywhere</a>
+      </div>
+    </nav>
+
+    <!-- 01 THE ROLE -->
+    <section id="role" class="chap">
+      <div class="chap-head"><p class="label">01 — The role</p><h2 class="h2" style="margin-top: 14px;">What I was hired to do.</h2></div>
+      <div class="chap-body">
+        <p class="p"><strong>Startup Bangladesh Limited (SBL)</strong> is a government-backed venture capital company. It invests in Bangladeshi startups, and its social pages share news about those startups and the wider startup scene.</p>
+        <p class="p">As the communications intern, my daily work was to:</p>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+          <li class="check"><span class="num">→</span><span style="font-size: 16px;">Find news about SBL’s portfolio startups and the ecosystem</span></li>
+          <li class="check"><span class="num">→</span><span style="font-size: 16px;">Write and design the posts</span></li>
+          <li class="check"><span class="num">→</span><span style="font-size: 16px;">Get them approved and publish them on Facebook, LinkedIn and X</span></li>
+          <li class="check"><span class="num">→</span><span style="font-size: 16px;">Stay in touch with founders for updates and photos</span></li>
+        </ul>
+        <p class="p">Two parts of that routine weren’t working. These are the problems I found and how I fixed them.</p>
+      </div>
+    </section>
+
+    <!-- 02 PROBLEM 1 -->
+    <section id="problem-1" class="chap">
+      <div class="chap-head"><span class="kicker k-problem">Problem 1</span><h2 class="h2" style="margin-top: 16px;">The posts didn’t look like one brand.</h2></div>
+      <div class="chap-body">
+        <p class="p"><strong>What existed:</strong> each post was built from a Canva template. Fonts, colours, layouts and logo placement changed from one post to the next, and every post was a square.</p>
+        <p class="p"><strong>Why it mattered:</strong> SBL talks to investors, ministries and founders. When every post looks different, the institution looks less organised than it is.</p>
+      </div>
+      <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 18px; padding-top: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <p style="margin: 0; font-size: 14px; color: var(--muted);">The same news, before and after my redesign:</p>
+          <div role="group" aria-label="Choose a before and after pair" style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <sc-for list="{{pairs}}" as="pr" hint-placeholder-count="3">
+              <button type="button" class="tab" onClick="{{pr.pick}}" aria-pressed="{{pr.on}}" style="{{pr.style}}">{{pr.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div class="stack" style="display: grid; grid-template-columns: minmax(0, 5fr) 56px minmax(0, 4fr); align-items: end; gap: 16px; max-width: 1000px;">
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+            <img src="{{pair.before}}" alt="{{pair.beforeAlt}}" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;">
+            <figcaption style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted);"><span style="font-weight: 600;">Before</span><span>Canva template · square</span></figcaption>
+          </figure>
+          <span class="hide-m" aria-hidden="true" style="align-self: center; text-align: center; font-size: 28px; color: var(--accent);">→</span>
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+            <img src="{{pair.after}}" alt="{{pair.afterAlt}}" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;">
+            <figcaption style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted);"><span style="font-weight: 600; color: var(--accent);">After</span><span>Layout library · 4:5</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 FIX 1 -->
+    <section id="fix-1" class="chap">
+      <div class="chap-head"><span class="kicker k-fix">Fix 1</span><h2 class="h2" style="margin-top: 16px;">A layout library, built with Claude.</h2></div>
+      <div class="chap-body">
+        <p class="p"><strong>First, a design direction.</strong> I moved SBL away from busy templates towards the look of a financial publication. I set rules every post would follow.</p>
+      </div>
+      <div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 20px; padding-top: 4px;">
+        <div class="box"><span class="num">Rule 1</span><p style="margin: 8px 0 0; font-size: 16px; font-weight: 600;">Minimal, editorial look</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--body2);">Information first, no decoration.</p></div>
+        <div class="box"><span class="num">Rule 2</span><p style="margin: 8px 0 0; font-size: 16px; font-weight: 600;">A strict grid</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--body2);">Everything aligns the same way.</p></div>
+        <div class="box"><span class="num">Rule 3</span><p style="margin: 8px 0 0; font-size: 16px; font-weight: 600;">Clear type hierarchy</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--body2);">Headline first, details second.</p></div>
+        <div class="box"><span class="num">Rule 4</span><p style="margin: 8px 0 0; font-size: 16px; font-weight: 600;">Fixed logo placement</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--body2);">SBL and ICT Division logos, same spot.</p></div>
+        <div class="box"><span class="num">Rule 5</span><p style="margin: 8px 0 0; font-size: 16px; font-weight: 600;">Taller 4:5 format</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--body2);">Takes up more of the feed.</p></div>
+      </div>
+
+      <div style="grid-column: 1 / -1; padding-top: 48px;"><p class="p" style="max-width: 760px;"><strong>Then, a way to make every post follow the rules.</strong> That took two attempts.</p></div>
+      <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+        <div class="try" style="max-width: 300px;">
+          <div class="imgs"><img src="/_blob/5816362944045a1a375f7ed7bd653286" alt="An old Canva template post about Pathao"></div>
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);">Starting point</span>
+          <span style="font-size: 19px; font-weight: 600; letter-spacing: -0.02em;">Canva templates</span>
+          <span style="font-size: 14px; line-height: 1.5; color: var(--body2);">What SBL used before I joined. Each post started from a different template.</span>
+        </div>
+        <div class="try" style="max-width: 492px;">
+          <div class="imgs"><img src="/_blob/cd51a6458b7065a84bc250a5887f67b6" alt="A ChatGPT-generated post about Arogga and BRAC Bank"><img src="/_blob/331820082c70b614fc499f52e34df480" alt="A ChatGPT-generated post about Fin.com's seed round"></div>
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);">My first attempt · ✕ Dropped</span>
+          <span style="font-size: 19px; font-weight: 600; letter-spacing: -0.02em;">Generating posts with ChatGPT</span>
+          <span style="font-size: 14px; line-height: 1.5; color: var(--body2);">I described the layout and ChatGPT drew the whole post. It looked better, but text came out wrong, spacing shifted and logos were redrawn inaccurately. I had to fix every post by hand in Canva.</span>
+        </div>
+        <div class="try" style="max-width: 300px;">
+          <div class="imgs"><img src="/_blob/9bec9add6bae4ab2a3a5f05ec753736e" alt="A layout-library post: ShareTrip receives an Award of Excellence from SriLankan Airlines" style="outline: 2px solid var(--accent); outline-offset: 4px;"></div>
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent);">What worked · ✓ Adopted</span>
+          <span style="font-size: 19px; font-weight: 600; letter-spacing: -0.02em;">Coded layouts, made with Claude</span>
+          <span style="font-size: 14px; line-height: 1.5; color: var(--body2);">Instead of drawing pictures, Claude writes each layout as code, with exact positions for the headline, photo, date and logos. Only the text and photo change, so every post comes out right.</span>
+        </div>
+      </div>
+
+      <!-- the layout library -->
+      <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 72px; border-top: 1px solid var(--rule); margin-top: 40px;">
+        <div><p class="label">The layout library</p><h3 style="margin: 12px 0 0; font-size: 30px; font-weight: 600; letter-spacing: -0.04em;">One layout for every kind of post.</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--body2); max-width: 660px;">Each layout has a letter, so the team can ask for “a B” or “an F” and get the same result every time. The library keeps growing: every new idea becomes a layout anyone can reuse.</p></div>
+        <span style="font-size: 13px; color: var(--muted);">15 layouts, 19 with variants, and counting</span>
+      </div>
+      <div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 28px 20px;">
+        <sc-for list="{{layouts}}" as="l" hint-placeholder-count="19">
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+            <img src="{{l.src}}" alt="Layout {{l.letter}}: {{l.name}}" loading="lazy" style="width: 100%; aspect-ratio: 432 / 541; object-fit: cover; display: block; border: 1px solid var(--rule); box-sizing: border-box;">
+            <figcaption style="display: flex; gap: 10px; align-items: flex-start;"><span style="{{l.badge}}">{{l.letter}}</span><span><span style="display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.01em;">{{l.name}}</span><span style="display: block; font-size: 12px; line-height: 1.4; color: var(--muted); margin-top: 2px;">{{l.use}}</span></span></figcaption>
+          </figure>
+        </sc-for>
+      </div>
+
+      <!-- how a post gets made -->
+      <div style="grid-column: 1 / -1; padding-top: 72px; border-top: 1px solid var(--rule); margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;"><div><p class="label">How a post gets made</p><h3 style="margin: 12px 0 0; font-size: 30px; font-weight: 600; letter-spacing: -0.04em;">From a news link to a saved post, in six steps.</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--body2); max-width: 700px;">Claude writes the options and does the layout work. I make every choice: which copy, which photo, which layout.</p></div>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; color: var(--muted);"><span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 14px; height: 14px; border-radius: 4px; background: var(--accent);"></span>Claude</span><span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--ink); box-sizing: border-box;"></span>Me</span></div>
+      </div>
+      <figure class="stack" style="grid-column: 1 / -1; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;" aria-label="Diagram: I send the news, Claude writes four copy options and asks for a photo, I pick a copy and share a photo, Claude suggests layouts, I pick one, and the post is saved in that day's folder">
+        <!-- 1 -->
+        <div class="box" style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;"><span class="num">01</span><span style="font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1.5px solid var(--ink);">Me</span></div>
+          <p style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">I send the news</p>
+          <div style="align-self: flex-end; max-width: 92%; background: var(--ink); color: var(--bg); border-radius: 14px 14px 4px 14px; padding: 12px 14px; font-size: 13px; line-height: 1.45;">linkedin.com/posts/shikho-raises-us-700k…<br><span style="opacity: .7;">or the news pasted as text</span></div>
+          <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--body2);">A link from the daily digest, or the story itself.</p>
+        </div>
+        <!-- 2 -->
+        <div class="box" style="display: flex; flex-direction: column; gap: 12px; border-color: var(--accent);">
+          <div style="display: flex; justify-content: space-between; align-items: center;"><span class="num">02</span><span style="font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--accent); color: #FFFFFF;">Claude</span></div>
+          <p style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">Writes 4 copy options</p>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 12px; line-height: 1.4;">
+            <div style="border: 1px solid var(--rule); border-radius: 8px; padding: 9px; background: var(--bg);"><strong style="display: block; color: var(--accent);">A · The number</strong>Leads with the amount raised</div>
+            <div style="border: 1px solid var(--rule); border-radius: 8px; padding: 9px; background: var(--bg);"><strong style="display: block; color: var(--accent);">B · The plan</strong>What the money will be used for</div>
+            <div style="border: 1px solid var(--rule); border-radius: 8px; padding: 9px; background: var(--bg);"><strong style="display: block; color: var(--accent);">C · The impact</strong>Who it helps and why it matters</div>
+            <div style="border: 1px solid var(--rule); border-radius: 8px; padding: 9px; background: var(--bg);"><strong style="display: block; color: var(--accent);">D · The ecosystem</strong>What it says about the sector</div>
+          </div>
+          <div style="align-self: flex-start; max-width: 92%; background: var(--accent); color: #FFFFFF; border-radius: 14px 14px 14px 4px; padding: 10px 14px; font-size: 13px;">Do you have a photo for this story?</div>
+        </div>
+        <!-- 3 -->
+        <div class="box" style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;"><span class="num">03</span><span style="font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1.5px solid var(--ink);">Me</span></div>
+          <p style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">I pick a copy and share a photo</p>
+          <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px;">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; border: 2px solid var(--ink);"><span style="width: 16px; height: 16px; border-radius: 50%; background: var(--ink); flex: none;"></span><strong>A · The number</strong></div>
+            <div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--rule); color: var(--muted);"><span style="width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--rule); box-sizing: border-box; flex: none;"></span>B, C, D</div>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center;"><span aria-hidden="true" style="width: 64px; height: 44px; background: var(--ph); border: 1.5px dashed var(--muted); border-radius: 6px; flex: none;"></span><span style="font-size: 13px; color: var(--body2);">+ a photo, if there is one. Any shape works.</span></div>
+        </div>
+        <!-- 4 -->
+        <div class="box" style="display: flex; flex-direction: column; gap: 8px; border-color: var(--accent);">
+          <div style="display: flex; justify-content: space-between; align-items: center;"><span class="num">04</span><span style="font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--accent); color: #FFFFFF;">Claude</span></div>
+          <p style="margin: 0 0 4px; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">Suggests layouts that fit</p>
+          <p style="margin: 0 0 4px; font-size: 13px; color: var(--muted);">It looks at the story and the photo’s shape:</p>
+          <div class="row"><span>Wide photo</span><span class="muted">→</span><img src="/_blob/4db32b541cb836206b1059bdec5004d1" alt="" style="width: 34px; height: 42px; object-fit: cover; display: block;"><span><strong>I</strong> Full-bleed</span></div>
+          <div class="row"><span>Tall photo</span><span class="muted">→</span><img src="/_blob/bd4ab700d66ead6b5ed5f4d056cba9bd" alt="" style="width: 34px; height: 42px; object-fit: cover; display: block;"><span><strong>B</strong> Colour field</span></div>
+          <div class="row hit"><span>One big number</span><span class="muted">→</span><img src="/_blob/2376c668b96db54293404f94e75f07ff" alt="" style="width: 34px; height: 42px; object-fit: cover; display: block;"><span><strong>F</strong> Numbers card</span></div>
+          <div class="row"><span>Event photos</span><span class="muted">→</span><img src="/_blob/2cb8fa4db73e168332b193dbe5118cb3" alt="" style="width: 34px; height: 42px; object-fit: cover; display: block;"><span><strong>G</strong> Event collage</span></div>
+          <div class="row"><span>No photo</span><span class="muted">→</span><img src="/_blob/b3700aa3cc5b1333d8514e9b4bc16bca" alt="" style="width: 34px; height: 42px; object-fit: cover; display: block;"><span><strong>D</strong> Highlighter</span></div>
+          <div class="row"><span>Two companies</span><span class="muted">→</span><img src="/_blob/2c93f1af68902d7ce72c1a190320f248" alt="" style="width: 34px; height: 42px; object-fit: cover; display: block;"><span><strong>O</strong> Spotlight</span></div>
+        </div>
+        <!-- 5 -->
+        <div class="box" style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;"><span class="num">05</span><span style="font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1.5px solid var(--ink);">Me</span></div>
+          <p style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">I pick the layout</p>
+          <img src="/_blob/2376c668b96db54293404f94e75f07ff" alt="Finished post using layout F: Shikho raises US$700K in a strategic round" style="width: 72%; aspect-ratio: 432 / 541; object-fit: cover; display: block;">
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--body2);">Shikho’s news had one big number, so I chose <strong>F</strong>, the Numbers card.</p>
+        </div>
+        <!-- 6 -->
+        <div class="box" style="display: flex; flex-direction: column; gap: 12px; border-color: var(--accent);">
+          <div style="display: flex; justify-content: space-between; align-items: center;"><span class="num">06</span><span style="font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--accent); color: #FFFFFF;">Claude</span></div>
+          <p style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">Saves it in today’s folder</p>
+          <div style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.9; background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px;">
+            <div>▾ SBL posts/</div>
+            <div style="padding-left: 16px; color: var(--muted);">▸ 2026-11-17/</div>
+            <div style="padding-left: 16px;">▾ <strong>2026-11-18/</strong></div>
+            <div style="padding-left: 36px; color: var(--muted);">ifarmer-brac-bank.png</div>
+            <div style="padding-left: 36px; color: var(--accent); font-weight: 600;">shikho-raises-700k.png ←</div>
+            <div style="padding-left: 16px; color: var(--muted);">▸ 2026-11-19/</div>
+          </div>
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--body2);">Every day gets a new folder, so any post is easy to find later. Then it goes to my supervisor for approval.</p>
+        </div>
+      </figure>
+
+      <!-- finished posts -->
+      <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 72px; border-top: 1px solid var(--rule); margin-top: 40px;">
+        <div><p class="label">Finished posts</p><h3 style="margin: 12px 0 0; font-size: 30px; font-weight: 600; letter-spacing: -0.04em;">The system in daily use.</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--body2); max-width: 660px;">SBL’s management, including the Managing Director &amp; CEO, approved the new look, and it became the standard for every post.</p></div>
+        <a href="https://www.linkedin.com/company/startup-bangladesh-limited" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--ink); text-decoration: none; font-size: 14px; font-weight: 600;">See more on SBL’s LinkedIn ↗</a>
+      </div>
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px;">
+        <sc-for list="{{posts}}" as="post" hint-placeholder-count="8">
+          <img src="{{post.src}}" alt="{{post.alt}}" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;">
+        </sc-for>
+      </div>
+      <p style="grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--muted); max-width: 760px;">To be honest about the result: each post didn’t get much faster to make. What changed is that every post now comes out consistent, and anyone on the team can make the next one.</p>
+    </section>
+
+    <!-- 04 PROBLEM 2 -->
+    <section id="problem-2" class="chap">
+      <div class="chap-head"><span class="kicker k-problem">Problem 2</span><h2 class="h2" style="margin-top: 16px;">Finding the day’s news took 30–40 minutes.</h2></div>
+      <div class="chap-body">
+        <p class="p"><strong>Where the news comes from:</strong> most of SBL’s posts are about its portfolio startups: funding rounds, partnerships, launches and awards. The startups don’t send this news to SBL. They post it on their own LinkedIn and Facebook pages, or it shows up on news sites.</p>
+        <p class="p"><strong>What existed:</strong> every morning, I opened each startup’s pages and the news sites one by one, checked what was new, and copied the links into a list. I timed it: 30–40 minutes a day, before any writing or design could start.</p>
+        <p class="p"><strong>And then publishing:</strong> each approved post was uploaded three separate times, once each to Facebook, LinkedIn and X.</p>
+      </div>
+    </section>
+
+    <!-- 05 FIX 2 -->
+    <section id="fix-2" class="chap">
+      <div class="chap-head"><span class="kicker k-fix">Fix 2</span><h2 class="h2" style="margin-top: 16px;">An automated news digest.</h2></div>
+      <div class="chap-body">
+        <p class="p">I built a workflow that does the searching for me, using <strong>Apify</strong> (a web-scraping tool) and <strong>Claude</strong>.</p>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+          <li style="display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--rule);"><span class="num">1</span><span style="font-size: 16px; line-height: 1.5;"><strong>Apify collects</strong> recent posts from the LinkedIn and Facebook pages of SBL’s portfolio startups, plus news sites, for the dates I choose.</span></li>
+          <li style="display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--rule);"><span class="num">2</span><span style="font-size: 16px; line-height: 1.5;"><strong>Claude sorts it</strong> into a digest: which startup posted, when, a one-line summary and the link.</span></li>
+          <li style="display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--rule);"><span class="num">3</span><span style="font-size: 16px; line-height: 1.5;"><strong>One command runs it</strong>: “digest since last scan”. It can also export to Google Sheets.</span></li>
+          <li style="display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);"><span class="num">4</span><span style="font-size: 16px; line-height: 1.5;"><strong>I still decide.</strong> I check each story against its source, choose what’s worth posting, and write it.</span></li>
+        </ol>
+      </div>
+      <figure class="stack" style="grid-column: 1 / span 7; margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <img src="/_blob/98da06941ef2a8721ff1eb26fe2d9454" alt="The daily digest: new posts from portfolio startups, with the time each was posted and a link" style="width: 100%; display: block; border-radius: 8px; border: 1px solid var(--rule); box-sizing: border-box;">
+        <figcaption style="font-size: 13px; color: var(--muted);">A real digest: every new startup post since the last scan, in one list.</figcaption>
+      </figure>
+      <div class="stack" style="grid-column: 9 / -1; display: flex; flex-direction: column; gap: 14px; align-self: center;">
+        <p class="label">The result</p>
+        <p style="margin: 0 0 6px; font-size: 13px; color: var(--muted);">Time spent finding news, per day</p>
+        <div class="bar" style="width: 100%; background: var(--ph); color: var(--ink);">Before · 30–40 min</div>
+        <div class="bar" style="width: 18%; min-width: 120px; background: var(--accent); color: #FFFFFF;">After · ~5 min</div>
+        <p style="margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: var(--body2);">About <strong style="color: var(--ink);">83–88% less time</strong>, every working day, freed up for writing and design.</p>
+      </div>
+    </section>
+
+    <!-- 06 FIX 3 -->
+    <section id="fix-3" class="chap">
+      <div class="chap-head"><span class="kicker k-fix">Fix 3</span><h2 class="h2" style="margin-top: 16px;">One tool to publish everywhere.</h2></div>
+      <div class="chap-body">
+        <p class="p">I set up <strong>Buffer</strong> and connected SBL’s Facebook, LinkedIn and X accounts. Approved posts are now scheduled from one queue instead of being uploaded three times.</p>
+        <p style="margin: 0; font-size: 14px; color: var(--muted);">I didn’t time this change, so there’s no number for it here.</p>
+      </div>
+      <figure style="grid-column: 1 / -1; margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <img src="/_blob/5cb8b818b873652e123bceea79077cf6" alt="Buffer's dashboard with SBL's Facebook, LinkedIn and X accounts and post analytics" style="width: 100%; display: block; border-radius: 8px; border: 1px solid var(--rule); box-sizing: border-box;">
+        <figcaption style="font-size: 13px; color: var(--muted);">Buffer: one queue and one analytics view for all three platforms.</figcaption>
+      </figure>
+      <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px; padding-top: 40px;">
+        <p class="label">The daily workflow now</p>
+        <div class="flow">
+          <div class="node auto"><small>Apify + Claude</small>Collect</div>
+          <div class="node human"><small style="color: var(--muted);">Me</small>Review</div>
+          <div class="node human"><small style="color: var(--muted);">Me</small>Verify</div>
+          <div class="node human"><small style="color: var(--muted);">Me</small>Write</div>
+          <div class="node human"><small style="color: var(--muted);">Me + library</small>Design</div>
+          <div class="node human"><small style="color: var(--muted);">Supervisor</small>Approve</div>
+          <div class="node auto"><small>Buffer</small>Schedule</div>
+          <div class="node auto"><small>Buffer</small>Publish</div>
+        </div>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; color: var(--muted);"><span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 14px; height: 14px; border-radius: 4px; background: var(--accent);"></span>Automated</span><span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--rule); box-sizing: border-box;"></span>A person decides</span></div>
+      </div>
+    </section>
+
+
+    <!-- EVERYTHING FOR THIS ORGANISATION -->
+    <section aria-label="More work for Startup Bangladesh" style="padding: 96px 0 0;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: 22px;">
+        <h2 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.04em;">Everything I made for Startup Bangladesh</h2>
+        <span style="font-size: 13px; color: var(--muted);">Sorted by type of work</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; padding-top: 28px;">
+        <a href="Work-branding.dc.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;"><img src="/_blob/7e5b1a4624549a2ee1baa5e8864d0724" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; display: block;"><span style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 600;"><span>Design &amp; Branding</span><span style="color: var(--muted); font-weight: 500;">Posts + layout library →</span></span></a>
+        <a href="Work-systems.dc.html#sbl" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;"><img src="/_blob/98da06941ef2a8721ff1eb26fe2d9454" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 0 0; display: block; border: 1px solid var(--rule); box-sizing: border-box;"><span style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 600;"><span>Systems</span><span style="color: var(--muted); font-weight: 500;">News digest + Buffer →</span></span></a>
+        <a href="#fix-3" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;"><img src="/_blob/5cb8b818b873652e123bceea79077cf6" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 0 0; display: block; border: 1px solid var(--rule); box-sizing: border-box;"><span style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 600;"><span>Campaigns</span><span style="color: var(--muted); font-weight: 500;">Social media operations →</span></span></a>
+      </div>
+    </section>
+
+    <!-- NEXT -->
+    <a class="next" href="Org-cop-culture.dc.html" style="margin: 96px 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding: 40px; border-radius: 4px; background: #0062FF; color: #FFFFFF; text-decoration: none; transition: background .25s;">
+      <span style="display: flex; flex-direction: column; gap: 12px;"><span style="font-size: 12px; font-weight: 600; letter-spacing: .14em; opacity: .85;">NEXT</span><span style="font-size: clamp(44px, 6vw, 96px); font-weight: 600; line-height: .88; letter-spacing: -0.06em;">Cop Culture</span></span>
+      <span style="font-size: 16px; font-weight: 600;">See the work →</span>
+    </a>
+  </main>
+
+  <footer style="border-top: 1px solid var(--rule); padding: 56px 28px 40px; margin-top: 96px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px; align-items: end;">
+      <div>
+        <p class="label" style="margin-bottom: 14px;">Where I’ve worked</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.9; color: var(--body2);"><a href="Client-startup-bangladesh.dc.html" style="color: var(--ink); font-weight: 600; text-decoration-color: var(--accent);">Startup Bangladesh</a> · <a href="Org-cop-culture.dc.html">Cop Culture</a> · <a href="Org-nuport.dc.html">Nuport</a> · <a href="Org-starbase.dc.html">Starbase</a> · <a href="Org-mechanic-dako.dc.html">Mechanic Dako</a> · <a href="Org-coal-and-coffee.dc.html">Coal &amp; Coffee</a> · <a href="Org-winterhill-media.dc.html">Winterhill Media</a></p>
+        <p style="margin: 20px 0 0; font-size: 14px; display: flex; gap: 20px; flex-wrap: wrap;"><a href="https://www.instagram.com/yonduwu" target="_blank" rel="noopener noreferrer" style="text-decoration-color: var(--accent); text-underline-offset: 4px;">Instagram ↗</a><a href="https://www.behance.net/sazzadrahman_" target="_blank" rel="noopener noreferrer" style="text-decoration-color: var(--accent); text-underline-offset: 4px;">Behance ↗</a></p>
+      </div>
+      <div style="text-align: right;">
+        <p style="margin: 0; font-size: clamp(48px, 7vw, 96px); font-weight: 500; line-height: .9; letter-spacing: -0.06em;"><span style="color: var(--accent);">let’s create</span><br>something.</p>
+        <a href="mailto:sazzadrahman73157@gmail.com" style="display: inline-block; margin-top: 18px; font-size: clamp(18px, 2vw, 24px); font-weight: 500; letter-spacing: -0.03em; text-decoration-color: var(--accent); text-underline-offset: 5px;">sazzadrahman73157@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8200}}'>
+var B = '/_blob/';
+var LAYOUTS = [
+  ['A','Colour block','Strong single photo, short headline',0,'0647187a4ef56363655d01f040a64613'],
+  ['B','Colour field + arch','Tall photos: trophies, portraits',0,'bd4ab700d66ead6b5ed5f4d056cba9bd'],
+  ['C','Editorial split','Photo + short headline',0,'b8b38dbdeae586c1b5caecebede3475b'],
+  ['D','Highlighter','Text-only news',0,'b3700aa3cc5b1333d8514e9b4bc16bca'],
+  ['E','Founder quote','Quote, name and photo',0,'fa8a56c3aac2dda60315a7b40d62594b'],
+  ['F','Numbers card','One big figure + logo badge',0,'2376c668b96db54293404f94e75f07ff'],
+  ['G','Event collage','Up to three event photos',0,'2cb8fa4db73e168332b193dbe5118cb3'],
+  ['G','Photo full','Variant: wide photo + facts strip',1,'0dbf4b88ccf3fc5c54d6a7f9affd2b75'],
+  ['H','Announcement','Simple centred message',0,'416d484575bcc37a6a12be2f8cd93ef0'],
+  ['I','Full-bleed','Striking single photo',0,'4db32b541cb836206b1059bdec5004d1'],
+  ['I','Width + ink','Variant: wide photo fading into brand dark',1,'2e842627fec55faa9504f54a6db9a6f2'],
+  ['J','List announcement','List, deadline and apply strip',0,'f1165a6752eaa7efde32f9e4db39d903'],
+  ['K','Illustrated list','List + drawn illustration',0,'37fc1f83f8a88e476bcb2bfa620a94a8'],
+  ['L','Single role','One vacancy + role icon',0,'0ca21f8ad372ad1f12ca66e574241e46'],
+  ['M','Event landmark','Venue, flags and details',0,'14ce46dc45e532d45a33ffbc17197b29'],
+  ['N','Flags + bridge','Bilateral finance and policy',0,'c6dae8bceb358813c30460b37f93ea90'],
+  ['N','Light','Variant: white background, blue text',1,'dbccc197faeef63a54097fd01557b47a'],
+  ['O','Two-company spotlight','Two logos + drawn icons',0,'2c93f1af68902d7ce72c1a190320f248'],
+  ['O','Light + theme','Variant: partner colour + third logo',1,'71f2b4241f1b01ea4ae30a0a03748a1d']
+];
+var POSTS = [
+  [ '97054750f4b1503b3febffd6f1529025', 'Bangladesh becomes eligible for US DFC financing' ],
+  [ '310b0ae6ef3376fdac1cfea60f4de896', 'ShareTrip partners with medicAI to support Bangladeshi Umrah pilgrims' ],
+  [ '9bec9add6bae4ab2a3a5f05ec753736e', 'ShareTrip receives an Award of Excellence from SriLankan Airlines' ],
+  [ '7e5b1a4624549a2ee1baa5e8864d0724', 'Shikho raises US$700K in a strategic round' ],
+  [ '34c2294ce576d39fe672124a049aa80f', 'iFarmer and BRAC Bank partner to bring credit to smallholder farmers' ],
+  [ 'ff811f59d77a9ee7737af3123f0f40f9', 'Pathao builds leadership skills to strengthen its One Pathao culture' ],
+  [ 'e63a50f555f6d48e5890c753a6de1b0c', 'SILQ, built from Bangladesh’s ShopUp, secures US$43M' ],
+  [ '51c604bce46e913bfec8cdfab68590b5', '37K+ people use Robi’s AI voice agent, powered by Verbex' ]
+];
+var PAIRS = [
+  { label: 'Revora', before: B + 'da2da217c2d73f437da887d6f5895cc6', after: B + '72204ee4581aee48b338749e58282f76', beforeAlt: 'Old post: Revora raises US$2 million in seed funding', afterAlt: 'New post: Revora raises US$2 million seed round' },
+  { label: 'iFarmer', before: B + '2fac58e3ad068d45bad7622c14cc74d3', after: B + 'b69981e12ebd0a9d790c13322fc501a9', beforeAlt: 'Old post: iFarmer at the DCED annual conference', afterAlt: 'New post: iFarmer founder joins the Food Forward Summit panel' },
+  { label: 'Pathao', before: B + '5816362944045a1a375f7ed7bd653286', after: B + '9a94bbb79e83c6d0731cc1e3fe3279cd', beforeAlt: 'Old post: Pathao portfolio spotlight', afterAlt: 'New post: Pathao builds leadership skills' }
+];
+class Component extends DCLogic {
+  constructor(props){ super(props); this.state = { theme: 'light', pair: 0 }; }
+  componentDidMount(){
+    if (typeof window === 'undefined') return;
+    var saved = null; try { saved = window.localStorage.getItem('mekanik-theme'); } catch(_){}
+    var dark = false; try { dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch(_){}
+    var t = (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light');
+    if (t !== this.state.theme) this.setState({ theme: t });
+  }
+  renderVals() {
+    var s = this.state; var self = this;
+    var on = 'background: var(--ink); color: var(--bg); border: 1.5px solid var(--ink);';
+    var off = 'background: transparent; color: var(--ink); border: 1.5px solid var(--rule);';
+    return {
+      theme: s.theme, isDark: s.theme === 'dark', isLight: s.theme !== 'dark',
+      themeLabel: s.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      toggleTheme: function(){ var t = self.state.theme === 'dark' ? 'light' : 'dark'; self.setState({ theme: t }); try { window.localStorage.setItem('mekanik-theme', t); } catch(_){} },
+      pair: PAIRS[s.pair],
+      pairs: PAIRS.map(function(pr, n){ var sel = s.pair === n; return { label: pr.label, on: sel ? 'true' : 'false', style: sel ? on : off, pick: function(){ self.setState({ pair: n }); } }; }),
+      layouts: LAYOUTS.map(function(l){ return { letter: l[0], name: l[1], use: l[2], src: B + l[4],
+        badge: 'flex: none; width: 26px; height: 26px; border-radius: 6px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-sizing: border-box; ' + (l[3] ? 'border: 1.5px solid var(--accent); color: var(--accent);' : 'background: var(--accent); color: #FFFFFF;') }; }),
+      posts: POSTS.map(function(p){ return { src: B + p[0], alt: p[1] }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

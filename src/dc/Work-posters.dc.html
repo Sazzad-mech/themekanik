@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Posters — the mekanik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+body:has(.site[data-theme="dark"]){background:#0B0B0C}
+.site{--bg:#FFFFFF;--ink:#111111;--muted:#6B6B6B;--body2:#3F3F46;--rule:#E6E6E6;--accent:#0062FF;--ph:#F2F3F6;--ph-ink:#7A7A85;--card:#FAFAFB;transition:background-color .3s ease,color .3s ease}
+.site[data-theme="dark"]{--bg:#0B0B0C;--ink:#F2F2F2;--muted:#9A9AA3;--body2:#C4C4CB;--rule:#26262A;--accent:#5AA9FF;--ph:#17171A;--ph-ink:#8A8A94;--card:#121215}
+a{color:inherit}a:hover{color:var(--accent)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.label{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.h2{margin:0;font-size:clamp(32px,3.6vw,54px);font-weight:600;line-height:1;letter-spacing:-0.05em}
+.p{margin:0;font-size:18px;line-height:1.6;letter-spacing:-0.01em;color:var(--body2)}
+.p strong{color:var(--ink)}
+.ph{position:relative;background:var(--ph);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ph-ink);font-size:13px;line-height:1.4;padding:16px;box-sizing:border-box}
+.chap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:28px;padding:104px 0 0}
+.chap-head{grid-column:1 / span 4}
+.chap-body{grid-column:6 / -1;display:flex;flex-direction:column;gap:18px}
+.num{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+.kicker{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.k-problem{background:#FFE9E7;color:#B42318}
+.k-fix{background:#E6EFFF;color:#0047B8}
+.site[data-theme="dark"] .k-problem{background:#3A1512;color:#FF9A8F}
+.site[data-theme="dark"] .k-fix{background:#0F2447;color:#9CC4FF}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rule);font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+a.chip:hover{border-color:var(--accent);color:var(--accent)}
+.theme{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--rule);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.theme:hover{border-color:var(--accent);color:var(--accent)}
+.nav a{text-decoration:none;font-size:15px;font-weight:500;letter-spacing:-0.01em;padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover{border-bottom-color:var(--accent)}
+.toc a{text-decoration:none;display:flex;gap:10px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule);font-size:15px;font-weight:500}
+.tab{font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer}
+.box{border:1px solid var(--rule);border-radius:14px;padding:22px;box-sizing:border-box;background:var(--card)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;padding:9px 0;border-top:1px solid var(--rule)}
+.check:first-child{border-top:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 18px 34px minmax(0,1.1fr);align-items:center;gap:10px;padding:7px 8px;border-radius:10px;font-size:13px}
+.row.hit{background:var(--accent);color:#FFFFFF}
+.row.hit .muted{color:rgba(255,255,255,.8)}
+.muted{color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.node{min-height:84px;border-radius:12px;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;font-weight:600;letter-spacing:-0.02em}
+.node small{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.node.auto{background:var(--accent);color:#FFFFFF}
+.node.human{border:1.5px solid var(--rule);color:var(--ink)}
+.bar{height:44px;border-radius:8px;display:flex;align-items:center;padding:0 14px;box-sizing:border-box;font-size:14px;font-weight:600;white-space:nowrap}
+.try{display:flex;flex-direction:column;gap:12px;flex:none}
+.try .imgs{display:flex;gap:12px;height:300px}
+.try .imgs img{height:300px;width:auto;display:block}
+.next:hover{background:#004FD1 !important;color:#FFFFFF !important}
+@media (max-width:900px){
+.chap-head,.chap-body{grid-column:1 / -1 !important}
+.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hide-m{display:none !important}
+.top{flex-direction:column;align-items:flex-start !important}
+.stack > *{grid-column:1 / -1 !important}
+.stack{grid-template-columns:minmax(0,1fr) !important}
+.try{flex:1 1 100%}
+.try .imgs{height:auto}
+.try .imgs img{height:auto;width:100%;max-width:100%;min-width:0}
+}
+
+[lang="bn"]{font-family:'Hind Siliguri','Inter Tight',sans-serif;letter-spacing:0;line-height:1.7}
+.c-tof{background:var(--accent)}
+.c-mof{background:#8DB8FF}
+.site[data-theme="dark"] .c-mof{background:#2F5FA8}
+.c-bof{background:var(--ink)}
+.hbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;margin:10px 0;font-size:14px;font-weight:600}
+.hbar .track{height:20px;background:var(--ph);border-radius:4px;overflow:hidden}
+.hbar .track span{display:block;height:100%}
+.phone{aspect-ratio:9 / 16;width:100%;border-radius:14px;background:var(--ph);display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;box-sizing:border-box;font-size:12px;line-height:1.4;color:var(--ph-ink)}
+.slot{aspect-ratio:4 / 5;border:1.5px dashed var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box;font-size:12px;color:var(--ph-ink)}
+.beat{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px);gap:24px;padding:18px 0;border-top:1px dashed var(--rule)}
+.beat:first-of-type{border-top:none}
+.beat .line{margin:0;font-size:16px;line-height:1.7}
+.note{border-left:3px solid var(--ink);padding:2px 0 2px 12px;font-size:13px;line-height:1.5}
+.note p{margin:0 0 6px}.note strong{display:block}
+.m-hook{color:#C93434;background:rgba(201,52,52,.1);padding:1px 3px;border-radius:3px}
+.m-filter{color:#2B8549;background:rgba(43,133,73,.12);padding:1px 3px;border-radius:3px}
+.m-friction{color:var(--accent);background:rgba(0,98,255,.1);padding:1px 3px;border-radius:3px}
+.m-demo{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.stop{position:relative;padding-top:34px}
+.stop::before{content:"";position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-sizing:border-box}
+.stop.avoid::before{border-color:#E5484D}
+.ttable{width:100%;border-collapse:collapse;font-size:15px}
+.ttable th,.ttable td{text-align:left;vertical-align:top;padding:13px 16px;border-top:1px solid var(--rule)}
+.ttable th{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:none}
+.ttable td:first-child{width:30%;font-weight:600}
+@media (max-width:900px){.beat{grid-template-columns:minmax(0,1fr)}}
+.site[data-theme="dark"] .logo-adapt{filter:invert(1) hue-rotate(180deg)}
+.reel{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:9 / 16;width:100%;border-radius:14px;background:#111111;color:#FFFFFF;text-decoration:none;padding:16px;box-sizing:border-box;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.reel .play{width:52px;height:52px;border-radius:50%;background:#FFFFFF;color:#111111;display:flex;align-items:center;justify-content:center;align-self:center}
+.reel:hover .play{background:var(--accent);color:#FFFFFF}
+.site{overflow-x:clip}
+.pg-h1{margin:0;font-size:clamp(56px,8.4vw,132px);font-weight:600;line-height:.86;letter-spacing:-0.065em}
+.pg-lede{margin:0;max-width:760px;font-size:clamp(20px,2vw,27px);line-height:1.3;letter-spacing:-0.03em}
+.sec{padding:112px 0 0}
+.sec-h{margin:12px 0 0;font-size:clamp(34px,4vw,60px);font-weight:600;line-height:.95;letter-spacing:-0.055em}
+.sec-p{margin:18px 0 0;max-width:680px;font-size:18px;line-height:1.6;color:var(--body2)}
+.media{width:100%;display:block;object-fit:cover;border-radius:6px;background:var(--ph)}
+.cap{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.btnp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);font-size:15px;font-weight:600;text-decoration:none;color:var(--ink);background:transparent;cursor:pointer;font-family:'Inter Tight',sans-serif}
+.btnp:hover{background:var(--ink);color:var(--bg)}
+.btnp[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap}
+.stat{padding:22px;border:1px solid var(--rule);border-radius:12px}
+.stat b{display:block;font-size:clamp(32px,3.4vw,48px);font-weight:700;letter-spacing:-0.05em;line-height:1}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+.compare{position:relative;overflow:hidden;border-radius:8px;background:#000}
+.compare img{display:block;width:100%;height:auto}
+.compare .over{position:absolute;inset:0}
+.compare .over img{width:100%;height:100%;object-fit:cover}
+.compare .line{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#FFFFFF;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.compare .knob{position:absolute;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#FFFFFF;color:#111111;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.badge{position:absolute;top:14px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#FFFFFF;pointer-events:none}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:none;width:96px}
+.thumbs button[aria-pressed="true"]{border-color:var(--accent)}
+.thumbs img{width:100%;aspect-ratio:16 / 9;object-fit:cover;display:block}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.flow span.n{padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--rule);font-size:14px;font-weight:600}
+.flow span.a{color:var(--muted)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:24px}
+.lb img{max-width:min(92vw,1100px);max-height:86vh;object-fit:contain;display:block}
+.lb button{position:absolute;font-family:'Inter Tight',sans-serif;background:#FFFFFF;color:#111111;border:none;border-radius:999px;min-width:48px;min-height:48px;font-size:18px;font-weight:700;cursor:pointer}
+.ph-btn{padding:0;border:none;background:none;cursor:zoom-in;display:block;width:100%}
+@media (max-width:900px){.g12 > *{grid-column:1 / -1 !important}}
+</style>
+</helmet>
+<div class="site" data-theme="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; min-height: 100vh;">
+
+  <!-- TOP BAR (shared) -->
+  <header class="top" style="display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 18px 28px; border-bottom: 1px solid var(--rule);">
+    <a href="Home-alt.dc.html" style="text-decoration: none; display: flex; align-items: baseline; gap: 12px;">
+      <span style="font-weight: 600; font-size: 24px; letter-spacing: -0.045em;">the mekanik</span>
+      <span class="hide-m" style="font-size: 13px; color: var(--muted);">a person in progress</span>
+    </a>
+    <nav aria-label="Main" class="nav" style="display: flex; gap: 28px; flex-wrap: wrap; align-items: center;">
+      <a href="Home-alt.dc.html">Desk</a>
+      <a href="Home-alt.dc.html#desk" aria-current="page" style="border-bottom-color: var(--accent);">Work</a>
+      <a href="Where-ive-worked.dc.html">Where I’ve worked</a>
+      <a href="Off-the-clock.dc.html">Off the clock</a>
+      <button type="button" class="theme" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path></svg></sc-if>
+      </button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <section aria-label="Introduction" class="g12" style="align-items: end; padding: 72px 0 48px; border-bottom: 1px solid var(--ink);">
+      <div style="grid-column: 1 / span 8; display: flex; flex-direction: column; gap: 22px;">
+        <p class="label">Work · Posters</p>
+        <h1 class="pg-h1">Posters</h1>
+        <p class="pg-lede">Social posts and event posters for brands, from a dessert shop and a gym to a government-backed VC fund. Plus a few I made just for me.</p>
+      </div>
+      <div style="grid-column: 9 / -1; display: flex; flex-direction: column; gap: 14px; align-items: flex-start;"><div class="tagrow"><a class="chip" href="#dd">Dessert Delight</a><a class="chip" href="#agro">Agronochain · Code 19</a><a class="chip" href="#starbase">Starbase</a><a class="chip" href="#sbl">Startup Bangladesh</a><a class="chip" href="#personal">Personal</a></div><p style="margin: 0; font-size: 13px; color: var(--muted);">Click any poster to open it larger.</p></div>
+    </section>
+    <section class="sec" id="dd">
+      <p class="label">01 · <a href="Org-dessert-delight.dc.html">Dessert Delight</a> · through Goodfellas Digital</p>
+      <h2 class="sec-h">Dessert Delight</h2>
+      <p class="sec-p">Posts for a dessert shop in Mirpur: new flavours, offers, festivals and delivery news. Mostly photo-led, with short lines of copy over the food, plus two swipe-through series: the tiramisu cheesecake launch and “Texture of things we love”.</p>
+      <div data-cms="posters-dd" style="column-count: 4; column-gap: 12px; margin-top: 36px;"><button type="button" class="ph-btn" onClick="{{open0}}" aria-label="Open poster: Valentine’s Day post with two hands holding desserts" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/cc4c8b1157a5a9f6ae36b218b9891ad2" alt="Valentine’s Day post with two hands holding desserts" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open1}}" aria-label="Open poster: Illustrated post: not just a GPA, celebrate with Dessert Delight" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/ce5e0b3685c6e656d410debb902345b2" alt="Illustrated post: not just a GPA, celebrate with Dessert Delight" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open2}}" aria-label="Open poster: Pudding cups in six flavours" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/0b0460ff6b716c0ac21bc151da2f8895" alt="Pudding cups in six flavours" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open3}}" aria-label="Open poster: Croissant rolls, BDT 80" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/2dfeaf20b97f7aa8c913dd20341f259a" alt="Croissant rolls, BDT 80" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open4}}" aria-label="Open poster: Brownie: fudgy, rich, irresistible" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/e66c85b89e5e81ea5d037671bcf19e17" alt="Brownie: fudgy, rich, irresistible" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open5}}" aria-label="Open poster: Coffee and a chat on the table" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/2109c06d15b0bc3543c5e9eee5689085" alt="Coffee and a chat on the table" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open6}}" aria-label="Open poster: Custom cake: you set the design, we make it fine" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/6159d21777a5a14c8a2bb7f4837e7806" alt="Custom cake: you set the design, we make it fine" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open7}}" aria-label="Open poster: Illustrated rider: we are now delivering in Mirpur" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/45728fb1a8db0b184aa40298e4f80d01" alt="Illustrated rider: we are now delivering in Mirpur" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open8}}" aria-label="Open poster: Eid al-Adha post with an ice cream cone in a field" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/a6b763d217720db60fc46831e6ea3a4b" alt="Eid al-Adha post with an ice cream cone in a field" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open9}}" aria-label="Open poster: Tiramisu cheesecake series, slide 1" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/1e1ef7e22dc926ae18f9662b9d4120b4" alt="Tiramisu cheesecake series, slide 1" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open10}}" aria-label="Open poster: Introducing tiramisu cheesecake" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/c9bf3acfadf15b878568c528d97b0e39" alt="Introducing tiramisu cheesecake" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open11}}" aria-label="Open poster: Tiramisu close up: Mmhm" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/d2e9d764dd9331cf91ec78852a745ad6" alt="Tiramisu close up: Mmhm" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open12}}" aria-label="Open poster: Tiramisu: the season is giving" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/cf54b4eb5c47c0e0fbdbdee79063d79f" alt="Tiramisu: the season is giving" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open13}}" aria-label="Open poster: Texture of things we love: cheesecake" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/6872bd16277991348aa2de2bce0a3acb" alt="Texture of things we love: cheesecake" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open14}}" aria-label="Open poster: Texture of things we love: red velvet" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/61f4b02e9eb25b1fdaf711ccaf8efa45" alt="Texture of things we love: red velvet" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open15}}" aria-label="Open poster: Texture of things we love: chocolate spread" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/9e64be9d14aceca30ac7b63d29487357" alt="Texture of things we love: chocolate spread" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open16}}" aria-label="Open poster: Texture of things we love: coffee beans" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/51538555ff741deb606015b4ade4e15b" alt="Texture of things we love: coffee beans" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open17}}" aria-label="Open poster: Introducing Nutella cheesecake" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/0721823f53ddce2bccd7ddb293e992a3" alt="Introducing Nutella cheesecake" loading="lazy" style="height: auto; border-radius: 4px;"></button></div>
+    </section>
+    <section class="sec" id="agro">
+      <p class="label">02 · Agronochain · Code 19 · Farm Source</p>
+      <h2 class="sec-h">Agrotech and edtech</h2>
+      <p class="sec-p">Posts for a group of related brands: Agronochain’s data on farmers and crops, Code 19’s days and partnerships, and Farm Source’s product launches and hiring.</p>
+      <div data-cms="posters-agro" style="column-count: 4; column-gap: 12px; margin-top: 36px;"><button type="button" class="ph-btn" onClick="{{open18}}" aria-label="Open poster: More than 14 lakh farmers affected across 23 districts" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/e564a5c97cfa2b3014bf7e8c2982c091" alt="More than 14 lakh farmers affected across 23 districts" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open19}}" aria-label="Open poster: 9.86 lakh tonnes of crops damaged in the August flood" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/94e13fef0ea09de6095a1a77998b1a4a" alt="9.86 lakh tonnes of crops damaged in the August flood" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open20}}" aria-label="Open poster: Intern testimonial for Agronochain" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/60fd5a2c5c316e7fa354c1966108ab91" alt="Intern testimonial for Agronochain" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open21}}" aria-label="Open poster: International Women’s Day testimonial for Code 19" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/2938a5f6b2d9d5e800ca45d4fbe4b06e" alt="International Women’s Day testimonial for Code 19" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open22}}" aria-label="Open poster: International Women’s Day for Code 19" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/d5808315cebe112f00f653e620d8d6e1" alt="International Women’s Day for Code 19" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open23}}" aria-label="Open poster: Independence Day post for Code 19" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/a954bb58f2eb93ac0e468e9465cdb521" alt="Independence Day post for Code 19" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open24}}" aria-label="Open poster: Pohela Boishakh post" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/8b80d54b0f62fbc54b412591fb2ec14c" alt="Pohela Boishakh post" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open25}}" aria-label="Open poster: Code 19, official education partner of Arduino in Bangladesh" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/1e890cee5739d91cb5a2e100a00b614f" alt="Code 19, official education partner of Arduino in Bangladesh" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open26}}" aria-label="Open poster: Farm Source: join our team" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/61df4ef6aab10a7aa00b512afef949d1" alt="Farm Source: join our team" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open27}}" aria-label="Open poster: Farm Source mozzarella, available on Pandamart" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/1c58befe90329d8f41a14fd81efe5102" alt="Farm Source mozzarella, available on Pandamart" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open28}}" aria-label="Open poster: Farm Source, now available at Utshab" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/5a98a44959223762d629c78e4559c7f1" alt="Farm Source, now available at Utshab" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open29}}" aria-label="Open poster: We are hiring: research associate" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/295a62e7564dd79c23d272138948a267" alt="We are hiring: research associate" loading="lazy" style="height: auto; border-radius: 4px;"></button></div>
+    </section>
+    <section class="sec" id="starbase">
+      <p class="label">03 · <a href="Org-starbase.dc.html">Starbase</a></p>
+      <h2 class="sec-h">Starbase</h2>
+      <p class="sec-p">Event posters for Unlimited Fuchka Fest, an all-you-can-eat fuchka night, and a poster for the gym itself.</p>
+      <div data-cms="posters-starbase" style="column-count: 4; column-gap: 12px; margin-top: 36px;"><button type="button" class="ph-btn" onClick="{{open30}}" aria-label="Open poster: Unlimited Fuchka Fest event cover" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/c83b0c9217d807c713e9f6c2fed15254" alt="Unlimited Fuchka Fest event cover" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open31}}" aria-label="Open poster: Unlimited Fuchka Fest story with a Register now button" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/2f5d8886d57b782241fecd6a9aafa0e7" alt="Unlimited Fuchka Fest story with a Register now button" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open32}}" aria-label="Open poster: Two Fuchka Fest banners mocked up on a wall" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/8c0441a7caa9137dfa20033714328e0f" alt="Two Fuchka Fest banners mocked up on a wall" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open33}}" aria-label="Open poster: Starbase poster: divided by generation, united by passion" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/c485e9af1cd8459e79bed74fba4cef16" alt="Starbase poster: divided by generation, united by passion" loading="lazy" style="height: auto; border-radius: 4px;"></button></div>
+    </section>
+    <section class="sec" id="sbl">
+      <p class="label">04 · <a href="Client-startup-bangladesh.dc.html">Startup Bangladesh</a></p>
+      <h2 class="sec-h">Startup Bangladesh</h2>
+      <p class="sec-p">A few finished posts from the layout library I built for SBL: awards, events and news from the startups it backs. The full system is on the case study.</p>
+      <div data-cms="posters-sbl" style="column-count: 4; column-gap: 12px; margin-top: 36px;"><button type="button" class="ph-btn" onClick="{{open34}}" aria-label="Open poster: ShareTrip wins a SriLankan Airlines award of excellence" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/3afda1ab4854c476cfafcc517ddc8aa9" alt="ShareTrip wins a SriLankan Airlines award of excellence" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open35}}" aria-label="Open poster: Startup Bangladesh joins the DIIT freshers’ reception" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/15eb12f1ec40cef279d259c002c32ec5" alt="Startup Bangladesh joins the DIIT freshers’ reception" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open36}}" aria-label="Open poster: iFarmer at Food Forward" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/3e871726712ae0565b1a810468e1075a" alt="iFarmer at Food Forward" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open37}}" aria-label="Open poster: Pathao leadership training" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/399e7d27b111673902f12c8fceb8bd10" alt="Pathao leadership training" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open38}}" aria-label="Open poster: iFarmer named a LAIF finalist" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/3ed748af03f49f6e2b7dd57fdc427c11" alt="iFarmer named a LAIF finalist" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open39}}" aria-label="Open poster: ShareTrip wins Robi’s partner excellence award" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/204f0a63e80e4f8fb3703227f2b7b59e" alt="ShareTrip wins Robi’s partner excellence award" loading="lazy" style="height: auto; border-radius: 4px;"></button></div>
+    </section>
+    <section class="sec" id="personal">
+      <p class="label">05 · Personal</p>
+      <h2 class="sec-h">Just for me</h2>
+      <p class="sec-p">Posters I made for no client at all. A stamp for Jahangirnagar University merch, and Brutal Rhythms, an experiment with glassy colour on concrete.</p>
+      <div data-cms="posters-personal" style="column-count: 4; column-gap: 12px; margin-top: 36px;"><button type="button" class="ph-btn" onClick="{{open40}}" aria-label="Open poster: Jahangirnagar University merch stamp" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/e64e47355ad77e17f1c7fa24cb6d6236" alt="Jahangirnagar University merch stamp" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open41}}" aria-label="Open poster: Brutal Rhythms: echoes in concrete, colour version" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/7acad2a6741529db788b78c811c842a0" alt="Brutal Rhythms: echoes in concrete, colour version" loading="lazy" style="height: auto; border-radius: 4px;"></button><button type="button" class="ph-btn" onClick="{{open42}}" aria-label="Open poster: Brutal Rhythms: echoes in concrete, building version" style="break-inside: avoid; margin: 0 0 12px;"><img class="media" src="/_blob/726c596ce3316bad3ce3ce1067c02432" alt="Brutal Rhythms: echoes in concrete, building version" loading="lazy" style="height: auto; border-radius: 4px;"></button></div>
+    </section>
+    <sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
+      <div class="lb" role="dialog" aria-modal="true" aria-label="Poster viewer">
+        <img src="{{lbSrc}}" alt="{{lbAlt}}">
+        <button type="button" onClick="{{lbClose}}" aria-label="Close" style="top: 20px; right: 20px;">✕</button>
+        <button type="button" onClick="{{lbPrev}}" aria-label="Previous poster" style="left: 20px; top: 50%;">←</button>
+        <button type="button" onClick="{{lbNext}}" aria-label="Next poster" style="right: 20px; top: 50%;">→</button>
+        <span style="position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; color: #FFFFFF; font-size: 14px;">{{lbAlt}} · {{lbN}}</span>
+      </div>
+    </sc-if>
+    <a href="Work-branding.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 112px; padding: 32px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); text-decoration: none;">
+      <span><span class="label" style="display: block;">Next</span><span style="display: block; margin-top: 10px; font-size: clamp(28px, 3.4vw, 52px); font-weight: 600; letter-spacing: -0.05em;">Branding</span></span>
+      <span style="font-size: 40px;">→</span>
+    </a>
+  </main>
+
+  <footer style="border-top: 1px solid var(--rule); padding: 56px 28px 40px; margin-top: 96px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px; align-items: end;">
+      <div>
+        <p class="label" style="margin-bottom: 14px;">Where I’ve worked</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.9; color: var(--body2);"><a href="Client-startup-bangladesh.dc.html">Startup Bangladesh</a> · <a href="Org-cop-culture.dc.html">Cop Culture</a> · <a href="Org-nuport.dc.html">Nuport</a> · <a href="Org-starbase.dc.html">Starbase</a> · <a href="Org-mechanic-dako.dc.html">Mechanic Dako</a> · <a href="Org-coal-and-coffee.dc.html">Coal &amp; Coffee</a> · <a href="Org-winterhill-media.dc.html">Winterhill Media</a></p>
+        <p style="margin: 20px 0 0; font-size: 14px; display: flex; gap: 20px; flex-wrap: wrap;"><a href="https://www.instagram.com/yonduwu" target="_blank" rel="noopener noreferrer" style="text-decoration-color: var(--accent); text-underline-offset: 4px;">Instagram ↗</a><a href="https://www.behance.net/sazzadrahman_" target="_blank" rel="noopener noreferrer" style="text-decoration-color: var(--accent); text-underline-offset: 4px;">Behance ↗</a></p>
+      </div>
+      <div style="text-align: right;">
+        <p style="margin: 0; font-size: clamp(48px, 7vw, 96px); font-weight: 500; line-height: .9; letter-spacing: -0.06em;"><span style="color: var(--accent);">let’s create</span><br>something.</p>
+        <a href="mailto:sazzadrahman73157@gmail.com" style="display: inline-block; margin-top: 18px; font-size: clamp(18px, 2vw, 24px); font-weight: 500; letter-spacing: -0.03em; text-decoration-color: var(--accent); text-underline-offset: 5px;">sazzadrahman73157@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7600}}'>
+var PH = [["/_blob/cc4c8b1157a5a9f6ae36b218b9891ad2", "Valentine’s Day post with two hands holding desserts"], ["/_blob/ce5e0b3685c6e656d410debb902345b2", "Illustrated post: not just a GPA, celebrate with Dessert Delight"], ["/_blob/0b0460ff6b716c0ac21bc151da2f8895", "Pudding cups in six flavours"], ["/_blob/2dfeaf20b97f7aa8c913dd20341f259a", "Croissant rolls, BDT 80"], ["/_blob/e66c85b89e5e81ea5d037671bcf19e17", "Brownie: fudgy, rich, irresistible"], ["/_blob/2109c06d15b0bc3543c5e9eee5689085", "Coffee and a chat on the table"], ["/_blob/6159d21777a5a14c8a2bb7f4837e7806", "Custom cake: you set the design, we make it fine"], ["/_blob/45728fb1a8db0b184aa40298e4f80d01", "Illustrated rider: we are now delivering in Mirpur"], ["/_blob/a6b763d217720db60fc46831e6ea3a4b", "Eid al-Adha post with an ice cream cone in a field"], ["/_blob/1e1ef7e22dc926ae18f9662b9d4120b4", "Tiramisu cheesecake series, slide 1"], ["/_blob/c9bf3acfadf15b878568c528d97b0e39", "Introducing tiramisu cheesecake"], ["/_blob/d2e9d764dd9331cf91ec78852a745ad6", "Tiramisu close up: Mmhm"], ["/_blob/cf54b4eb5c47c0e0fbdbdee79063d79f", "Tiramisu: the season is giving"], ["/_blob/6872bd16277991348aa2de2bce0a3acb", "Texture of things we love: cheesecake"], ["/_blob/61f4b02e9eb25b1fdaf711ccaf8efa45", "Texture of things we love: red velvet"], ["/_blob/9e64be9d14aceca30ac7b63d29487357", "Texture of things we love: chocolate spread"], ["/_blob/51538555ff741deb606015b4ade4e15b", "Texture of things we love: coffee beans"], ["/_blob/0721823f53ddce2bccd7ddb293e992a3", "Introducing Nutella cheesecake"], ["/_blob/e564a5c97cfa2b3014bf7e8c2982c091", "More than 14 lakh farmers affected across 23 districts"], ["/_blob/94e13fef0ea09de6095a1a77998b1a4a", "9.86 lakh tonnes of crops damaged in the August flood"], ["/_blob/60fd5a2c5c316e7fa354c1966108ab91", "Intern testimonial for Agronochain"], ["/_blob/2938a5f6b2d9d5e800ca45d4fbe4b06e", "International Women’s Day testimonial for Code 19"], ["/_blob/d5808315cebe112f00f653e620d8d6e1", "International Women’s Day for Code 19"], ["/_blob/a954bb58f2eb93ac0e468e9465cdb521", "Independence Day post for Code 19"], ["/_blob/8b80d54b0f62fbc54b412591fb2ec14c", "Pohela Boishakh post"], ["/_blob/1e890cee5739d91cb5a2e100a00b614f", "Code 19, official education partner of Arduino in Bangladesh"], ["/_blob/61df4ef6aab10a7aa00b512afef949d1", "Farm Source: join our team"], ["/_blob/1c58befe90329d8f41a14fd81efe5102", "Farm Source mozzarella, available on Pandamart"], ["/_blob/5a98a44959223762d629c78e4559c7f1", "Farm Source, now available at Utshab"], ["/_blob/295a62e7564dd79c23d272138948a267", "We are hiring: research associate"], ["/_blob/c83b0c9217d807c713e9f6c2fed15254", "Unlimited Fuchka Fest event cover"], ["/_blob/2f5d8886d57b782241fecd6a9aafa0e7", "Unlimited Fuchka Fest story with a Register now button"], ["/_blob/8c0441a7caa9137dfa20033714328e0f", "Two Fuchka Fest banners mocked up on a wall"], ["/_blob/c485e9af1cd8459e79bed74fba4cef16", "Starbase poster: divided by generation, united by passion"], ["/_blob/3afda1ab4854c476cfafcc517ddc8aa9", "ShareTrip wins a SriLankan Airlines award of excellence"], ["/_blob/15eb12f1ec40cef279d259c002c32ec5", "Startup Bangladesh joins the DIIT freshers’ reception"], ["/_blob/3e871726712ae0565b1a810468e1075a", "iFarmer at Food Forward"], ["/_blob/399e7d27b111673902f12c8fceb8bd10", "Pathao leadership training"], ["/_blob/3ed748af03f49f6e2b7dd57fdc427c11", "iFarmer named a LAIF finalist"], ["/_blob/204f0a63e80e4f8fb3703227f2b7b59e", "ShareTrip wins Robi’s partner excellence award"], ["/_blob/e64e47355ad77e17f1c7fa24cb6d6236", "Jahangirnagar University merch stamp"], ["/_blob/7acad2a6741529db788b78c811c842a0", "Brutal Rhythms: echoes in concrete, colour version"], ["/_blob/726c596ce3316bad3ce3ce1067c02432", "Brutal Rhythms: echoes in concrete, building version"]];
+class Component extends DCLogic {
+  constructor(props){ super(props); this.state = Object.assign({ theme: 'light' }, { lb: -1 }); }
+
+  componentDidMount(){
+    if (typeof window === 'undefined') return;
+    var saved = null; try { saved = window.localStorage.getItem('mekanik-theme'); } catch(_){}
+    var dark = false; try { dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch(_){}
+    var t = (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light');
+    if (t !== this.state.theme) this.setState({ theme: t });
+  }
+  themeVals(){
+    var s = this.state; var self = this;
+    return { theme: s.theme, isDark: s.theme === 'dark', isLight: s.theme !== 'dark',
+      themeLabel: s.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      toggleTheme: function(){ var t = self.state.theme === 'dark' ? 'light' : 'dark'; self.setState({ theme: t }); try { window.localStorage.setItem('mekanik-theme', t); } catch(_){} } };
+  }
+
+  renderVals(){
+    var s = this.state; var self = this;
+    return Object.assign(this.themeVals(), (function(){ var o = {}; var n = PH.length; var i = s.lb;
+  PH.forEach(function(_, j){ o['open' + j] = function(){ self.setState({ lb: j }); }; });
+  o.lbOpen = i >= 0; o.lbSrc = i >= 0 ? PH[i][0] : ''; o.lbAlt = i >= 0 ? PH[i][1] : ''; o.lbN = (i + 1) + ' / ' + n;
+  o.lbClose = function(){ self.setState({ lb: -1 }); };
+  o.lbPrev = function(){ self.setState({ lb: (self.state.lb - 1 + n) % n }); };
+  o.lbNext = function(){ self.setState({ lb: (self.state.lb + 1) % n }); };
+  return o; })());
+  }
+}
+</script>
+</body>
+</html>

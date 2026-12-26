@@ -1,0 +1,14 @@
+---
+import { ROUTES, buildPage } from '../lib/build-page.mjs';
+import { loadContent } from '../lib/sanity.mjs';
+
+export async function getStaticPaths() {
+  return ROUTES.map((r) => ({ params: { slug: r.path === '/' ? undefined : r.path.slice(1) }, props: { file: r.file } }));
+}
+const content = await loadContent();
+const { head, body } = buildPage(Astro.props.file, content);
+---
+<html lang="en">
+<head><Fragment set:html={head} /></head>
+<body><Fragment set:html={body} /></body>
+</html>

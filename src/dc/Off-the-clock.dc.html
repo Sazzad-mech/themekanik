@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Off the clock — the mekanik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+body:has(.site[data-theme="dark"]){background:#0B0B0C}
+.site{--bg:#FFFFFF;--ink:#111111;--muted:#6B6B6B;--body2:#3F3F46;--rule:#E6E6E6;--accent:#0062FF;--ph:#F2F3F6;--ph-ink:#7A7A85;--card:#FAFAFB;transition:background-color .3s ease,color .3s ease}
+.site[data-theme="dark"]{--bg:#0B0B0C;--ink:#F2F2F2;--muted:#9A9AA3;--body2:#C4C4CB;--rule:#26262A;--accent:#5AA9FF;--ph:#17171A;--ph-ink:#8A8A94;--card:#121215}
+a{color:inherit}a:hover{color:var(--accent)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.label{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.h2{margin:0;font-size:clamp(32px,3.6vw,54px);font-weight:600;line-height:1;letter-spacing:-0.05em}
+.p{margin:0;font-size:18px;line-height:1.6;letter-spacing:-0.01em;color:var(--body2)}
+.p strong{color:var(--ink)}
+.ph{position:relative;background:var(--ph);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ph-ink);font-size:13px;line-height:1.4;padding:16px;box-sizing:border-box}
+.chap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:28px;padding:104px 0 0}
+.chap-head{grid-column:1 / span 4}
+.chap-body{grid-column:6 / -1;display:flex;flex-direction:column;gap:18px}
+.num{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+.kicker{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.k-problem{background:#FFE9E7;color:#B42318}
+.k-fix{background:#E6EFFF;color:#0047B8}
+.site[data-theme="dark"] .k-problem{background:#3A1512;color:#FF9A8F}
+.site[data-theme="dark"] .k-fix{background:#0F2447;color:#9CC4FF}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rule);font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+a.chip:hover{border-color:var(--accent);color:var(--accent)}
+.theme{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--rule);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.theme:hover{border-color:var(--accent);color:var(--accent)}
+.nav a{text-decoration:none;font-size:15px;font-weight:500;letter-spacing:-0.01em;padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover{border-bottom-color:var(--accent)}
+.toc a{text-decoration:none;display:flex;gap:10px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule);font-size:15px;font-weight:500}
+.tab{font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer}
+.box{border:1px solid var(--rule);border-radius:14px;padding:22px;box-sizing:border-box;background:var(--card)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;padding:9px 0;border-top:1px solid var(--rule)}
+.check:first-child{border-top:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 18px 34px minmax(0,1.1fr);align-items:center;gap:10px;padding:7px 8px;border-radius:10px;font-size:13px}
+.row.hit{background:var(--accent);color:#FFFFFF}
+.row.hit .muted{color:rgba(255,255,255,.8)}
+.muted{color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.node{min-height:84px;border-radius:12px;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;font-weight:600;letter-spacing:-0.02em}
+.node small{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.node.auto{background:var(--accent);color:#FFFFFF}
+.node.human{border:1.5px solid var(--rule);color:var(--ink)}
+.bar{height:44px;border-radius:8px;display:flex;align-items:center;padding:0 14px;box-sizing:border-box;font-size:14px;font-weight:600;white-space:nowrap}
+.try{display:flex;flex-direction:column;gap:12px;flex:none}
+.try .imgs{display:flex;gap:12px;height:300px}
+.try .imgs img{height:300px;width:auto;display:block}
+.next:hover{background:#004FD1 !important;color:#FFFFFF !important}
+@media (max-width:900px){
+.chap-head,.chap-body{grid-column:1 / -1 !important}
+.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hide-m{display:none !important}
+.top{flex-direction:column;align-items:flex-start !important}
+.stack > *{grid-column:1 / -1 !important}
+.stack{grid-template-columns:minmax(0,1fr) !important}
+.try{flex:1 1 100%}
+.try .imgs{height:auto}
+.try .imgs img{height:auto;width:100%;max-width:100%;min-width:0}
+}
+
+[lang="bn"]{font-family:'Hind Siliguri','Inter Tight',sans-serif;letter-spacing:0;line-height:1.7}
+.c-tof{background:var(--accent)}
+.c-mof{background:#8DB8FF}
+.site[data-theme="dark"] .c-mof{background:#2F5FA8}
+.c-bof{background:var(--ink)}
+.hbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;margin:10px 0;font-size:14px;font-weight:600}
+.hbar .track{height:20px;background:var(--ph);border-radius:4px;overflow:hidden}
+.hbar .track span{display:block;height:100%}
+.phone{aspect-ratio:9 / 16;width:100%;border-radius:14px;background:var(--ph);display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;box-sizing:border-box;font-size:12px;line-height:1.4;color:var(--ph-ink)}
+.slot{aspect-ratio:4 / 5;border:1.5px dashed var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box;font-size:12px;color:var(--ph-ink)}
+.beat{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px);gap:24px;padding:18px 0;border-top:1px dashed var(--rule)}
+.beat:first-of-type{border-top:none}
+.beat .line{margin:0;font-size:16px;line-height:1.7}
+.note{border-left:3px solid var(--ink);padding:2px 0 2px 12px;font-size:13px;line-height:1.5}
+.note p{margin:0 0 6px}.note strong{display:block}
+.m-hook{color:#C93434;background:rgba(201,52,52,.1);padding:1px 3px;border-radius:3px}
+.m-filter{color:#2B8549;background:rgba(43,133,73,.12);padding:1px 3px;border-radius:3px}
+.m-friction{color:var(--accent);background:rgba(0,98,255,.1);padding:1px 3px;border-radius:3px}
+.m-demo{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.stop{position:relative;padding-top:34px}
+.stop::before{content:"";position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-sizing:border-box}
+.stop.avoid::before{border-color:#E5484D}
+.ttable{width:100%;border-collapse:collapse;font-size:15px}
+.ttable th,.ttable td{text-align:left;vertical-align:top;padding:13px 16px;border-top:1px solid var(--rule)}
+.ttable th{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:none}
+.ttable td:first-child{width:30%;font-weight:600}
+@media (max-width:900px){.beat{grid-template-columns:minmax(0,1fr)}}
+.site[data-theme="dark"] .logo-adapt{filter:invert(1) hue-rotate(180deg)}
+.reel{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:9 / 16;width:100%;border-radius:14px;background:#111111;color:#FFFFFF;text-decoration:none;padding:16px;box-sizing:border-box;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.reel .play{width:52px;height:52px;border-radius:50%;background:#FFFFFF;color:#111111;display:flex;align-items:center;justify-content:center;align-self:center}
+.reel:hover .play{background:var(--accent);color:#FFFFFF}
+.site{overflow-x:clip}
+.ot-sec{padding:136px 0 0}
+.ot-kick{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.ot-h{margin:14px 0 0;font-size:clamp(40px,5.4vw,80px);font-weight:600;line-height:.94;letter-spacing:-0.055em}
+.ot-lede{margin:22px 0 0;max-width:640px;font-size:clamp(19px,1.8vw,24px);line-height:1.5;letter-spacing:-0.015em;color:var(--body2)}
+.ot-p{margin:0;font-size:18px;line-height:1.65;letter-spacing:-0.01em;color:var(--body2)}
+.ot-media{width:100%;display:block;object-fit:cover;border-radius:6px}
+.ch{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;margin-top:88px}
+.ch-num{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+.ch-h{margin:10px 0 14px;font-size:clamp(26px,2.6vw,36px);font-weight:600;line-height:1.1;letter-spacing:-0.04em}
+.qbtn{font-family:'Inter Tight',sans-serif;text-align:left;font-size:16px;font-weight:600;min-height:56px;padding:12px 18px;border-radius:12px;cursor:pointer;width:100%;box-sizing:border-box}
+.qbtn:hover{border-color:var(--accent) !important}
+.pbtn{font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:700;min-height:48px;padding:0 22px;border-radius:999px;border:none;background:var(--ink);color:var(--bg);cursor:pointer}
+.pbtn:hover{background:var(--accent);color:#FFFFFF}
+.pbtn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.thumb{padding:0;border:2px solid transparent;border-radius:6px;background:none;cursor:pointer;overflow:hidden;display:block}
+.thumb[aria-pressed="true"]{border-color:var(--accent)}
+.wall{position:relative;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:96px 28px 110px;background:#E9E3D8;color:#1A1612}
+.poster{position:relative;margin:0;background:#FFFFFF;padding:8px;box-shadow:0 18px 30px -18px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.12)}
+.poster img{width:100%;aspect-ratio:2 / 3;object-fit:cover;display:block}
+.pin{position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#C8372D;box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.band{display:grid;gap:10px}
+.band img{width:100%;height:100%;object-fit:cover;display:block;border-radius:3px}
+@media (max-width:900px){.ch > *{grid-column:1 / -1 !important}.grid2 > *{grid-column:1 / -1 !important}.grid2{grid-template-columns:minmax(0,1fr) !important}}
+</style>
+</helmet>
+<div class="site" data-theme="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; min-height: 100vh;">
+
+  <!-- TOP BAR (shared) -->
+  <header class="top" style="display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 18px 28px; border-bottom: 1px solid var(--rule);">
+    <a href="Home-alt.dc.html" style="text-decoration: none; display: flex; align-items: baseline; gap: 12px;">
+      <span style="font-weight: 600; font-size: 24px; letter-spacing: -0.045em;">the mekanik</span>
+      <span class="hide-m" style="font-size: 13px; color: var(--muted);">a person in progress</span>
+    </a>
+    <nav aria-label="Main" class="nav" style="display: flex; gap: 28px; flex-wrap: wrap; align-items: center;">
+      <a href="Home-alt.dc.html">Desk</a>
+      <a href="Home-alt.dc.html#desk">Work</a>
+      <a href="Where-ive-worked.dc.html">Where I’ve worked</a>
+      <a href="Off-the-clock.dc.html" aria-current="page" style="border-bottom-color: var(--accent);">Off the clock</a>
+      <button type="button" class="theme" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path></svg></sc-if>
+      </button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <p style="margin: 64px 0 0; font-size: 15px; color: var(--muted);"><strong style="color: var(--ink);">Off the clock.</strong> Who I am as a person, apart from the work.</p>
+    <section aria-label="Motto of life" class="grid2" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px 40px; align-items: center; padding: 32px 0 0;">
+      <div style="grid-column: 1 / span 6; position: relative;">
+        <img src="/_blob/4fd3884382909e9a16dc13e4a1f30e29" alt="Me in front of a whiteboard graph. The vertical axis says find out, the horizontal axis says fuck around, and the line only goes up." style="width: 100%; display: block; border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45);">
+        <span style="position: absolute; left: -14px; bottom: 28px; background: var(--accent); color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 10px 14px; transform: rotate(-3deg);">This picture says a lot about me</span>
+      </div>
+      <div style="grid-column: 7 / -1; display: flex; flex-direction: column; gap: 22px;">
+        <p class="ot-kick">Motto of life</p>
+        <h1 style="margin: 0; font-size: clamp(48px, 6.4vw, 104px); font-weight: 600; line-height: .9; letter-spacing: -0.065em;">Fuck around.<br><span style="color: var(--accent);">Find out.</span></h1>
+        <p class="ot-p" style="font-size: 20px;">It’s how I function. The more you fuck around, the more you find out. If you don’t fuck around, you’ll never find out.</p>
+        <p class="ot-p">Trying things. Learning. Exploring. Chasing whatever’s new. Taking the leap without knowing where I’ll land. It might work, it might not. But you’ll never know unless you jump.</p>
+      </div>
+    </section>
+    <section id="scooter" class="ot-sec">
+      <p class="ot-kick">01 · On two wheels since grade 6</p>
+      <h2 class="ot-h">How I clear my head.</h2>
+      <p class="ot-lede">In grade 6, my dad bought me my first cycle. I don’t think I’ve stopped riding since.</p>
+      <div class="grid2" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; margin-top: 56px;">
+        <div style="grid-column: 1 / span 6; grid-row: span 2;"><img class="ot-media" src="/_blob/aba6f95c2a8194863e1b936db2c4984e" alt="Four of us with our cycles, silhouetted against a sunset by the water" loading="lazy" style="aspect-ratio: auto; height: 100%;"></div>
+        <div style="grid-column: 7 / span 3;"><img class="ot-media" src="/_blob/c689c7ccd6aa333bb9e1e602a153ce6a" alt="Me standing with my cycle outside a building" loading="lazy" style="aspect-ratio: 3 / 4;"></div>
+        <div style="grid-column: 10 / span 3;"><img class="ot-media" src="/_blob/16db04314ed0f611a4bd5587a7d1578a" alt="Two cycles parked by a still lake at dusk" loading="lazy" style="aspect-ratio: 3 / 4;"></div>
+        <div style="grid-column: 7 / span 3;"><img class="ot-media" src="/_blob/7e9aa1ba8cd909f33a456143250ee222" alt="Me walking my cycle along the water" loading="lazy" style="aspect-ratio: 3 / 4;"></div>
+        <div style="grid-column: 10 / span 3;"><img class="ot-media" src="/_blob/fe1f0a7091af2bacb1b04e5e74218f50" alt="Friends and cycles silhouetted at sunset" loading="lazy" style="aspect-ratio: 3 / 4;"></div>
+        <div style="grid-column: 1 / span 3;"><img class="ot-media" src="/_blob/d65ce63d4ee7bb19f6091643ee5ce528" alt="Friends sitting by the river with our cycles" loading="lazy" style="aspect-ratio: 3 / 4;"></div>
+        <div style="grid-column: 4 / span 3;"><img class="ot-media" src="/_blob/c3e3daa96b42d8f198b9b0352d956ebe" alt="My cycle under a big tree in an open field" loading="lazy" style="aspect-ratio: 3 / 4;"></div>
+        <div style="grid-column: 7 / span 3;"><img class="ot-media" src="/_blob/173484e3445670a090f1aac6759416e9" alt="My cycle on an empty road as a plane flies over" loading="lazy" style="aspect-ratio: 3 / 4;"></div>
+        <div style="grid-column: 10 / span 3;"><img class="ot-media" src="/_blob/8511a1d006c184b07d00ebafca402a51" alt="My cycle parked against a concrete wall by a red door" loading="lazy" style="aspect-ratio: 3 / 4;"></div>
+      </div>
+      <div class="grid2" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; margin-top: 40px;">
+        <p class="ot-p" style="grid-column: 1 / span 6;">That first cycle turned into years of memories, and a few new bikes along the way. My favourite thing to do became going outside: riding out with friends to the river, the fields, anywhere with a sky. Touching grass, literally. For a while I even flipped bikes to make pocket money.</p>
+        <p class="ot-p" style="grid-column: 7 / span 6;">These days it’s a white scooter that still doesn’t have a name. It’s the grown-up version of the same thing. When my head gets loud, I ride until it’s quiet again.</p>
+      </div>
+
+      <div class="ch">
+        <div style="grid-column: 1 / span 7;"><video class="ot-media" autoplay muted loop playsinline preload="metadata" poster="/_blob/b009df86914005fd4b2147d4bad66170" src="/_blob/97d13b8c86358de9ef3cb17d1aa819a1" aria-label="Me walking up to my scooter and getting on" style="aspect-ratio: 16 / 10;"></video></div>
+        <div style="grid-column: 9 / -1;"><p class="ch-num">I.</p><h3 class="ch-h">It starts with getting on.</h3><p class="ot-p">There’s rarely a destination. I don’t need one. The moment I’m on and moving, something in my face changes on its own: the people who know me will tell you it’s a smile I don’t really control.</p></div>
+      </div>
+
+      <div class="ch">
+        <div style="grid-column: 1 / span 4; grid-row: 1;"><p class="ch-num">II.</p><h3 class="ch-h">A few minutes in, the noise goes quiet.</h3><p class="ot-p">The unanswered messages, the half-finished decks, the plans for next week: they’re all loud when I sit still. On the road they fall behind. It’s just traffic, wind and whatever colour the sky has decided to be.</p></div>
+        <div style="grid-column: 5 / span 5; grid-row: 1;"><video class="ot-media" autoplay muted loop playsinline preload="metadata" poster="/_blob/7552f14500528b158735323b1251266c" src="/_blob/04b1575dcd3cd376b58a023f00c1001a" aria-label="The speedometer of my scooter against a pink evening sky" style="aspect-ratio: 16 / 9;"></video></div>
+        <div style="grid-column: 10 / -1; grid-row: 1;"><video class="ot-media" autoplay muted loop playsinline preload="metadata" poster="/_blob/73ebac1467634e4d94bef8ad9aed630e" src="/_blob/39de1954b9278367cb50d758e817e96a" aria-label="Me riding through a busy street in sunglasses" style="aspect-ratio: 9 / 16;"></video></div>
+      </div>
+
+      <div class="ch">
+        <div style="grid-column: 1 / span 3;"><video class="ot-media" autoplay muted loop playsinline preload="metadata" poster="/_blob/7aed6d72fc1d376fa03414e10b4d0578" src="/_blob/0739f400b024feee9d5d02e79b5598fc" aria-label="My scooter parked on the grass by a lake" style="aspect-ratio: 9 / 16;"></video></div>
+        <div style="grid-column: 4 / span 5;"><img class="ot-media" src="/_blob/1fabce8bb21bbd5a7e399082cb00684a" alt="My scooter parked under a wall of red bougainvillea" loading="lazy" style="aspect-ratio: 4 / 3;"></div>
+        <div style="grid-column: 10 / -1;"><p class="ch-num">III.</p><h3 class="ch-h">Sometimes I stop.</h3><p class="ot-p">For a lake I didn’t know was there. For a wall that’s exploded into bougainvillea. I park, look for a minute, take a photo, and keep going.</p></div>
+      </div>
+
+      <div class="ch">
+        <div style="grid-column: 1 / span 4;"><p class="ch-num">IV.</p><h3 class="ch-h">And sometimes, not alone.</h3><p class="ot-p">Late-night rides with a friend are a different kind of quiet. Louder, blurrier, better.</p></div>
+        <div style="grid-column: 6 / span 5;"><img class="ot-media" src="/_blob/cfe59a7ed767f5a976f660f6b14975dc" alt="A blurry late-night selfie of me and a friend riding" loading="lazy" style="aspect-ratio: 4 / 5;"></div>
+      </div>
+      <p style="margin: 64px 0 0; font-size: 15px; color: var(--muted);">Still taking name suggestions for the scooter.</p>
+    </section>
+    <section id="strays" class="ot-sec">
+      <p class="ot-kick">02 · Never too busy for a cat</p>
+      <h2 class="ot-h">There’s always cat food in my bag.</h2>
+      <p class="ot-lede">No matter how much of a rush I’m in, I stop to greet a cat. Say hi, give it a pet, leave a little food. I love cats. I love dogs. I love animals, full stop. And whatever’s left over at home goes to the dogs on our road.</p>
+      <div class="grid2" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; margin-top: 56px; align-items: start;">
+        <div style="grid-column: 1 / span 6; position: relative;">
+          <button type="button" onClick="{{nextStray}}" aria-label="Show the next stray" style="padding: 0; border: none; background: none; cursor: pointer; display: block; width: 100%;">
+            <sc-if value="{{stray.isVid}}" hint-placeholder-val="{{ false }}"><video class="ot-media" autoplay muted loop playsinline src="{{stray.vsrc}}" poster="{{stray.src}}" aria-label="{{stray.alt}}" style="aspect-ratio: 4 / 5; border-radius: 12px;"></video></sc-if>
+            <sc-if value="{{stray.isImg}}" hint-placeholder-val="{{ true }}"><img class="ot-media" src="{{stray.src}}" alt="{{stray.alt}}" style="aspect-ratio: 4 / 5; border-radius: 12px;"></sc-if>
+          </button>
+          <span style="position: absolute; top: 16px; left: 16px; background: #FFFFFF; color: #111111; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700;">{{strayN}}</span>
+        </div>
+        <div style="grid-column: 7 / -1; display: flex; flex-direction: column; gap: 22px;">
+          <p style="margin: 0; font-size: clamp(24px, 2.4vw, 34px); font-weight: 600; line-height: 1.2; letter-spacing: -0.035em;">Some of the friends I’ve made on the street. Tap the photo to meet the next one.</p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+            <button type="button" class="pbtn" onClick="{{giveTreat}}">Give a treat</button>
+            <button type="button" class="pbtn ghost" onClick="{{nextStray}}">Next stray →</button>
+          </div>
+          <div style="display: flex; gap: 28px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);">
+            <span><span style="display: block; font-size: 44px; font-weight: 700; letter-spacing: -0.05em; line-height: 1;">{{treats}}</span><span style="font-size: 13px; color: var(--muted);">treats you’ve given</span></span>
+            <span style="font-size: 15px; color: var(--body2);">{{treatLine}}</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px;">
+            <sc-for list="{{strayThumbs}}" as="t" hint-placeholder-count="23"><button type="button" class="thumb" onClick="{{t.pick}}" aria-pressed="{{t.on}}" aria-label="{{t.alt}}"><img src="{{t.src}}" alt="" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;"></button></sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="photos" class="ot-sec">
+      <p class="ot-kick">03 · Photography</p>
+      <h2 class="ot-h">What I shoot when nobody asked.</h2>
+      <p class="ot-lede">I’ve been paid to photograph food and products. These are different: shot on walks and rides, because the light did something I didn’t want to miss. I’ve grouped them by colour, the way they live in my head.</p>
+      <div style="margin-top: 48px;"><div style="display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 18px;"><span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: 6px;">Warm</span><div data-cms="otc-photos-warm" class="band" style="grid-template-columns: repeat(6, minmax(0, 1fr));"><img src="/_blob/3df6ab018a67ff91b30e5ab7c0ad7d41" alt="Neon red and blue light on a dark shopfront" loading="lazy" style="aspect-ratio: 4 / 5;"><img src="/_blob/ad9c31d18a622b1ce893930dc95d6cce" alt="A face in silhouette against an orange wall" loading="lazy" style="aspect-ratio: 4 / 5;"><img src="/_blob/fe1b150cc2450a5f861ff2aa4fc11760" alt="Orange sunset over a flyover and a parked car" loading="lazy" style="aspect-ratio: 4 / 5;"><img src="/_blob/58b099d648f6b4ba34ac3f964d04efbb" alt="A long yellow-lit corridor" loading="lazy" style="aspect-ratio: 4 / 5;"><img src="/_blob/56912daef57f21de1ff84f6215a43ede" alt="A man at a lit ATM booth at night" loading="lazy" style="aspect-ratio: 4 / 5;"><img src="/_blob/52edc4a4dd83ed859af3ba3af8db9ae3" alt="A portrait on concrete steps in wide trousers" loading="lazy" style="aspect-ratio: 4 / 5;"></div></div><div style="display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 18px;"><span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: 6px;">Fog</span><div data-cms="otc-photos-fog" class="band" style="grid-template-columns: repeat(2, minmax(0, 1fr));"><img src="/_blob/e28d192c1a0467563bfddddcb73ce6c2" alt="Silhouettes of people in thick fog" loading="lazy" style="aspect-ratio: 16 / 10;"><img src="/_blob/06637cf5f069ef40a4c3681a305466a3" alt="Two friends on a foggy rooftop" loading="lazy" style="aspect-ratio: 16 / 10;"></div></div><div style="display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 18px;"><span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: 6px;">Night</span><div data-cms="otc-photos-night" class="band" style="grid-template-columns: repeat(3, minmax(0, 1fr));"><img src="/_blob/8c2fed97040b888add461791406d8c4a" alt="An office block with teal-lit windows" loading="lazy" style="aspect-ratio: 4 / 5;"><img src="/_blob/84a9fe2bbb39f4a2fc245b985e0ff67c" alt="An empty street under blue streetlights" loading="lazy" style="aspect-ratio: 4 / 5;"><img src="/_blob/ba28d301a74cdd6456cf984281731a3c" alt="A building seen through a dark doorway" loading="lazy" style="aspect-ratio: 4 / 5;"></div></div><div style="display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 18px;"><span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: 6px;">Blue</span><div data-cms="otc-photos-blue" class="band" style="grid-template-columns: repeat(4, minmax(0, 1fr));"><img src="/_blob/f2408ee7b580623cba8d487b757db304" alt="A curved white building against blue sky" loading="lazy" style="aspect-ratio: 4 / 5;"><img src="/_blob/e1eab0d86c44741731361304b5fadb19" alt="Old buildings in Dhaka under a clear sky" loading="lazy" style="aspect-ratio: 4 / 5;"><img src="/_blob/d3e3011e2419043f2809a0d60635a6ef" alt="Two silhouettes walking at blue hour" loading="lazy" style="aspect-ratio: 4 / 5;"><img src="/_blob/44b3666b18f6361f3ed3199d27ec5567" alt="Purple fire against black" loading="lazy" style="aspect-ratio: 4 / 5;"></div></div></div>
+      <a href="https://www.instagram.com/yonduwu" target="_blank" rel="noopener noreferrer" style="margin-top: 40px; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 22px; border: 1px solid var(--rule); border-radius: 14px; text-decoration: none; background: var(--card);">
+        <span style="width: 72px; height: 72px; border-radius: 50%; padding: 3px; background: linear-gradient(45deg, #F9CE34, #EE2A7B, #6228D7); box-sizing: border-box;"><img src="/_blob/94d3cb42f909da19271ff8a0a185d8d7" alt="" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 3px solid var(--card); box-sizing: border-box;"></span>
+        <span><span style="display: block; font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">@yonduwu</span><span style="display: block; margin-top: 4px; font-size: 15px; color: var(--muted);">More of this, and the occasional bad joke, on Instagram.</span></span>
+        <span class="pbtn" style="display: inline-flex; align-items: center;">Follow ↗</span>
+      </a>
+    </section>
+    <section id="films" class="ot-sec" style="padding-bottom: 0;">
+      <div class="wall">
+        <div style="max-width: 1304px; margin: 0 auto;">
+          <p class="ot-kick" style="color: #B5332A;">04 · Movies I love</p>
+          <h2 class="ot-h" style="color: #1A1612;">Crime drama, mostly.</h2>
+          <p class="ot-lede" style="color: #4A4038;">People making terrible decisions, with excellent dialogue. If my room had one wall left, this is what would be on it. The two at the top are the ones I’d rewatch tonight.</p>
+          <div data-cms="otc-films-favourites" style="display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; gap: 80px; margin-top: 64px;">
+            <div><figure class="poster" style="transform: rotate(-2deg);"><span class="pin" aria-hidden="true"></span><img src="/_blob/a96310b1bcdac6eb803168ab6bc5a254" alt="Reservoir Dogs poster" loading="lazy"></figure><p style="margin: 22px 0 0; text-align: center; font-size: 15px; font-weight: 700;">Reservoir Dogs <span style="color: #B5332A;">· favourite</span></p></div>
+            <div><figure class="poster" style="transform: rotate(1.5deg);"><span class="pin" aria-hidden="true"></span><img src="/_blob/82f97a1c00147e04ab2e9165443043cc" alt="Heat poster" loading="lazy"></figure><p style="margin: 22px 0 0; text-align: center; font-size: 15px; font-weight: 700;">Heat <span style="color: #B5332A;">· favourite</span></p></div>
+          </div>
+          <div data-cms="otc-films-wall" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 28px; margin-top: 72px;"><figure class="poster" style="transform: rotate(-1.5deg);"><span class="pin" aria-hidden="true"></span><img src="/_blob/7883cbc9724edc0090064714b2de8fc7" alt="Gangs of Wasseypur poster" loading="lazy"></figure><figure class="poster" style="transform: rotate(2deg);"><span class="pin" aria-hidden="true"></span><img src="/_blob/8dc877019072e27fc6c88097c9cb9152" alt="Goodfellas poster" loading="lazy"></figure><figure class="poster" style="transform: rotate(-1deg);"><span class="pin" aria-hidden="true"></span><img src="/_blob/93e5d849da1282eb02dbcdd55279829a" alt="A Bronx Tale poster" loading="lazy"></figure><figure class="poster" style="transform: rotate(1.5deg);"><span class="pin" aria-hidden="true"></span><img src="/_blob/e87fdab214d4a804eb48d604bc961573" alt="Jackie Brown poster" loading="lazy"></figure><figure class="poster" style="transform: rotate(-2deg);"><span class="pin" aria-hidden="true"></span><img src="/_blob/b3bf38935bfcc30568ab9cbdd9aa378d" alt="Once Upon a Time in Hollywood poster" loading="lazy"></figure><figure class="poster" style="transform: rotate(1deg);"><span class="pin" aria-hidden="true"></span><img src="/_blob/4aa401c6f06ebbefd88ae3b321d5522d" alt="Nightcrawler poster" loading="lazy"></figure><figure class="poster" style="transform: rotate(-1.5deg);"><span class="pin" aria-hidden="true"></span><img src="/_blob/461e505a512397b274a73939442d0ef8" alt="Prisoners poster" loading="lazy"></figure><figure class="poster" style="transform: rotate(2deg);"><span class="pin" aria-hidden="true"></span><img src="/_blob/223f9cac9559a6605b5c4467bf51e945" alt="Raman Raghav 2.0 poster" loading="lazy"></figure></div>
+          <p style="margin: 48px 0 0; font-size: 15px; color: #4A4038; text-align: center;">Honourable mention, loudly: <strong>Gangs of Wasseypur</strong>. I’ll defend it in any argument.</p>
+        </div>
+      </div>
+    </section>
+    <section id="music" class="ot-sec">
+      <p class="ot-kick">05 · Music I like</p>
+      <h2 class="ot-h">On repeat.</h2>
+      <p class="ot-lede">My music taste doesn’t stay in one country: Ohio, Lahore by way of the Netherlands, and Dhaka.</p>
+      <div data-cms="otc-music" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 48px;">
+        <figure style="margin: 0;"><img src="/_blob/d00ac105b98d7430167ba31fe0fcec19" alt="Kid Cudi album cover" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 4px; box-shadow: 0 20px 40px -24px rgba(0,0,0,.6);"><figcaption style="margin-top: 12px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em;">Kid Cudi</figcaption></figure>
+        <figure style="margin: 0;"><img src="/_blob/d3a467424fd85fb669abd1fcb40f8d28" alt="Imran Khan, Unforgettable album cover" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 4px; box-shadow: 0 20px 40px -24px rgba(0,0,0,.6);"><figcaption style="margin-top: 12px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em;">Imran Khan</figcaption></figure>
+        <figure style="margin: 0;"><img src="/_blob/5c2805289f63812815be02542cf7f1e7" alt="Indalo cover art" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 4px; box-shadow: 0 20px 40px -24px rgba(0,0,0,.6);"><figcaption style="margin-top: 12px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em;">Indalo</figcaption></figure>
+        <figure style="margin: 0;"><img src="/_blob/89bcf953d1c67e63b1da4d153007876e" alt="Kaaktaal logo" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 4px; box-shadow: 0 20px 40px -24px rgba(0,0,0,.6);"><figcaption style="margin-top: 12px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em;">Kaaktaal</figcaption></figure>
+      </div>
+    </section>
+    <section id="food" class="ot-sec">
+      <p class="ot-kick">06 · Quiz</p>
+      <h2 class="ot-h">Guess my favourite food.</h2>
+      <p class="ot-lede">If we’re hungry and I’m picking, I already know what I’m ordering. One guess.</p>
+      <div class="grid2" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; margin-top: 48px; align-items: start;">
+        <div role="group" aria-label="Pick my favourite food" style="grid-column: 1 / span 7; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+          <sc-for list="{{foodOpts}}" as="o" hint-placeholder-count="4"><button type="button" class="qbtn" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}"><span style="display: block;">{{o.place}}</span></button></sc-for>
+        </div>
+        <div style="grid-column: 8 / -1; padding: 24px; border-radius: 14px; background: var(--card); border: 1px solid var(--rule); min-height: 150px; box-sizing: border-box;">
+          <p style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.25;">{{foodTitle}}</p>
+          <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--body2);">{{foodBody}}</p>
+        </div>
+      </div>
+    </section>
+    <section id="lately" class="ot-sec">
+      <p class="ot-kick">07 · What I’ve been up to lately</p>
+      <h2 class="ot-h">Health-maxxing, again.</h2>
+      <div class="grid2" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; margin-top: 40px; align-items: start;">
+        <div style="grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 18px;">
+          <p class="ot-p" style="font-size: 20px;">Those two photos are from two years ago. Then I stopped going to the gym, and “I’ll go next week” turned into two years.</p>
+          <p class="ot-p">I’ve gone back, in the middle of the busiest schedule I’ve had. I stopped waiting for it to empty out, because it never will. So now it’s simple rules I can keep on a bad day: 100 grams of protein, every day. All my vitamins and minerals, every day. Show up, even when it’s short.</p>
+          <p class="ot-p">And at around 11 every night, Rocket League. That one I’ve never had to be disciplined about.</p>
+        </div>
+        <div style="grid-column: 8 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+          <figure style="margin: 0;"><img class="ot-media" src="/_blob/8fb212c3a89ae12299e2ff8160f2d6c9" alt="Gym mirror selfie, flexing an arm" loading="lazy" style="aspect-ratio: 3 / 4;"><figcaption style="margin-top: 8px; font-size: 13px; color: var(--muted);">Two years back</figcaption></figure>
+          <figure style="margin: 0;"><img class="ot-media" src="/_blob/c082c20534af1c92013bc2de504d55ca" alt="Me at the cable machine at the gym" loading="lazy" style="aspect-ratio: 3 / 4;"><figcaption style="margin-top: 8px; font-size: 13px; color: var(--muted);">Two years back</figcaption></figure>
+          <div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px;">
+            <div style="padding: 18px; border-radius: 10px; border: 1px solid var(--rule);"><span style="display: block; font-size: 30px; font-weight: 700; letter-spacing: -0.05em;">100g</span><span style="font-size: 13px; color: var(--muted);">protein a day</span></div>
+            <div style="padding: 18px; border-radius: 10px; border: 1px solid var(--rule);"><span style="display: block; font-size: 30px; font-weight: 700; letter-spacing: -0.05em;">Daily</span><span style="font-size: 13px; color: var(--muted);">vitamins + minerals</span></div>
+            <div style="padding: 18px; border-radius: 10px; border: 1px solid var(--rule);"><span style="display: block; font-size: 30px; font-weight: 700; letter-spacing: -0.05em;">11 PM</span><span style="font-size: 13px; color: var(--muted);">Rocket League</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="close" class="ot-sec" style="padding-bottom: 40px;">
+      <div class="grid2" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: center; padding: 56px; border-radius: 20px; background: #111111; color: #FFFFFF;">
+        <img src="/_blob/a56264859dceec8946c4b2474621ba19" alt="A selfie of me and a friend, both pointing dramatically at nothing in particular" style="grid-column: 1 / span 7; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 10px;">
+        <div style="grid-column: 8 / -1;">
+          <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9A9AA3;">If you asked my friends</p>
+          <p style="margin: 16px 0 0; font-size: clamp(34px, 3.8vw, 56px); font-weight: 600; line-height: 1; letter-spacing: -0.05em;">Funny.<br>Multi-dimensional.<br><span style="color: #5AA9FF;">Good company.</span></p>
+          <p style="margin: 22px 0 0; font-size: 16px; line-height: 1.6; color: #C4C4CB;">Exhibit B: pointing at absolutely nothing, with total commitment. I’ll take it. Still fucking around, still finding out.</p>
+        </div>
+        <a href="Org-cop-culture.dc.html" style="grid-column: 1 / -1; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: center; padding-top: 32px; border-top: 1px solid #2A2A30; text-decoration: none; color: #FFFFFF;">
+          <img src="/_blob/69338bbc2d7563706f19588ee64ee768" alt="Hands holding a Cop Culture parcel" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 8px;">
+          <span><span style="display: block; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9A9AA3;">The thing I’m proudest of</span><span style="display: block; margin-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.35;">Turning Cop Culture from an idea into an actual business. I learnt more building it than from anything else I’ve done. →</span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top: 1px solid var(--rule); padding: 56px 28px 40px; margin-top: 96px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px; align-items: end;">
+      <div>
+        <p class="label" style="margin-bottom: 14px;">Where I’ve worked</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.9; color: var(--body2);"><a href="Client-startup-bangladesh.dc.html">Startup Bangladesh</a> · <a href="Org-cop-culture.dc.html">Cop Culture</a> · <a href="Org-nuport.dc.html">Nuport</a> · <a href="Org-starbase.dc.html">Starbase</a> · <a href="Org-mechanic-dako.dc.html">Mechanic Dako</a> · <a href="Org-coal-and-coffee.dc.html">Coal &amp; Coffee</a> · <a href="Org-winterhill-media.dc.html">Winterhill Media</a></p>
+        <p style="margin: 20px 0 0; font-size: 14px; display: flex; gap: 20px; flex-wrap: wrap;"><a href="https://www.instagram.com/yonduwu" target="_blank" rel="noopener noreferrer" style="text-decoration-color: var(--accent); text-underline-offset: 4px;">Instagram ↗</a><a href="https://www.behance.net/sazzadrahman_" target="_blank" rel="noopener noreferrer" style="text-decoration-color: var(--accent); text-underline-offset: 4px;">Behance ↗</a></p>
+      </div>
+      <div style="text-align: right;">
+        <p style="margin: 0; font-size: clamp(48px, 7vw, 96px); font-weight: 500; line-height: .9; letter-spacing: -0.06em;"><span style="color: var(--accent);">let’s create</span><br>something.</p>
+        <a href="mailto:sazzadrahman73157@gmail.com" style="display: inline-block; margin-top: 18px; font-size: clamp(18px, 2vw, 24px); font-weight: 500; letter-spacing: -0.03em; text-decoration-color: var(--accent); text-underline-offset: 5px;">sazzadrahman73157@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":13000}}'>
+var STRAYS = [["/_blob/39ae1137119c6e01d28f0616f0743063", "", "A calico cat curled around my sneakers", "Wrapped around my feet within seconds. Calicos don’t do small talk."], ["/_blob/054df19c264459a526934283f29ef741", "/_blob/cd5639ed2d145cfe871cda1d8ca1fff7", "A black-and-white cat getting a head scratch", "Head scratches accepted. Treat expected."], ["/_blob/6e15cc0e888fe217ae9831b3aa1ad4a0", "", "A grinning dog next to a black-and-white cat", "The happiest dog on the road, and his colleague."], ["/_blob/9cb7305686f58055a3d5b3059030cdce", "", "A kitten lying belly-up on a bench", "Belly up. Full trust. Zero shame."], ["/_blob/7248801a2b6e4acb9414a4141dbf82ba", "", "A cat checking out my scooter", "Inspecting the scooter. Seemed to approve."], ["/_blob/33833b897ac95331f406771c75e7b469", "", "A cat curled up inside a crate", "Found the best seat in the market."], ["/_blob/e7dd24481688e65739f8ad15cf7b2f11", "/_blob/b242ba4c43a77ed092cbc9583b9c6233", "An orange cat meowing at the camera", "Loudest negotiator on the street."], ["/_blob/1b414723d74c0a4fd3f8fb59ba64373d", "", "A dog sitting alone in a courtyard", "Sitting politely. He knows the drill."], ["/_blob/8e6d1447405143e0657cf5485d9111dc", "", "A family of kittens by a bush", "A whole family. One pack of food wasn’t enough."], ["/_blob/4d51517b5e7001ab62ecc95bd3271b37", "", "A cat stretched out on a metal mat", "Stretched out like the pavement belongs to her. It does."], ["/_blob/8dc12a38003248960e12130b8caf0722", "/_blob/42244a036d9fdc517a188421ab4da693", "A dog eating food I put down", "Dinner leftovers, delivered."], ["/_blob/f26c4d47e55824dd4c867acc5869395c", "", "A cat sleeping on a wooden bench", "Asleep. I left the treat next to her."], ["/_blob/a056f19fc1770f2939b019bd36fb424d", "", "A cat looking up at me next to my scooter", "That look means one thing."], ["/_blob/3a62c01ed4abedd923a754913a88d164", "", "A kitten peeking out from a step", "The shy one. Took a while."], ["/_blob/3d7cad13e145ce25bc46824bd44afe4e", "", "A cat napping on the pavement", "Mid-nap. Didn’t want to be disturbed. Still took the treat."], ["/_blob/4b2aabe4a0a43f9267ea846bb8bc30f1", "", "A cream dog nudging my shoe", "Checking my pockets for leftovers."], ["/_blob/e0ecc2c668f26da37ab5fba917afcd00", "", "A ginger dog rolling on the ground at my feet", "Full roll-over. This is what one dinner does."], ["/_blob/9a660f1024406a9ae78ee9252446a5f6", "", "A black-and-white cat lying by a brick wall", "Guarding the wall. Off duty for a snack."], ["/_blob/66ac00a71c40ac34d1fc6273b1136a57", "", "A ginger-and-white cat between my feet", "Followed me for half a block."], ["/_blob/77948e2df164e3f67ae90e0157e39037", "", "A calico cat on a broken step", "Calico number two. They run this city."], ["/_blob/bfd1ed4e5f2c8a3f3c7bd7e10ad73f7b", "", "A cat eating from a bowl on fake grass", "Eating. Not to be interrupted."], ["/_blob/445be8243370b6bc931885aa429b0e3f", "", "A calico cat brushing past my slippers", "Brushing past like we have a deal."], ["/_blob/58b7a55f776a44d0541467781b0dfc0e", "", "Two geese walking past a tea stall", "Not strays, technically. Geese. Wrong queue."]];
+var TREAT_LINES = ['First treat. They’ll remember you.', 'Two. Word is getting around the street.', 'Three. Now you’re a regular too.', 'Four. You might need a bigger bag.', 'Five. Officially one of us.'];
+var FOOD = [
+  ['Burger', '', false, 'I won’t say no to one. But it’s not the answer. Think rice.'],
+  ['Pizza', '', false, 'Good for sharing, not my favourite. Try again.'],
+  ['Tehari', '', true, 'Tehari. Mutton tehari from Kacchi Bhai, with a malai lacchi on the side. Every single time.'],
+  ['Chowmein', '', false, 'Close to my heart, but not number one. Try again.']
+];
+var MQ = [
+  ['Question 1 of 3', 'Who’s my favourite English-language artist?', ['Kanye West', 'Travis Scott', 'Kid Cudi', 'Drake'], 2, 'Kid Cudi. The one I keep coming back to.'],
+  ['Question 2 of 3', 'Who’s my favourite desi artist?', ['Arijit Singh', 'Imran Khan', 'Diljit Dosanjh', 'AP Dhillon'], 1, 'Imran Khan. Some songs just stay.'],
+  ['Question 3 of 3', 'And my favourite Bangla band?', ['Kaaktaal', 'Indalo', 'Conclusion', 'Warfaze'], 0, 'Kaaktaal. Bangla rock, the way I like it.']
+];
+class Component extends DCLogic {
+  constructor(props){ super(props); this.state = { theme: 'light', stray: 0, treats: 0, food: -1, mi: 0, mPick: -1, mScore: 0, mDone: false }; }
+  componentDidMount(){
+    if (typeof window === 'undefined') return;
+    var saved = null; try { saved = window.localStorage.getItem('mekanik-theme'); } catch(_){}
+    var dark = false; try { dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch(_){}
+    var t = (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light');
+    if (t !== this.state.theme) this.setState({ theme: t });
+  }
+  renderVals() {
+    var s = this.state; var self = this;
+    var st = STRAYS[s.stray];
+    var idle = 'background: var(--card); color: var(--ink); border: 1.5px solid var(--rule);';
+    var good = 'background: #1F9D55; color: #FFFFFF; border: 1.5px solid #1F9D55;';
+    var bad = 'background: transparent; color: var(--muted); border: 1.5px dashed var(--rule);';
+    var fo = s.food >= 0 ? FOOD[s.food] : null;
+    var q = MQ[Math.min(s.mi, 2)];
+    var dIdle = 'background: #1E1E22; color: #FFFFFF; border: 1.5px solid #34343A;';
+    var dGood = 'background: #1F9D55; color: #FFFFFF; border: 1.5px solid #1F9D55;';
+    var dBad = 'background: transparent; color: #8A8A92; border: 1.5px dashed #34343A;';
+    var answered = s.mPick >= 0;
+    var finalLine = s.mScore === 3 ? 'Three out of three. You know my playlist better than most of my friends.' : (s.mScore === 2 ? 'Two out of three. Not bad at all.' : (s.mScore === 1 ? 'One out of three. We should share headphones sometime.' : 'Zero. That’s okay, now you know.'));
+    return {
+      theme: s.theme, isDark: s.theme === 'dark', isLight: s.theme !== 'dark',
+      themeLabel: s.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      toggleTheme: function(){ var t = self.state.theme === 'dark' ? 'light' : 'dark'; self.setState({ theme: t }); try { window.localStorage.setItem('mekanik-theme', t); } catch(_){} },
+      stray: { src: st[0], vsrc: st[1], isVid: !!st[1], isImg: !st[1], alt: st[2], line: st[3] },
+      strayN: (s.stray + 1) + ' / ' + STRAYS.length,
+      nextStray: function(){ self.setState({ stray: (self.state.stray + 1) % STRAYS.length }); },
+      giveTreat: function(){ self.setState({ treats: self.state.treats + 1, stray: (self.state.stray + 1) % STRAYS.length }); },
+      treats: s.treats,
+      treatLine: s.treats === 0 ? 'Go on. They’re used to it.' : (s.treats <= 5 ? TREAT_LINES[s.treats - 1] : s.treats + ' treats. The street will talk about you.'),
+      strayThumbs: STRAYS.map(function(x, i){ return { src: x[0], alt: x[2], on: s.stray === i ? 'true' : 'false', pick: function(){ self.setState({ stray: i }); } }; }),
+      foodOpts: FOOD.map(function(f, i){ var st2 = idle; if (s.food >= 0) { if (f[2] && (s.food === i)) st2 = good; else if (s.food === i) st2 = bad; } return { place: f[0], on: s.food === i ? 'true' : 'false', style: st2, pick: function(){ self.setState({ food: i }); } }; }),
+      foodTitle: fo ? (fo[2] ? 'Correct.' : 'Not quite.') : 'Your guess?',
+      foodBody: fo ? fo[3] : 'Pick one of the four.',
+      mStep: s.mDone ? 'Result' : q[0], mScore: s.mScore + ' / 3',
+      mQ: s.mDone ? finalLine : q[1], mPlaying: !s.mDone,
+      mOpts: q[2].map(function(label, i){ var sty = dIdle; if (answered) { if (i === q[3]) sty = dGood; else if (i === s.mPick) sty = dBad; } return { label: label, style: sty, pick: function(){ if (self.state.mPick >= 0) return; self.setState({ mPick: i, mScore: self.state.mScore + (i === q[3] ? 1 : 0) }); } }; }),
+      mNote: s.mDone ? 'Kid Cudi, Imran Khan and Kaaktaal. That’s the whole range.' : (answered ? (s.mPick === q[3] ? 'Yes. ' + q[4] : 'Nope. ' + q[4]) : ''),
+      mCanNext: answered || s.mDone,
+      mNextLabel: s.mDone ? 'Play again' : (s.mi < 2 ? 'Next question →' : 'See my score →'),
+      mNext: function(){ var st3 = self.state; if (st3.mDone) { self.setState({ mi: 0, mPick: -1, mScore: 0, mDone: false }); } else if (st3.mi < 2) { self.setState({ mi: st3.mi + 1, mPick: -1 }); } else { self.setState({ mDone: true, mPick: -1 }); } }
+    };
+  }
+}
+</script>
+</body>
+</html>

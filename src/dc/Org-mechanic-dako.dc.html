@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mechanic Dako — the mekanik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+body:has(.site[data-theme="dark"]){background:#0B0B0C}
+.site{--bg:#FFFFFF;--ink:#111111;--muted:#6B6B6B;--body2:#3F3F46;--rule:#E6E6E6;--accent:#0062FF;--ph:#F2F3F6;--ph-ink:#7A7A85;--card:#FAFAFB;transition:background-color .3s ease,color .3s ease}
+.site[data-theme="dark"]{--bg:#0B0B0C;--ink:#F2F2F2;--muted:#9A9AA3;--body2:#C4C4CB;--rule:#26262A;--accent:#5AA9FF;--ph:#17171A;--ph-ink:#8A8A94;--card:#121215}
+a{color:inherit}a:hover{color:var(--accent)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.label{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.h2{margin:0;font-size:clamp(32px,3.6vw,54px);font-weight:600;line-height:1;letter-spacing:-0.05em}
+.p{margin:0;font-size:18px;line-height:1.6;letter-spacing:-0.01em;color:var(--body2)}
+.p strong{color:var(--ink)}
+.ph{position:relative;background:var(--ph);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ph-ink);font-size:13px;line-height:1.4;padding:16px;box-sizing:border-box}
+.chap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:28px;padding:104px 0 0}
+.chap-head{grid-column:1 / span 4}
+.chap-body{grid-column:6 / -1;display:flex;flex-direction:column;gap:18px}
+.num{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+.kicker{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.k-problem{background:#FFE9E7;color:#B42318}
+.k-fix{background:#E6EFFF;color:#0047B8}
+.site[data-theme="dark"] .k-problem{background:#3A1512;color:#FF9A8F}
+.site[data-theme="dark"] .k-fix{background:#0F2447;color:#9CC4FF}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rule);font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+a.chip:hover{border-color:var(--accent);color:var(--accent)}
+.theme{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--rule);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.theme:hover{border-color:var(--accent);color:var(--accent)}
+.nav a{text-decoration:none;font-size:15px;font-weight:500;letter-spacing:-0.01em;padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover{border-bottom-color:var(--accent)}
+.toc a{text-decoration:none;display:flex;gap:10px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule);font-size:15px;font-weight:500}
+.tab{font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer}
+.box{border:1px solid var(--rule);border-radius:14px;padding:22px;box-sizing:border-box;background:var(--card)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;padding:9px 0;border-top:1px solid var(--rule)}
+.check:first-child{border-top:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 18px 34px minmax(0,1.1fr);align-items:center;gap:10px;padding:7px 8px;border-radius:10px;font-size:13px}
+.row.hit{background:var(--accent);color:#FFFFFF}
+.row.hit .muted{color:rgba(255,255,255,.8)}
+.muted{color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.node{min-height:84px;border-radius:12px;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;font-weight:600;letter-spacing:-0.02em}
+.node small{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.node.auto{background:var(--accent);color:#FFFFFF}
+.node.human{border:1.5px solid var(--rule);color:var(--ink)}
+.bar{height:44px;border-radius:8px;display:flex;align-items:center;padding:0 14px;box-sizing:border-box;font-size:14px;font-weight:600;white-space:nowrap}
+.try{display:flex;flex-direction:column;gap:12px;flex:none}
+.try .imgs{display:flex;gap:12px;height:300px}
+.try .imgs img{height:300px;width:auto;display:block}
+.next:hover{background:#004FD1 !important;color:#FFFFFF !important}
+@media (max-width:900px){
+.chap-head,.chap-body{grid-column:1 / -1 !important}
+.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hide-m{display:none !important}
+.top{flex-direction:column;align-items:flex-start !important}
+.stack > *{grid-column:1 / -1 !important}
+.stack{grid-template-columns:minmax(0,1fr) !important}
+.try{flex:1 1 100%}
+.try .imgs{height:auto}
+.try .imgs img{height:auto;width:100%;max-width:100%;min-width:0}
+}
+
+[lang="bn"]{font-family:'Hind Siliguri','Inter Tight',sans-serif;letter-spacing:0;line-height:1.7}
+.c-tof{background:var(--accent)}
+.c-mof{background:#8DB8FF}
+.site[data-theme="dark"] .c-mof{background:#2F5FA8}
+.c-bof{background:var(--ink)}
+.hbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;margin:10px 0;font-size:14px;font-weight:600}
+.hbar .track{height:20px;background:var(--ph);border-radius:4px;overflow:hidden}
+.hbar .track span{display:block;height:100%}
+.phone{aspect-ratio:9 / 16;width:100%;border-radius:14px;background:var(--ph);display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;box-sizing:border-box;font-size:12px;line-height:1.4;color:var(--ph-ink)}
+.slot{aspect-ratio:4 / 5;border:1.5px dashed var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box;font-size:12px;color:var(--ph-ink)}
+.beat{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px);gap:24px;padding:18px 0;border-top:1px dashed var(--rule)}
+.beat:first-of-type{border-top:none}
+.beat .line{margin:0;font-size:16px;line-height:1.7}
+.note{border-left:3px solid var(--ink);padding:2px 0 2px 12px;font-size:13px;line-height:1.5}
+.note p{margin:0 0 6px}.note strong{display:block}
+.m-hook{color:#C93434;background:rgba(201,52,52,.1);padding:1px 3px;border-radius:3px}
+.m-filter{color:#2B8549;background:rgba(43,133,73,.12);padding:1px 3px;border-radius:3px}
+.m-friction{color:var(--accent);background:rgba(0,98,255,.1);padding:1px 3px;border-radius:3px}
+.m-demo{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.stop{position:relative;padding-top:34px}
+.stop::before{content:"";position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-sizing:border-box}
+.stop.avoid::before{border-color:#E5484D}
+.ttable{width:100%;border-collapse:collapse;font-size:15px}
+.ttable th,.ttable td{text-align:left;vertical-align:top;padding:13px 16px;border-top:1px solid var(--rule)}
+.ttable th{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:none}
+.ttable td:first-child{width:30%;font-weight:600}
+@media (max-width:900px){.beat{grid-template-columns:minmax(0,1fr)}}
+.site[data-theme="dark"] .logo-adapt{filter:invert(1) hue-rotate(180deg)}
+.reel{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:9 / 16;width:100%;border-radius:14px;background:#111111;color:#FFFFFF;text-decoration:none;padding:16px;box-sizing:border-box;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.reel .play{width:52px;height:52px;border-radius:50%;background:#FFFFFF;color:#111111;display:flex;align-items:center;justify-content:center;align-self:center}
+.reel:hover .play{background:var(--accent);color:#FFFFFF}
+</style>
+</helmet>
+<div class="site" data-theme="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; min-height: 100vh;">
+
+  <!-- TOP BAR (shared) -->
+  <header class="top" style="display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 18px 28px; border-bottom: 1px solid var(--rule);">
+    <a href="Home-alt.dc.html" style="text-decoration: none; display: flex; align-items: baseline; gap: 12px;">
+      <span style="font-weight: 600; font-size: 24px; letter-spacing: -0.045em;">the mekanik</span>
+      <span class="hide-m" style="font-size: 13px; color: var(--muted);">a person in progress</span>
+    </a>
+    <nav aria-label="Main" class="nav" style="display: flex; gap: 28px; flex-wrap: wrap; align-items: center;">
+      <a href="Home-alt.dc.html">Desk</a>
+      <a href="Home-alt.dc.html#desk">Work</a>
+      <a href="Where-ive-worked.dc.html" aria-current="page" style="border-bottom-color: var(--accent);">Where I’ve worked</a>
+      <a href="Off-the-clock.dc.html">Off the clock</a>
+      <button type="button" class="theme" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path></svg></sc-if>
+      </button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- HERO -->
+    <section aria-label="Introduction" style="padding: 28px 0 0;">
+      <nav aria-label="Breadcrumb" style="font-size: 13px; color: var(--muted); display: flex; gap: 8px;"><a href="Where-ive-worked.dc.html" style="text-decoration: none;">Where I’ve worked</a><span aria-hidden="true">/</span><span style="color: var(--ink);">Mechanic Dako</span></nav>
+      <div class="stack" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; align-items: end; padding: 56px 0 40px;">
+        <div style="grid-column: 1 / span 8; display: flex; flex-direction: column; gap: 24px;">
+          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <img src="/_blob/93cf87a822d309c1687c0a4cb383bb1b" alt="Mechanic Dako logo" class="" style="height: 60px; width: auto; display: block;">
+            <p class="label">One-month gig · July 2026</p>
+          </div>
+          <h1 style="margin: 0; font-size: clamp(56px, 8.4vw, 132px); font-weight: 600; line-height: .86; letter-spacing: -0.065em;">Mechanic<br>Dako</h1>
+          <p style="margin: 0; max-width: 800px; font-size: clamp(20px, 2vw, 27px); line-height: 1.3; letter-spacing: -0.03em;">For one month I helped Mechanic Dako with everything from content to fundraising. Its AI-made ads wore out fast, so I <span style="color: var(--accent);">wrote ads with real people pitching the service</span>, ran <span style="color: var(--accent);">layers of campaigns</span> instead of message ads alone, got sales to <span style="color: var(--accent);">call every lead within 5 minutes</span>, and worked out the numbers for its seed round.</p>
+        </div>
+        <dl style="grid-column: 9 / -1; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; font-size: 14px;">
+          <div><dt style="color: var(--muted); margin-bottom: 4px;">Role</dt><dd style="margin: 0; font-weight: 600;">Growth, end to end</dd></div>
+          <div><dt style="color: var(--muted); margin-bottom: 4px;">When</dt><dd style="margin: 0; font-weight: 600;">July 2026 · one month</dd></div>
+          <div><dt style="color: var(--muted); margin-bottom: 4px;">Channel</dt><dd style="margin: 0; font-weight: 600;">Meta ads</dd></div>
+          <div><dt style="color: var(--muted); margin-bottom: 4px;">Scope</dt><dd style="margin: 0; font-weight: 600;">Content, ads, sales, fundraising</dd></div>
+          <div style="grid-column: 1 / -1;"><dt style="color: var(--muted); margin-bottom: 8px;">Tools</dt><dd style="margin: 0; display: flex; flex-wrap: wrap; gap: 6px;"><span class="chip">Meta Ads Manager</span><span style="flex-basis: 100%; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px;">I wrote the scripts; a hired videographer shot them.</span></dd></div>
+          <div style="grid-column: 1 / -1;"><dt style="color: var(--muted); margin-bottom: 8px;">Work types</dt><dd style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px;"><a class="chip" href="#fix-2">Campaigns · Meta ads</a><a class="chip" href="Work-video-short-form.dc.html">Video · Short-form</a><a class="chip" href="#deck">Design · Pitch deck</a></dd></div>
+        </dl>
+      </div>
+      <div aria-hidden="true" style="height: 6px; background: var(--ink);"></div>
+    </section>
+
+    <!-- AT A GLANCE -->
+    <section aria-label="At a glance" style="padding: 64px 0 0;">
+      <div class="stack" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink);">
+        <div style="padding: 22px 20px 0 0;"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1; color: var(--accent);">$0.08–0.22</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">cost per result</p></div>
+        <div style="padding: 22px 20px 0; border-left: 1px solid var(--rule);"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1;">30%</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">of leads became bookings</p></div>
+        <div style="padding: 22px 20px 0; border-left: 1px solid var(--rule);"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1;">2 weeks</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">each ad kept working before it wore out</p></div>
+        <div style="padding: 22px 0 0 20px; border-left: 1px solid var(--rule);"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1;">5 min</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">to call back every lead</p></div>
+      </div>
+      <p style="margin: 18px 0 0; font-size: 12px; color: var(--muted); max-width: 760px;">From about $150 of ad spend over the month.</p>
+    </section>
+
+    <!-- CHAPTER INDEX -->
+    <nav aria-label="Chapters" class="toc stack" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 88px 0 0;">
+      <p class="label" style="grid-column: 1 / span 4; padding-top: 14px;">On this page</p>
+      <div class="stack" style="grid-column: 6 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px;">
+        <a href="#brief"><span class="num">01</span>The brief</a>
+        <a href="#problems"><span class="num">02</span>What wasn’t working</a>
+        <a href="#fix-1"><span class="num">03</span>Fix: real people on camera</a>
+        <a href="#fix-2"><span class="num">04</span>Fix: layers of campaigns</a>
+        <a href="#fix-3"><span class="num">05</span>Fix: call within 5 minutes</a>
+        <a href="#result"><span class="num">06</span>The result</a>
+        <a href="#deck"><span class="num">07</span>The fundraising deck</a>
+      </div>
+    </nav>
+
+    <!-- 01 BRIEF -->
+    <section id="brief" class="chap">
+      <div class="chap-head"><p class="label">01 — The brief</p><h2 class="h2" style="margin-top: 14px;">Help wherever growth was stuck.</h2></div>
+      <div class="chap-body">
+        <p class="p"><strong>Mechanic Dako</strong> is a doorstep car repair business in Dhaka: the mechanic comes to you. Most of its customers find it through Facebook and Instagram ads.</p>
+        <p class="p">It was a one-month gig, and the brief was wide: content strategy and execution, ads, sales, and getting ready to raise money. Most of the work went into the ads: what they showed, how the campaigns were set up, and what happened after someone got in touch.</p>
+      </div>
+    </section>
+
+    <!-- 02 PROBLEMS -->
+    <section id="problems" class="chap">
+      <div class="chap-head"><span class="kicker k-problem">The problems</span><h2 class="h2" style="margin-top: 16px;">What wasn’t working.</h2></div>
+      <ol class="chap-body" style="margin: 0; padding: 0; list-style: none; gap: 0;">
+        <li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; padding: 20px 0; border-top: 1px solid var(--rule);"><span class="num" style="font-size: 15px;">P1</span><span><strong style="display: block; font-size: 19px; letter-spacing: -0.02em;">The ads were AI-generated, and they wore out fast.</strong><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--body2);">Almost every ad was an AI-made video. People stopped responding to them quickly, so results dropped and new ads were needed all the time. This is called ad fatigue.</span></span></li>
+        <li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; padding: 20px 0; border-top: 1px solid var(--rule);"><span class="num" style="font-size: 15px;">P2</span><span><strong style="display: block; font-size: 19px; letter-spacing: -0.02em;">Every campaign asked for a message.</strong><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--body2);">All ads ran as message campaigns, asking people to start a chat right away. Nothing reached people who weren’t ready yet, or brought them back later.</span></span></li>
+        <li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; padding: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);"><span class="num" style="font-size: 15px;">P3</span><span><strong style="display: block; font-size: 19px; letter-spacing: -0.02em;">There was no rule for how fast to call a lead.</strong><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--body2);">For a repair service, someone with a broken car calls whoever answers first. Every minute a lead waits is a minute they might call another mechanic.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- 03 FIX 1 -->
+    <section id="fix-1" class="chap">
+      <div class="chap-head"><span class="kicker k-fix">Fix for P1</span><h2 class="h2" style="margin-top: 16px;">Real people pitching the service.</h2></div>
+      <div class="chap-body">
+        <p class="p">I wrote ads where a real person explains the problem and how Mechanic Dako solves it, and a videographer we hired shot them. A real face is more believable than an AI video, and people kept responding to these ads for much longer.</p>
+      </div>
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px; align-items: start;">
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><a class="reel" href="https://www.facebook.com/share/r/1EcEfzZzTg/" target="_blank" rel="noopener noreferrer" aria-label="Things to check before a long drive, opens Facebook" style="outline: 2px solid var(--accent); outline-offset: 3px;"><span>Facebook</span><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span style="font-size: 15px; letter-spacing: -0.01em; text-transform: none; line-height: 1.2;">Things to check before a long drive</span></a><figcaption style="font-size: 13px;"><strong style="color: var(--accent);">After</strong><span style="display: block; color: var(--muted); margin-top: 2px;">Practical tips for car owners</span></figcaption></figure>
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><a class="reel" href="https://www.facebook.com/share/r/1N9Uyn2RZx/" target="_blank" rel="noopener noreferrer" aria-label="Pre-inspection, opens Facebook" style="outline: 2px solid var(--accent); outline-offset: 3px;"><span>Facebook</span><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span style="font-size: 15px; letter-spacing: -0.01em; text-transform: none; line-height: 1.2;">Pre-inspection</span></a><figcaption style="font-size: 13px;"><strong style="color: var(--accent);">After</strong><span style="display: block; color: var(--muted); margin-top: 2px;">What the pre-inspection service covers</span></figcaption></figure>
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><a class="reel" href="https://www.facebook.com/reel/1522212369218933" target="_blank" rel="noopener noreferrer" aria-label="AC repair ad, opens Facebook" style="outline: 2px solid var(--accent); outline-offset: 3px;"><span>Facebook</span><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span style="font-size: 15px; letter-spacing: -0.01em; text-transform: none; line-height: 1.2;">AC repair</span></a><figcaption style="font-size: 13px;"><strong style="color: var(--accent);">After</strong><span style="display: block; color: var(--muted); margin-top: 2px;">The car AC repair service</span></figcaption></figure>
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><a class="reel" href="https://www.facebook.com/reel/1034522322519367" target="_blank" rel="noopener noreferrer" aria-label="UGC-style ad, talking while driving, opens Facebook" style="outline: 2px solid var(--accent); outline-offset: 3px;"><span>Facebook</span><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span style="font-size: 15px; letter-spacing: -0.01em; text-transform: none; line-height: 1.2;">Talking while driving</span></a><figcaption style="font-size: 13px;"><strong style="color: var(--accent);">After</strong><span style="display: block; color: var(--muted); margin-top: 2px;">UGC-style, filmed from the driver’s seat</span></figcaption></figure>
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;"><a href="https://www.facebook.com/share/p/1CVfjj2ENe/" target="_blank" rel="noopener noreferrer" aria-label="Page likes ad, opens Facebook" style="display: block;"><img src="/_blob/79b67ddeb013d00effce51aca2705817" alt="Page likes ad: a man relaxes with his phone while a Mechanic Dako mechanic repairs his car in the driveway. Headline in Bangla: wherever your car is, the mechanic will go there." loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 14px;"></a><figcaption style="font-size: 13px;"><strong style="color: var(--accent);">Static</strong><span style="display: block; color: var(--muted); margin-top: 2px;">Page likes ad: the mechanic comes to you</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 FIX 2 -->
+    <section id="fix-2" class="chap">
+      <div class="chap-head"><span class="kicker k-fix">Fix for P2</span><h2 class="h2" style="margin-top: 16px;">Layers of campaigns, not just messages.</h2></div>
+      <div class="chap-body">
+        <p class="p">Not everyone who sees an ad is ready to book a mechanic today. I set up campaigns for each stage, so the ads reach people early, keep them warm, and ask for contact once they’re ready.</p>
+      </div>
+      <figure class="stack" style="grid-column: 1 / -1; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr); gap: 10px; align-items: stretch;" aria-label="Campaign layers: traffic, then engagement, then lead and message campaigns">
+        <div class="box" style="border-top: 4px solid var(--accent); display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);">Layer 1</span>
+          <strong style="font-size: 20px; letter-spacing: -0.02em;">Traffic</strong>
+          <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--body2);">Brings new people to the page or website, so they learn the service exists.</p>
+        </div>
+        <span class="hide-m" aria-hidden="true" style="align-self: center; text-align: center; font-size: 22px; color: var(--accent);">→</span>
+        <div class="box" style="border-top: 4px solid #8DB8FF; display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);">Layer 2</span>
+          <strong style="font-size: 20px; letter-spacing: -0.02em;">Engagement</strong>
+          <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--body2);">Gets people watching, reacting and commenting, so the brand stays familiar.</p>
+        </div>
+        <span class="hide-m" aria-hidden="true" style="align-self: center; text-align: center; font-size: 22px; color: var(--accent);">→</span>
+        <div class="box" style="border-top: 4px solid var(--ink); display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);">Layer 3</span>
+          <strong style="font-size: 20px; letter-spacing: -0.02em;">Leads + messages</strong>
+          <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--body2);">Asks people who are ready to leave their number or start a chat.</p>
+        </div>
+      </figure>
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">
+        <div class="box"><p style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">Before</p><div style="display: flex; gap: 8px; flex-wrap: wrap;"><span class="chip" style="border-color: #E5484D; color: #E5484D;">Messages only</span></div></div>
+        <div class="box"><p style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">After</p><div style="display: flex; gap: 8px; flex-wrap: wrap;"><span class="chip" style="border-color: var(--accent); color: var(--accent);">Traffic</span><span class="chip" style="border-color: var(--accent); color: var(--accent);">Engagement</span><span class="chip" style="border-color: var(--accent); color: var(--accent);">Leads</span><span class="chip" style="border-color: var(--accent); color: var(--accent);">Messages</span></div></div>
+      </div>
+    </section>
+
+    <!-- 05 FIX 3 -->
+    <section id="fix-3" class="chap">
+      <div class="chap-head"><span class="kicker k-fix">Fix for P3</span><h2 class="h2" style="margin-top: 16px;">Call every lead within 5 minutes.</h2></div>
+      <div class="chap-body">
+        <p class="p">Good ads are wasted if nobody picks up the phone in time. I pushed the sales team to call every new lead within 5 minutes, while the person still needs help and hasn’t called someone else.</p>
+      </div>
+      <figure class="stack" style="grid-column: 1 / -1; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink);" aria-label="Timeline: a lead comes in, sales calls within 5 minutes, and the service gets booked">
+        <div style="padding: 20px 20px 0 0;"><span class="num">0:00</span><p style="margin: 8px 0 4px; font-size: 18px; font-weight: 600;">A lead comes in</p><p style="margin: 0; font-size: 14px; color: var(--body2);">From a lead form or a message.</p></div>
+        <div style="padding: 20px 20px 0; border-left: 1px solid var(--rule);"><span class="num">≤ 5:00</span><p style="margin: 8px 0 4px; font-size: 18px; font-weight: 600;">Sales calls</p><p style="margin: 0; font-size: 14px; color: var(--body2);">While the problem is fresh and urgent.</p></div>
+        <div style="padding: 20px 0 0 20px; border-left: 1px solid var(--rule);"><span class="num">→</span><p style="margin: 8px 0 4px; font-size: 18px; font-weight: 600;">Service booked</p><p style="margin: 0; font-size: 14px; color: var(--body2);">Before they find another mechanic.</p></div>
+      </figure>
+    </section>
+
+    <!-- 06 RESULT -->
+    <section id="result" class="chap">
+      <div class="chap-head"><p class="label">06 — The result</p><h2 class="h2" style="margin-top: 14px;">Cheap results, good leads, ads that lasted.</h2></div>
+      <div class="chap-body">
+        <p class="p">On about $150 of ad spend, each result cost between 8 and 22 cents. Almost a third of the leads booked a service, and each ad kept working for about two weeks before it needed replacing.</p>
+      </div>
+      <div class="box" style="grid-column: 1 / -1; padding: 6px 4px; overflow-x: auto;">
+        <table class="ttable"><thead><tr><th>Metric</th><th>New ads</th></tr></thead><tbody>
+          <tr><td>Cost per result</td><td style="color: var(--accent); font-weight: 600;">$0.08 – $0.22</td></tr>
+          <tr><td>Leads that became bookings</td><td style="color: var(--accent); font-weight: 600;">30%</td></tr>
+          <tr><td>How long an ad kept working</td><td style="color: var(--accent); font-weight: 600;">About 2 weeks</td></tr>
+          <tr><td>Time to call back a lead</td><td style="color: var(--accent); font-weight: 600;">Under 5 minutes</td></tr>
+          <tr><td>Total ad spend</td><td style="font-weight: 600;">About $150</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <!-- 07 DECK -->
+    <section id="deck" class="chap">
+      <div class="chap-head"><p class="label">07 — The fundraising deck</p><h2 class="h2" style="margin-top: 14px;">A seed deck, from story to numbers.</h2></div>
+      <div class="chap-body">
+        <p class="p">Mechanic Dako went out to raise a <strong>BDT 30 million seed round</strong>. First I worked out the core numbers investors ask for: <strong>average order value, customer acquisition cost, repeat customer rate and the break-even timeline</strong>. Then I made the pitch deck end to end: I planned the story, wrote every slide, worked out the financials and designed it.</p>
+      </div>
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;">
+        <div class="box" style="display: flex; flex-direction: column; gap: 10px;"><span class="num">The story</span><strong style="font-size: 18px;">Nine steps, one argument</strong><p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--body2);">Problem → solution → traction → metrics → business model → market → competition → the ask → the team. Each slide answers the question the last one raises.</p></div>
+        <div class="box" style="display: flex; flex-direction: column; gap: 10px; border-color: var(--accent);"><span class="num">The financials</span><strong style="font-size: 18px;">Numbers an investor checks first</strong><p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--body2);">Unit economics (BDT 8,000 average order, BDT 500 to acquire a customer, 34% contribution margin), market sizing from 430,000 cars in Bangladesh down to a reachable 2,320, and how the BDT 30M would be spent.</p></div>
+        <div class="box" style="display: flex; flex-direction: column; gap: 10px;"><span class="num">The design</span><strong style="font-size: 18px;">One idea per slide</strong><p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--body2);">The brand’s black and red, a big headline on every slide, and the detail underneath in cards, charts and a comparison table.</p></div>
+      </div>
+      <figure style="grid-column: 1 / -1; margin: 16px 0 0; display: flex; flex-direction: column; gap: 14px;" aria-label="Mechanic Dako pitch deck viewer">
+        <img src="{{slide.src}}" alt="{{slide.alt}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 8px; background: #0B0B0C;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+          <figcaption style="font-size: 15px;"><span class="num" style="margin-right: 10px;">{{slide.no}} / 11</span><strong>{{slide.title}}</strong><span style="color: var(--muted);"> · {{slide.note}}</span></figcaption>
+          <span style="display: flex; gap: 8px;">
+            <button type="button" onClick="{{prevSlide}}" aria-label="Previous slide" class="theme">‹</button>
+            <button type="button" onClick="{{nextSlide}}" aria-label="Next slide" class="theme">›</button>
+          </span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 8px;" class="hide-m">
+          <sc-for list="{{thumbs}}" as="t" hint-placeholder-count="11"><button type="button" onClick="{{t.pick}}" aria-label="{{t.aria}}" aria-pressed="{{t.on}}" style="{{t.style}}"><img src="{{t.src}}" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;"></button></sc-for>
+        </div>
+      </figure>
+    </section>
+
+    <!-- EVERYTHING FOR THIS ORGANISATION -->
+    <section aria-label="More work for Mechanic Dako" style="padding: 96px 0 0;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: 22px;">
+        <h2 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.04em;">Everything I made for Mechanic Dako</h2>
+        <span style="font-size: 13px; color: var(--muted);">Sorted by type of work</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; padding-top: 28px;">
+        <a href="#fix-2" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;"><div aria-hidden="true" style="aspect-ratio: 3 / 2; display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 6px; padding: 20px; box-sizing: border-box; background: var(--card); border: 1px solid var(--rule);"><span style="background: var(--accent); border-radius: 4px; width: 100%;"></span><span style="background: #8DB8FF; border-radius: 4px; width: 72%;"></span><span style="background: var(--ink); border-radius: 4px; width: 48%;"></span></div><span style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 600;"><span>Campaigns · Meta ads</span><span style="color: var(--muted); font-weight: 500;">Campaign layers →</span></span></a>
+        <a href="Work-video-short-form.dc.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;"><div aria-hidden="true" style="aspect-ratio: 3 / 2; background: #111111; display: flex; align-items: center; justify-content: center;"><span style="width: 64px; height: 64px; border-radius: 50%; background: #FF3B1F; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span></div><span style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 600;"><span>Video · Short-form</span><span style="color: var(--muted); font-weight: 500;">Ad creatives →</span></span></a>
+        <a href="#deck" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;"><img src="/_blob/b4521cb63f45c565f47db6ffb947894c" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;"><span style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 600;"><span>Design · Pitch deck</span><span style="color: var(--muted); font-weight: 500;">Seed round deck →</span></span></a>
+      </div>
+    </section>
+
+    <!-- NEXT -->
+    <a class="next" href="Org-coal-and-coffee.dc.html" style="margin: 96px 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding: 40px; border-radius: 4px; background: #0062FF; color: #FFFFFF; text-decoration: none; transition: background .25s;">
+      <span style="display: flex; flex-direction: column; gap: 12px;"><span style="font-size: 12px; font-weight: 600; letter-spacing: .14em; opacity: .85;">NEXT</span><span style="font-size: clamp(44px, 6vw, 96px); font-weight: 600; line-height: .88; letter-spacing: -0.06em;">Coal &amp; Coffee</span></span>
+      <span style="font-size: 16px; font-weight: 600;">See the work →</span>
+    </a>
+  </main>
+
+  <footer style="border-top: 1px solid var(--rule); padding: 56px 28px 40px; margin-top: 96px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px; align-items: end;">
+      <div>
+        <p class="label" style="margin-bottom: 14px;">Where I’ve worked</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.9; color: var(--body2);"><a href="Client-startup-bangladesh.dc.html">Startup Bangladesh</a> · <a href="Org-cop-culture.dc.html">Cop Culture</a> · <a href="Org-nuport.dc.html">Nuport</a> · <a href="Org-starbase.dc.html">Starbase</a> · <a href="Org-mechanic-dako.dc.html" style="color: var(--ink); font-weight: 600; text-decoration-color: var(--accent);">Mechanic Dako</a> · <a href="Org-coal-and-coffee.dc.html">Coal &amp; Coffee</a> · <a href="Org-winterhill-media.dc.html">Winterhill Media</a></p>
+        <p style="margin: 20px 0 0; font-size: 14px; display: flex; gap: 20px; flex-wrap: wrap;"><a href="https://www.instagram.com/yonduwu" target="_blank" rel="noopener noreferrer" style="text-decoration-color: var(--accent); text-underline-offset: 4px;">Instagram ↗</a><a href="https://www.behance.net/sazzadrahman_" target="_blank" rel="noopener noreferrer" style="text-decoration-color: var(--accent); text-underline-offset: 4px;">Behance ↗</a></p>
+      </div>
+      <div style="text-align: right;">
+        <p style="margin: 0; font-size: clamp(48px, 7vw, 96px); font-weight: 500; line-height: .9; letter-spacing: -0.06em;"><span style="color: var(--accent);">let’s create</span><br>something.</p>
+        <a href="mailto:sazzadrahman73157@gmail.com" style="display: inline-block; margin-top: 18px; font-size: clamp(18px, 2vw, 24px); font-weight: 500; letter-spacing: -0.03em; text-decoration-color: var(--accent); text-underline-offset: 5px;">sazzadrahman73157@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8600}}'>
+var SLIDES = [["b4521cb63f45c565f47db6ffb947894c", "Cover", "The future of car servicing is at your doorstep"], ["1ea513cbd6105596d404cdb45d5a08b4", "The problem", "Time wasted, no transparency, no accountability"], ["1def781259cdcedcc33280ce1b7c82ed", "The solution", "One call, a mechanic at your door"], ["5de73852785b177a3511f2c5527bc100", "Traction", "BDT 12 lac revenue, 150 customers, 10 mechanics"], ["45d4473054209cd3411eca5478c88bc2", "Metrics", "Average order, CAC, margin and repeat rate"], ["9b3515691962ed6bf0d06822dceb482c", "Business model", "Four ways the company makes money"], ["aba4ecc4f431160b1a8665c8948bd723", "Market", "430,000 cars → 232,000 in Dhaka → 2,320 reachable"], ["c39bf9b9b5bd981112cf1764413f0fb2", "Competition", "Against Gear On, Sheba XYZ and Zantrik"], ["80f8565a55a60a1dc5b76fb7ceec4fc5", "The ask", "BDT 30 million seed, and where it goes"], ["bd2d0bd70e0d46de66a3ca48b17a1e5f", "The team", "Four co-founders"], ["acef1d1602005a74237166edf3ed3876", "Close", "The future starts here"]];
+class Component extends DCLogic {
+  constructor(props){ super(props); this.state = { theme: 'light', slide: 0 }; }
+  componentDidMount(){
+    if (typeof window === 'undefined') return;
+    var saved = null; try { saved = window.localStorage.getItem('mekanik-theme'); } catch(_){}
+    var dark = false; try { dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch(_){}
+    var t = (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light');
+    if (t !== this.state.theme) this.setState({ theme: t });
+  }
+  renderVals() {
+    var s = this.state; var self = this;
+    return {
+      theme: s.theme, isDark: s.theme === 'dark', isLight: s.theme !== 'dark',
+      themeLabel: s.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      toggleTheme: function(){ var t = self.state.theme === 'dark' ? 'light' : 'dark'; self.setState({ theme: t }); try { window.localStorage.setItem('mekanik-theme', t); } catch(_){} },
+      slide: (function(){ var x = SLIDES[s.slide]; return { src: '/_blob/' + x[0], title: x[1], note: x[2], alt: 'Slide ' + (s.slide + 1) + ': ' + x[1] + '. ' + x[2], no: String(s.slide + 1) }; })(),
+      prevSlide: function(){ self.setState({ slide: (self.state.slide + SLIDES.length - 1) % SLIDES.length }); },
+      nextSlide: function(){ self.setState({ slide: (self.state.slide + 1) % SLIDES.length }); },
+      thumbs: SLIDES.map(function(x, i){ var on = s.slide === i; return { src: '/_blob/' + x[0], aria: 'Slide ' + (i + 1) + ': ' + x[1], on: on ? 'true' : 'false', pick: function(){ self.setState({ slide: i }); },
+        style: 'padding: 0; border: 2px solid ' + (on ? 'var(--accent)' : 'transparent') + '; border-radius: 6px; overflow: hidden; background: none; cursor: pointer; opacity: ' + (on ? '1' : '.6') + ';' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

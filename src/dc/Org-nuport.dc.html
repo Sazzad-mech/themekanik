@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nuport — the mekanik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+body:has(.site[data-theme="dark"]){background:#0B0B0C}
+.site{--bg:#FFFFFF;--ink:#111111;--muted:#6B6B6B;--body2:#3F3F46;--rule:#E6E6E6;--accent:#0062FF;--ph:#F2F3F6;--ph-ink:#7A7A85;--card:#FAFAFB;transition:background-color .3s ease,color .3s ease}
+.site[data-theme="dark"]{--bg:#0B0B0C;--ink:#F2F2F2;--muted:#9A9AA3;--body2:#C4C4CB;--rule:#26262A;--accent:#5AA9FF;--ph:#17171A;--ph-ink:#8A8A94;--card:#121215}
+a{color:inherit}a:hover{color:var(--accent)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.label{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.h2{margin:0;font-size:clamp(32px,3.6vw,54px);font-weight:600;line-height:1;letter-spacing:-0.05em}
+.p{margin:0;font-size:18px;line-height:1.6;letter-spacing:-0.01em;color:var(--body2)}
+.p strong{color:var(--ink)}
+.ph{position:relative;background:var(--ph);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ph-ink);font-size:13px;line-height:1.4;padding:16px;box-sizing:border-box}
+.chap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:28px;padding:104px 0 0}
+.chap-head{grid-column:1 / span 4}
+.chap-body{grid-column:6 / -1;display:flex;flex-direction:column;gap:18px}
+.num{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+.kicker{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.k-problem{background:#FFE9E7;color:#B42318}
+.k-fix{background:#E6EFFF;color:#0047B8}
+.site[data-theme="dark"] .k-problem{background:#3A1512;color:#FF9A8F}
+.site[data-theme="dark"] .k-fix{background:#0F2447;color:#9CC4FF}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rule);font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+a.chip:hover{border-color:var(--accent);color:var(--accent)}
+.theme{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--rule);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.theme:hover{border-color:var(--accent);color:var(--accent)}
+.nav a{text-decoration:none;font-size:15px;font-weight:500;letter-spacing:-0.01em;padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover{border-bottom-color:var(--accent)}
+.toc a{text-decoration:none;display:flex;gap:10px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule);font-size:15px;font-weight:500}
+.tab{font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer}
+.box{border:1px solid var(--rule);border-radius:14px;padding:22px;box-sizing:border-box;background:var(--card)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;padding:9px 0;border-top:1px solid var(--rule)}
+.check:first-child{border-top:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 18px 34px minmax(0,1.1fr);align-items:center;gap:10px;padding:7px 8px;border-radius:10px;font-size:13px}
+.row.hit{background:var(--accent);color:#FFFFFF}
+.row.hit .muted{color:rgba(255,255,255,.8)}
+.muted{color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.node{min-height:84px;border-radius:12px;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;font-weight:600;letter-spacing:-0.02em}
+.node small{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.node.auto{background:var(--accent);color:#FFFFFF}
+.node.human{border:1.5px solid var(--rule);color:var(--ink)}
+.bar{height:44px;border-radius:8px;display:flex;align-items:center;padding:0 14px;box-sizing:border-box;font-size:14px;font-weight:600;white-space:nowrap}
+.try{display:flex;flex-direction:column;gap:12px;flex:none}
+.try .imgs{display:flex;gap:12px;height:300px}
+.try .imgs img{height:300px;width:auto;display:block}
+.next:hover{background:#004FD1 !important;color:#FFFFFF !important}
+@media (max-width:900px){
+.chap-head,.chap-body{grid-column:1 / -1 !important}
+.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hide-m{display:none !important}
+.top{flex-direction:column;align-items:flex-start !important}
+.stack > *{grid-column:1 / -1 !important}
+.stack{grid-template-columns:minmax(0,1fr) !important}
+.try{flex:1 1 100%}
+.try .imgs{height:auto}
+.try .imgs img{height:auto;width:100%;max-width:100%;min-width:0}
+}
+
+[lang="bn"]{font-family:'Hind Siliguri','Inter Tight',sans-serif;letter-spacing:0;line-height:1.7}
+.c-tof{background:var(--accent)}
+.c-mof{background:#8DB8FF}
+.site[data-theme="dark"] .c-mof{background:#2F5FA8}
+.c-bof{background:var(--ink)}
+.hbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;margin:10px 0;font-size:14px;font-weight:600}
+.hbar .track{height:20px;background:var(--ph);border-radius:4px;overflow:hidden}
+.hbar .track span{display:block;height:100%}
+.phone{aspect-ratio:9 / 16;width:100%;border-radius:14px;background:var(--ph);display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;box-sizing:border-box;font-size:12px;line-height:1.4;color:var(--ph-ink)}
+.slot{aspect-ratio:4 / 5;border:1.5px dashed var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box;font-size:12px;color:var(--ph-ink)}
+.beat{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px);gap:24px;padding:18px 0;border-top:1px dashed var(--rule)}
+.beat:first-of-type{border-top:none}
+.beat .line{margin:0;font-size:16px;line-height:1.7}
+.note{border-left:3px solid var(--ink);padding:2px 0 2px 12px;font-size:13px;line-height:1.5}
+.note p{margin:0 0 6px}.note strong{display:block}
+.m-hook{color:#C93434;background:rgba(201,52,52,.1);padding:1px 3px;border-radius:3px}
+.m-filter{color:#2B8549;background:rgba(43,133,73,.12);padding:1px 3px;border-radius:3px}
+.m-friction{color:var(--accent);background:rgba(0,98,255,.1);padding:1px 3px;border-radius:3px}
+.m-demo{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.stop{position:relative;padding-top:34px}
+.stop::before{content:"";position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-sizing:border-box}
+.stop.avoid::before{border-color:#E5484D}
+.ttable{width:100%;border-collapse:collapse;font-size:15px}
+.ttable th,.ttable td{text-align:left;vertical-align:top;padding:13px 16px;border-top:1px solid var(--rule)}
+.ttable th{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:none}
+.ttable td:first-child{width:30%;font-weight:600}
+@media (max-width:900px){.beat{grid-template-columns:minmax(0,1fr)}}
+.site[data-theme="dark"] .logo-adapt{filter:invert(1) hue-rotate(180deg)}
+.reel{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:9 / 16;width:100%;border-radius:10px;background:var(--ph);color:var(--ink);text-decoration:none;padding:10px;box-sizing:border-box;font-size:11px;font-weight:600;border:1px solid var(--rule)}
+.reel:hover{border-color:var(--accent);color:var(--accent)}
+.reel .play{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;align-self:center}
+.reel:hover .play{background:var(--accent);color:#FFFFFF}
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+video.phonev{width:100%;aspect-ratio:9 / 16;border-radius:14px;background:#000;display:block;object-fit:cover}
+</style>
+</helmet>
+<div class="site" data-theme="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; min-height: 100vh;">
+
+  <!-- TOP BAR (shared) -->
+  <header class="top" style="display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 18px 28px; border-bottom: 1px solid var(--rule);">
+    <a href="Home-alt.dc.html" style="text-decoration: none; display: flex; align-items: baseline; gap: 12px;">
+      <span style="font-weight: 600; font-size: 24px; letter-spacing: -0.045em;">the mekanik</span>
+      <span class="hide-m" style="font-size: 13px; color: var(--muted);">a person in progress</span>
+    </a>
+    <nav aria-label="Main" class="nav" style="display: flex; gap: 28px; flex-wrap: wrap; align-items: center;">
+      <a href="Home-alt.dc.html">Desk</a>
+      <a href="Home-alt.dc.html#desk">Work</a>
+      <a href="Where-ive-worked.dc.html" aria-current="page" style="border-bottom-color: var(--accent);">Where I’ve worked</a>
+      <a href="Off-the-clock.dc.html">Off the clock</a>
+      <button type="button" class="theme" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path></svg></sc-if>
+      </button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- HERO -->
+    <section aria-label="Introduction" style="padding: 28px 0 0;">
+      <nav aria-label="Breadcrumb" style="font-size: 13px; color: var(--muted); display: flex; gap: 8px;"><a href="Where-ive-worked.dc.html" style="text-decoration: none;">Where I’ve worked</a><span aria-hidden="true">/</span><span style="color: var(--ink);">Nuport</span></nav>
+      <div class="stack" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; align-items: end; padding: 56px 0 40px;">
+        <div style="grid-column: 1 / span 8; display: flex; flex-direction: column; gap: 24px;">
+          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <img src="/_blob/22ff0f649f6c1e4a485fabf6cc58810b" alt="Nuport logo" class="logo-adapt" style="height: 24px; width: auto; display: block;">
+            <p class="label">Strategy gig · September 2026</p>
+          </div>
+          <h1 style="margin: 0; font-size: clamp(56px, 8.4vw, 132px); font-weight: 600; line-height: .86; letter-spacing: -0.065em;">Nuport</h1>
+          <p style="margin: 0; max-width: 780px; font-size: clamp(20px, 2vw, 27px); line-height: 1.3; letter-spacing: -0.03em;">Nuport’s founder, Fahim Salam, makes short videos to bring in customers. I <span style="color: var(--accent);">audited his content, found what was holding it back</span>, and wrote a <span style="color: var(--accent);">roadmap to grow on social media</span>. His team is now putting it into practice.</p>
+        </div>
+        <dl style="grid-column: 9 / -1; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; font-size: 14px;">
+          <div><dt style="color: var(--muted); margin-bottom: 4px;">Role</dt><dd style="margin: 0; font-weight: 600;">Content strategist</dd></div>
+          <div><dt style="color: var(--muted); margin-bottom: 4px;">Scope</dt><dd style="margin: 0; font-weight: 600;">Audit + strategy deck</dd></div>
+          <div><dt style="color: var(--muted); margin-bottom: 4px;">Channel</dt><dd style="margin: 0; font-weight: 600;">Founder-led short-form video</dd></div>
+          <div><dt style="color: var(--muted); margin-bottom: 4px;">Status</dt><dd style="margin: 0; font-weight: 600;">Being implemented</dd></div>
+          <div style="grid-column: 1 / -1;"><dt style="color: var(--muted); margin-bottom: 8px;">Tools</dt><dd style="margin: 0; font-weight: 600;">None. Strategy only.</dd></div>
+          <div style="grid-column: 1 / -1;"><dt style="color: var(--muted); margin-bottom: 8px;">Work types</dt><dd style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px;"><a class="chip" href="#fix-1">Campaigns · Strategy</a></dd></div>
+        </dl>
+      </div>
+      <div aria-hidden="true" style="height: 6px; background: var(--ink);"></div>
+    </section>
+
+    <!-- AT A GLANCE -->
+    <section aria-label="What the strategy includes" style="padding: 64px 0 0;">
+      <div class="stack" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--ink);">
+        <div style="padding: 22px 20px 0 0;"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1;">4</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">content pillars</p></div>
+        <div style="padding: 22px 20px 0; border-left: 1px solid var(--rule);"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1;">6</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">beats in every script</p></div>
+        <div style="padding: 22px 20px 0; border-left: 1px solid var(--rule);"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1;">8</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">video formats to test</p></div>
+        <div style="padding: 22px 20px 0; border-left: 1px solid var(--rule);"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1; color: var(--accent);">35/35/30</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">new funnel mix (top / middle / bottom)</p></div>
+        <div style="padding: 22px 0 0 20px; border-left: 1px solid var(--rule);"><p style="margin: 0; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.06em; line-height: 1;">10–14</p><p style="margin: 8px 0 0; font-size: 14px; color: var(--muted);">posts a week</p></div>
+      </div>
+      <p style="margin: 18px 0 0; font-size: 12px; color: var(--muted); max-width: 760px;">These describe the strategy, not results. The changes are still being rolled out, so there are no numbers to show yet.</p>
+    </section>
+
+    <!-- CHAPTER INDEX -->
+    <nav aria-label="Chapters" class="toc stack" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 88px 0 0;">
+      <p class="label" style="grid-column: 1 / span 4; padding-top: 14px;">On this page</p>
+      <div class="stack" style="grid-column: 6 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px;">
+        <a href="#brief"><span class="num">01</span>The brief</a>
+        <a href="#found"><span class="num">02</span>What I found</a>
+        <a href="#fix-1"><span class="num">03</span>Fix: rebalance the funnel</a>
+        <a href="#fix-2"><span class="num">04</span>Fix: more formats</a>
+        <a href="#fix-3"><span class="num">05</span>Fix: a script system</a>
+        <a href="#fix-4"><span class="num">06</span>Fix: visuals and quick wins</a>
+        <a href="#now"><span class="num">07</span>Where it stands now</a>
+        <a href="#role"><span class="num">08</span>My role</a>
+      </div>
+    </nav>
+
+    <!-- 01 BRIEF -->
+    <section id="brief" class="chap">
+      <div class="chap-head"><p class="label">01 — The brief</p><h2 class="h2" style="margin-top: 14px;">What I was asked to do.</h2></div>
+      <div class="chap-body">
+        <p class="p"><strong>Nuport</strong> is an e-commerce operations platform in Bangladesh. It helps online brands manage orders, inventory and fulfilment.</p>
+        <p class="p">Its founder, <strong>Fahim Salam</strong>, posts short videos regularly. They are the main way Nuport reaches new customers.</p>
+        <p class="p">My job was to look at how he was making content, find what was holding it back, and plan what to do next. I put it all in a 25-slide strategy deck and walked him through it, playing every example video along the way.</p>
+      </div>
+    </section>
+
+    <!-- 02 WHAT I FOUND -->
+    <section id="found" class="chap">
+      <div class="chap-head"><span class="kicker k-problem">The audit</span><h2 class="h2" style="margin-top: 16px;">The content was consistent, but every video did the same job.</h2></div>
+      <div class="chap-body">
+        <p class="p">I went through Nuport’s recent videos. Fahim showed up regularly, which is a real strength. But nearly every video looked the same and asked for the same thing.</p>
+      </div>
+      <figure class="stack" style="grid-column: 1 / span 5; margin: 0; display: flex; flex-direction: column; gap: 10px; align-self: start;">
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;">
+          <img src="/_blob/52d4801e2fc749a4568ab8ba05b9b436" alt="" style="width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; display: block;"><img src="/_blob/10c4b766d68ba6d73f673ff8db0449df" alt="" style="width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; display: block;"><img src="/_blob/5c2b3efa43c0aaac9857b0a5d7fca7e5" alt="" style="width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; display: block;"><img src="/_blob/352d115d9a4152c81d259c37eec8f417" alt="" style="width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; display: block;">
+        </div>
+        <figcaption style="font-size: 13px; color: var(--muted);">Four of the videos I audited: talking heads, one after another.</figcaption>
+      </figure>
+      <ol class="stack" style="grid-column: 7 / -1; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+        <li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; padding: 20px 0; border-top: 1px solid var(--rule);"><span class="num" style="font-size: 15px;">P1</span><span><strong style="display: block; font-size: 19px; letter-spacing: -0.02em;">Almost every video was a sales pitch.</strong><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--body2);">Most posts talked about Nuport’s product. That only interests people already shopping for a tool like it. Everyone else had no reason to stop scrolling.</span></span></li>
+        <li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; padding: 20px 0; border-top: 1px solid var(--rule);"><span class="num" style="font-size: 15px;">P2</span><span><strong style="display: block; font-size: 19px; letter-spacing: -0.02em;">One format, on repeat.</strong><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--body2);">Nearly all of it was raw talking-head video. Seeing the same format again and again tires viewers out, and the feed reads like one long pitch.</span></span></li>
+        <li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; padding: 20px 0; border-top: 1px solid var(--rule);"><span class="num" style="font-size: 15px;">P3</span><span><strong style="display: block; font-size: 19px; letter-spacing: -0.02em;">The hook came too late.</strong><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--body2);">Some videos took 5 seconds to say what they were about, or opened with Fahim’s credentials before giving viewers a reason to care.</span></span></li>
+        <li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; padding: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);"><span class="num" style="font-size: 15px;">P4</span><span><strong style="display: block; font-size: 19px; letter-spacing: -0.02em;">The look worked against the message.</strong><span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--body2);">Videos were sped up to get to the point faster, had no text hook on screen, and were often shaky and ungraded.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- 03 FIX 1 FUNNEL -->
+    <section id="fix-1" class="chap">
+      <div class="chap-head"><span class="kicker k-fix">Fix for P1</span><h2 class="h2" style="margin-top: 16px;">Rebalance the funnel.</h2></div>
+      <div class="chap-body">
+        <p class="p">A sales funnel has three stages. <strong>Top:</strong> people who don’t know Nuport yet. <strong>Middle:</strong> people deciding whether to trust it. <strong>Bottom:</strong> people ready to buy.</p>
+        <p class="p">Nuport’s videos were almost all bottom-of-funnel. The plan: make content that brings in new people, gives them a reason to follow Fahim, and then turns the right ones into leads.</p>
+      </div>
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; padding-top: 8px;">
+        <div class="box">
+          <p style="margin: 0 0 12px; font-size: 16px; font-weight: 600;">Before: where the content was</p>
+          <div class="hbar"><span>Top</span><span class="track"><span style="width: 24%; background: #E5484D;"></span></span><span></span></div>
+          <div class="hbar"><span>Mid</span><span class="track"><span style="width: 28%; background: #E5484D;"></span></span><span></span></div>
+          <div class="hbar"><span>Bot</span><span class="track"><span style="width: 100%; background: #E5484D;"></span></span><span></span></div>
+          <p style="margin: 10px 0 0; font-size: 12px; color: var(--muted);">Rough share, estimated from the audit.</p>
+        </div>
+        <div class="box">
+          <p style="margin: 0 0 12px; font-size: 16px; font-weight: 600;">After: the target mix</p>
+          <div class="hbar"><span>Top</span><span class="track"><span class="c-tof" style="width: 100%;"></span></span><span>35%</span></div>
+          <div class="hbar"><span>Mid</span><span class="track"><span class="c-mof" style="width: 100%;"></span></span><span>35%</span></div>
+          <div class="hbar"><span>Bot</span><span class="track"><span class="c-bof" style="width: 86%;"></span></span><span>30%</span></div>
+          <p style="margin: 10px 0 0; font-size: 12px; color: var(--muted);">Share of weekly posts by funnel stage.</p>
+        </div>
+      </div>
+
+      <!-- pillars -->
+      <div style="grid-column: 1 / -1; padding-top: 56px;"><p class="label">Four content pillars</p><h3 style="margin: 12px 0 0; font-size: 30px; font-weight: 600; letter-spacing: -0.04em;">Every video starts from one of four ideas.</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--body2); max-width: 700px;">Here are the four pillars with a sample opening line for contents, written in the Bangla-English mix his audience actually speaks.</p></div>
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">
+        <div class="box"><p style="margin: 0; font-size: 18px; font-weight: 600;">Pain point → Nuport solution</p><p style="margin: 6px 0 14px; font-size: 14px; color: var(--muted);">Name a problem growing businesses hit, then show the fix.</p><p lang="bn" style="margin: 0; font-size: 16px; border-left: 3px solid var(--accent); padding-left: 14px;">একটা ecommerce business ৫০টা order থেকে ৫০০টা order-এ গেলে যে problemটা সবচেয়ে বেশি দেখা যায়, সেটা আসলে ......</p></div>
+        <div class="box"><p style="margin: 0; font-size: 18px; font-weight: 600;">Feature → benefit</p><p style="margin: 6px 0 14px; font-size: 14px; color: var(--muted);">Lead with the time or money saved, not the feature’s name.</p><p lang="bn" style="margin: 0; font-size: 16px; border-left: 3px solid var(--accent); padding-left: 14px;">আপনার team যদি প্রতিদিন ঘণ্টার পর ঘণ্টা শুধু inventory মিলাতেই ব্যস্ত থাকে, এই একটা feature সেই কাজটা অনেকটাই simplify করতে পারে</p></div>
+        <div class="box"><p style="margin: 0; font-size: 18px; font-weight: 600;">Customer success and failure stories</p><p style="margin: 6px 0 14px; font-size: 14px; color: var(--muted);">Real brands and their turning points. Proof told as a story.</p><p lang="bn" style="margin: 0; font-size: 16px; border-left: 3px solid var(--accent); padding-left: 14px;">X brand টি কিভাবে মাত্র point A থেকে point B তে গেছে মাত্র ৬ মাসের মধ্যে, আজকে সেই কাহিনী টা বলব</p></div>
+        <div class="box"><p style="margin: 0; font-size: 18px; font-weight: 600;">Educational, value-first</p><p style="margin: 6px 0 14px; font-size: 14px; color: var(--muted);">Useful on its own, whether or not the viewer ever buys.</p><p lang="bn" style="margin: 0; font-size: 16px; border-left: 3px solid var(--accent); padding-left: 14px;">আপনি যদি ecommerce business চালান, তাহলে শুধু আপনার sales দেখলে হবে না। এই ৩টা number দেখলেই আপনি বুঝতে পারবেন আপনার business আসলে কতটা healthy</p></div>
+      </div>
+
+      <!-- playbook -->
+      <div style="grid-column: 1 / -1; padding-top: 56px;"><p class="label">A playbook for each stage</p><h3 style="margin: 12px 0 0; font-size: 30px; font-weight: 600; letter-spacing: -0.04em;">Every video knows its job before it’s scripted.</h3></div>
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;">
+        <div class="box" style="border-top: 4px solid var(--accent);"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--muted);">Top · get discovered</p><p style="margin: 6px 0 8px; font-size: 40px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; color: var(--accent);">35%</p><p style="margin: 0; font-size: 14px; color: var(--body2);">Reach people who don’t know Fahim or Nuport yet.</p></div>
+        <div class="box" style="border-top: 4px solid #8DB8FF;"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--muted);">Middle · build trust</p><p style="margin: 6px 0 8px; font-size: 40px; font-weight: 600; letter-spacing: -0.05em; line-height: 1;">35%</p><p style="margin: 0; font-size: 14px; color: var(--body2);">Give new viewers a reason to follow and believe.</p></div>
+        <div class="box" style="border-top: 4px solid var(--ink);"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--muted);">Bottom · generate leads</p><p style="margin: 6px 0 8px; font-size: 40px; font-weight: 600; letter-spacing: -0.05em; line-height: 1;">30%</p><p style="margin: 0; font-size: 14px; color: var(--body2);">Make the right viewer think, “I need this.”</p></div>
+      </div>
+      <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px;">
+        <div role="tablist" aria-label="Example topics by funnel stage" style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <sc-for list="{{stageTabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" class="tab" onClick="{{t.pick}}" aria-selected="{{t.on}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+        </div>
+        <div class="box" style="padding: 6px 4px; overflow-x: auto;">
+          <table class="ttable"><thead><tr><th>Format</th><th>Example topic</th></tr></thead><tbody>
+            <sc-for list="{{topics}}" as="r" hint-placeholder-count="10"><tr><td>{{r.f}}</td><td lang="{{r.lang}}">{{r.t}}</td></tr></sc-for>
+          </tbody></table>
+        </div>
+      </div>
+
+      <!-- cadence -->
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 20px; padding-top: 40px; align-items: center;">
+        <div style="grid-column: 1 / span 5;"><p class="label">Weekly plan</p><p style="margin: 12px 0 0; font-size: 22px; font-weight: 600; letter-spacing: -0.03em;">10 to 14 posts a week, split by stage.</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--body2);">A full week is 5 top, 5 middle and 4 bottom-of-funnel posts. A lighter 10-post week is 4, 3 and 3. The balance is planned, not hoped for.</p></div>
+        <div style="grid-column: 7 / -1; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px;" aria-label="A 14-post week: 5 top, 5 middle, 4 bottom of funnel">
+          <span class="c-tof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span><span class="c-tof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span><span class="c-tof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span><span class="c-tof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span><span class="c-tof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span>
+          <span class="c-mof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span><span class="c-mof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span><span class="c-mof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span><span class="c-mof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span><span class="c-mof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span>
+          <span class="c-bof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span><span class="c-bof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span><span class="c-bof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span><span class="c-bof" style="aspect-ratio: 9 / 16; border-radius: 4px;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 FIX 2 FORMATS -->
+    <section id="fix-2" class="chap">
+      <div class="chap-head"><span class="kicker k-fix">Fix for P2</span><h2 class="h2" style="margin-top: 16px;">Eight formats to test.</h2></div>
+      <div class="chap-body">
+        <p class="p">Each of these is widely used and proven in short-form video. The plan is to test them all on Nuport’s accounts and double down on the ones that perform best.</p>
+      </div>
+      <div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 36px 24px;">
+        <sc-for list="{{formats}}" as="f" hint-placeholder-count="8">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span class="num">{{f.n}}</span>
+            <span style="font-size: 19px; font-weight: 600; letter-spacing: -0.02em;">{{f.name}}</span>
+            <span style="font-size: 14px; line-height: 1.5; color: var(--body2); min-height: 42px;">{{f.desc}}</span>
+            <div class="reels"><sc-for list="{{f.links}}" as="l" hint-placeholder-count="2"><a class="reel" href="{{l.url}}" target="_blank" rel="noopener noreferrer" aria-label="{{l.label}}"><span>{{l.platform}}</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a></sc-for></div>
+          </div>
+        </sc-for>
+      </div>
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding: 36px; background: var(--ink); color: var(--bg); border-radius: 14px; margin-top: 24px;">
+        <div>
+          <p style="margin: 0 0 14px; font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; letter-spacing: -0.05em; line-height: 1;">@nuport.intern</p>
+          <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.55; opacity: .85;">A side account for memes and humour. If Nuport’s main pages need to stay on-brand, this one can post freely and show there are real, fun people behind the company.</p>
+          <p style="margin: 0; font-size: 14px; opacity: .7;">Bloopers · behind the scenes · office skits · everyday struggles and wins</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 110px)); gap: 10px; justify-self: end; align-self: center;"><a class="reel" href="https://www.instagram.com/p/DWRw_c8Dr6q/" target="_blank" rel="noopener noreferrer" aria-label="Example meme reel" style="border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: inherit;"><span>Instagram</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a><a class="reel" href="https://www.instagram.com/p/Dc25nxKq1r0/" target="_blank" rel="noopener noreferrer" aria-label="Example meme reel" style="border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: inherit;"><span>Instagram</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a><a class="reel" href="https://www.instagram.com/p/DbUZqj6hRtx/" target="_blank" rel="noopener noreferrer" aria-label="Example meme reel" style="border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: inherit;"><span>Instagram</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a></div>
+      </div>
+    </section>
+
+    <!-- 05 FIX 3 SCRIPT SYSTEM -->
+    <section id="fix-3" class="chap">
+      <div class="chap-head"><span class="kicker k-fix">Fix for P3</span><h2 class="h2" style="margin-top: 16px;">A script system, shown on his own videos.</h2></div>
+      <div class="chap-body">
+        <p class="p">The same topic can do well or flop depending on its <strong>packaging</strong>: how the idea is presented. I split packaging into three layers.</p>
+      </div>
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;">
+        <div class="box"><p style="margin: 0; font-size: 18px; font-weight: 600;">Script</p><p style="margin: 6px 0 0; font-size: 14px; color: var(--body2);">What is said, and in what order. Hook, context, promise, value, payoff, call to action.</p></div>
+        <div class="box"><p style="margin: 0; font-size: 18px; font-weight: 600;">Format</p><p style="margin: 6px 0 0; font-size: 14px; color: var(--body2);">The shape of the video. Carousels, stitch hooks, green screen, rankings, memes, stories.</p></div>
+        <div class="box"><p style="margin: 0; font-size: 18px; font-weight: 600;">Visuals</p><p style="margin: 6px 0 0; font-size: 14px; color: var(--body2);">How it looks. Fonts, colour grading, number of clips, camera angles.</p></div>
+      </div>
+      <div style="grid-column: 1 / -1; padding-top: 40px;"><p class="label">The six beats</p><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: var(--body2); max-width: 700px;">Instead of abstract rules, I rewrote four of Fahim’s existing videos. Every script follows the same structure.</p></div>
+      <ol class="stack" style="grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px;">
+        <li style="padding: 16px; border-top: 3px solid var(--ink); background: var(--card);"><span class="num" style="font-size: 22px;">1</span><p style="margin: 8px 0 4px; font-weight: 600;">Hook</p><p style="margin: 0; font-size: 13px; color: var(--muted);">Stops the scroll in the first seconds.</p></li>
+        <li style="padding: 16px; border-top: 3px solid var(--ink); background: var(--card);"><span class="num" style="font-size: 22px;">2</span><p style="margin: 8px 0 4px; font-weight: 600;">Context</p><p style="margin: 0; font-size: 13px; color: var(--muted);">Who it’s for and what it’s about.</p></li>
+        <li style="padding: 16px; border-top: 3px solid var(--ink); background: var(--card);"><span class="num" style="font-size: 22px;">3</span><p style="margin: 8px 0 4px; font-weight: 600;">Promise</p><p style="margin: 0; font-size: 13px; color: var(--muted);">What the viewer gets for staying.</p></li>
+        <li style="padding: 16px; border-top: 3px solid var(--ink); background: var(--card);"><span class="num" style="font-size: 22px;">4</span><p style="margin: 8px 0 4px; font-weight: 600;">Value</p><p style="margin: 0; font-size: 13px; color: var(--muted);">The insight, steps or story.</p></li>
+        <li style="padding: 16px; border-top: 3px solid var(--ink); background: var(--card);"><span class="num" style="font-size: 22px;">5</span><p style="margin: 8px 0 4px; font-weight: 600;">Payoff</p><p style="margin: 0; font-size: 13px; color: var(--muted);">Delivers on the promise.</p></li>
+        <li style="padding: 16px; border-top: 3px solid var(--ink); background: var(--card);"><span class="num" style="font-size: 22px;">6</span><p style="margin: 8px 0 4px; font-weight: 600;">Call to action</p><p style="margin: 0; font-size: 13px; color: var(--muted);">Only when the funnel stage needs one.</p></li>
+      </ol>
+      <ul class="stack" style="grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; font-size: 15px; line-height: 1.5;">
+        <li><strong>Hook first, credentials after.</strong> Authority lands better once attention is earned.</li>
+        <li><strong>Context within 2 seconds.</strong> Viewers decide fast.</li>
+        <li><strong>Use proof to back the promise.</strong> Numbers make it believable.</li>
+        <li><strong>Not every video needs a call to action.</strong> Some just build trust.</li>
+      </ul>
+
+      <!-- breakdowns 1 & 2 -->
+      <div style="grid-column: 1 / -1; padding-top: 56px; border-top: 1px solid var(--rule); margin-top: 32px;"><p class="label">Rewrite 1 and 2 · getting to the point</p><h3 style="margin: 12px 0 0; font-size: 30px; font-weight: 600; letter-spacing: -0.04em;">Same videos, openings reordered.</h3><p style="margin: 10px 0 0; font-size: 16px; color: var(--body2);">Watch the first five seconds of each pair.</p></div>
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px;">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 10px;"><video class="phonev" controls playsinline preload="none" poster="/_blob/52d4801e2fc749a4568ab8ba05b9b436" src="/_blob/651e6b728c4081de42694021df72ae43" aria-label="Rewrite 1, before"></video><strong style="font-size: 13px; color: #E5484D;">Before</strong><span style="font-size: 14px; line-height: 1.5; color: var(--body2);">Took 5 seconds to get to the point, and gave credentials before hooking the viewer.</span></div>
+          <div style="display: flex; flex-direction: column; gap: 10px;"><video class="phonev" controls playsinline preload="none" poster="/_blob/052c5e35f4dcab1cacc55ef9282bcad7" src="/_blob/fea5e84aae9dff5991c66e28dee1bf3a" aria-label="Rewrite 1, after" style="outline: 2px solid var(--accent); outline-offset: 3px;"></video><strong style="font-size: 13px; color: var(--accent);">After</strong><span style="font-size: 14px; line-height: 1.5; color: var(--body2);">The point arrives at 2 seconds.</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 10px;"><video class="phonev" controls playsinline preload="none" poster="/_blob/10c4b766d68ba6d73f673ff8db0449df" src="/_blob/53522cadfc4a8771bca4ef248ea0bf84" aria-label="Rewrite 2, before"></video><strong style="font-size: 13px; color: #E5484D;">Before</strong><span style="font-size: 14px; line-height: 1.5; color: var(--body2);">Credentials came before the hook.</span></div>
+          <div style="display: flex; flex-direction: column; gap: 10px;"><video class="phonev" controls playsinline preload="none" poster="/_blob/5f070fb6c3e110f4c0465c6a0c6c9f1b" src="/_blob/bd86fcb8d155ffa2ae426281a089186c" aria-label="Rewrite 2, after" style="outline: 2px solid var(--accent); outline-offset: 3px;"></video><strong style="font-size: 13px; color: var(--accent);">After</strong><span style="font-size: 14px; line-height: 1.5; color: var(--body2);"><span lang="bn">“আজকে আমি আপনাদের শিখাবো”</span> now opens the video as the hook. “10 years of experience” follows and makes him worth listening to.</span></div>
+        </div>
+      </div>
+
+      <!-- breakdown 3 -->
+      <div style="grid-column: 1 / -1; padding-top: 56px; border-top: 1px solid var(--rule); margin-top: 32px;"><p class="label">Rewrite 3 · bottom of funnel</p><h3 style="margin: 12px 0 0; font-size: 30px; font-weight: 600; letter-spacing: -0.04em;">A product demo where every phrase has a job.</h3></div>
+      <div class="stack" style="grid-column: 1 / span 3; display: flex; flex-direction: column; gap: 8px;"><video class="phonev" controls playsinline preload="none" poster="/_blob/5c2b3efa43c0aaac9857b0a5d7fca7e5" src="/_blob/c6de0bd808b0d9b7332a25b07bb23a75" aria-label="Rewrite 3, the original video"></video><span style="font-size: 13px; color: var(--muted);">The original video</span></div>
+      <div class="stack box" style="grid-column: 5 / -1; padding: 8px 26px;">
+        <div class="beat"><p class="line"><span class="m-hook">Kemon hoto jodi</span> apnar <span class="m-filter">Shopify ba WooCommerce</span> page ke erokom <span class="m-demo">video commerce page</span> banay felte parten <span class="m-friction">matro 30 minute ei</span></p><div class="note"><p style="color: #C93434;"><strong>Kemon hoto jodi</strong>A “what if” hook</p><p style="color: #2B8549;"><strong>Shopify ba WooCommerce</strong>Filters for e-commerce owners</p><p><strong>Video commerce page</strong>Shows the product</p><p style="color: var(--accent);"><strong>Matro 30 minute ei</strong>Makes it feel easy to start</p></div></div>
+        <div class="beat"><p class="line">So far jeshob brand ei tool ta use korse shobar sales ar engagement <span class="m-friction">1.5x</span> bere gese</p><div class="note"><p><strong>Proof</strong>Backs up the promise</p></div></div>
+        <div class="beat"><p class="line">Apnio jodi apnar product page ke erokom engaging korte chan, contact korun amader team ke. Amra Nuport team <span class="m-friction">7 bochor dhore</span> ecommerce field e kaj kore ashchi.</p><div class="note"><p><strong>Call to action</strong>A clear next step</p><p style="color: var(--accent);"><strong>7 bochor dhore</strong>Trust, placed after the value</p></div></div>
+      </div>
+
+      <!-- breakdown 4 -->
+      <div style="grid-column: 1 / -1; padding-top: 56px; border-top: 1px solid var(--rule); margin-top: 32px;"><p class="label">Rewrite 4 · middle of funnel</p><h3 style="margin: 12px 0 0; font-size: 30px; font-weight: 600; letter-spacing: -0.04em;">Useful advice that doesn’t ask for anything.</h3></div>
+      <div class="stack" style="grid-column: 1 / span 3; display: flex; flex-direction: column; gap: 8px;"><video class="phonev" controls playsinline preload="none" poster="/_blob/352d115d9a4152c81d259c37eec8f417" src="/_blob/a221a0212ab4e47d13bebe293771f5c0" aria-label="Rewrite 4, the original video"></video><span style="font-size: 13px; color: var(--muted);">The original video</span></div>
+      <div class="stack box" style="grid-column: 5 / -1; padding: 8px 26px;">
+        <div class="beat"><p class="line">1000 er beshi ecommerce brand er sathe kaj korar por ami ei 3 ta jinish dekhsi jeta successful brand der ke separate kore non-successful brand er theke.</p><div class="note"><p><strong>Hook</strong>Authority and curiosity in one line</p></div></div>
+        <div class="beat"><p class="line">Ar ei 3ta jinish er 3tai jodi apnar moddhe thake tahole apnar already ekti successful brand ache ba future e onek successful hobe.</p><div class="note"><p><strong>Promise</strong>Makes the hook personal</p></div></div>
+        <div class="beat"><p class="line">Number 1: numbers focused (gross margin, net margin, ROAS). Number 2: emotional about customer service. 3rd and most important: sense of urgency.</p><div class="note"><p><strong>Value</strong>Three concrete points to check</p></div></div>
+        <div class="beat"><p class="line">Goto 5 bochore ami ei jinishtai dekhsi je jara ei 3ta jinish follow kore oder business onek dur jay ar erai dinsheshe market e sustain kore.</p><div class="note"><p><strong>Payoff</strong>No call to action. The advice itself builds trust.</p></div></div>
+      </div>
+    </section>
+
+    <!-- 06 FIX 4 VISUALS -->
+    <section id="fix-4" class="chap">
+      <div class="chap-head"><span class="kicker k-fix">Fix for P4</span><h2 class="h2" style="margin-top: 16px;">Look considered, never like an ad.</h2></div>
+      <div class="chap-body">
+        <p class="p">Too polished, and viewers feel they’re being sold to. Too rough, and it looks like no thought went into it. I set the target in between.</p>
+      </div>
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; position: relative; padding-top: 8px;">
+        <div aria-hidden="true" class="hide-m" style="position: absolute; left: 0; right: 0; top: 16px; height: 2px; background: linear-gradient(90deg, #E5484D 0%, #E5484D 30%, var(--accent) 45%, var(--accent) 100%);"></div>
+        <div class="stop avoid" style="display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 12px; font-weight: 600; color: #E5484D;">Avoid</span><strong style="font-size: 18px;">Very polished</strong><span style="font-size: 14px; color: var(--body2);">Reads as advertising.</span><div class="reels" style="max-width: 260px;"><a class="reel" href="https://www.facebook.com/reel/1612809573563591" target="_blank" rel="noopener noreferrer" aria-label="Very polished example 1"><span>Facebook</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a><a class="reel" href="https://www.facebook.com/reel/1795895535106964" target="_blank" rel="noopener noreferrer" aria-label="Very polished example 2"><span>Facebook</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a></div></div>
+        <div class="stop avoid" style="display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 12px; font-weight: 600; color: #E5484D;">Avoid as a default</span><strong style="font-size: 18px;">Bland and shaky</strong><span style="font-size: 14px; color: var(--body2);">Fine now and then. Every time, it signals low effort.</span><img src="/_blob/352d115d9a4152c81d259c37eec8f417" alt="One of Nuport’s earlier videos" style="width: 84px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; display: block;"></div>
+        <div class="stop" style="display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 12px; font-weight: 600; color: var(--accent);">The standard</span><strong style="font-size: 18px;">The balance</strong><span style="font-size: 14px; color: var(--body2);">Lightly colour graded, simple centred fonts, several clips that add context.</span><div class="reels" style="max-width: 260px;"><a class="reel" href="https://www.instagram.com/p/DZ5c_umA85D/" target="_blank" rel="noopener noreferrer" aria-label="The balance example"><span>Instagram</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a></div></div>
+        <div class="stop" style="display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 12px; font-weight: 600; color: var(--accent);">For standout pieces</span><strong style="font-size: 18px;">A notch up</strong><span style="font-size: 14px; color: var(--body2);">Same rules, more production, for videos worth the effort.</span><div class="reels" style="max-width: 260px;"><a class="reel" href="https://www.instagram.com/reel/DbCqhKJivSW/" target="_blank" rel="noopener noreferrer" aria-label="A notch up example"><span>Instagram</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a><a class="reel" href="https://www.instagram.com/reel/DVhqH_yAX8g/" target="_blank" rel="noopener noreferrer" aria-label="A notch up example"><span>Instagram</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a><a class="reel" href="https://www.instagram.com/reel/DPQKzfLAb3r/" target="_blank" rel="noopener noreferrer" aria-label="A notch up example"><span>Instagram</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a><a class="reel" href="https://www.instagram.com/reel/DcUALhTOZl8/" target="_blank" rel="noopener noreferrer" aria-label="A notch up example"><span>Instagram</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a></div></div>
+      </div>
+
+      <div style="grid-column: 1 / -1; padding-top: 56px; border-top: 1px solid var(--rule); margin-top: 32px;"><p class="label">Two fixes that didn’t need to wait</p></div>
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px;">
+        <div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 13px; font-weight: 600; color: #E5484D;">Was: speeding up videos</span><strong style="font-size: 22px; letter-spacing: -0.03em;">Let the script set the pace.</strong><p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--body2);">Videos were sped up to reach the message faster. With a tighter script, delivery and visuals, there’s nothing left to make up for.</p></div>
+        <div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 13px; font-weight: 600; color: #E5484D;">Was: no text hook</span><strong style="font-size: 22px; letter-spacing: -0.03em;">Put the hook on screen.</strong><p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--body2);">A text hook is the first thing viewers see, even before they tap the video. It works alongside the spoken hook. Creators like Alex Hormozi and Mino Lee use one on nearly every video.</p></div>
+      </div>
+      <figure class="stack" style="grid-column: 1 / -1; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+        <img src="/_blob/7ec4fcc61881338b62b290a3a1ffc26a" alt="Grid of a big creator’s reels, each with a short text hook on screen" loading="lazy" style="width: 100%; display: block; border-radius: 8px;">
+        <img src="/_blob/4e3fb5da92da5a12bef3b849ad6d8dc0" alt="Another creator’s reel grid, every thumbnail with a text hook" loading="lazy" style="width: 100%; display: block; border-radius: 8px;">
+        <figcaption style="grid-column: 1 / -1; font-size: 13px; color: var(--muted);">From the deck: big creators put a text hook on nearly every video.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 07 WHERE IT STANDS -->
+    <section id="now" class="chap">
+      <div class="chap-head"><p class="label">07 — Where it stands now</p><h2 class="h2" style="margin-top: 14px;">The changes are rolling out.</h2></div>
+      <div class="chap-body">
+        <p class="p">Fahim’s team is putting the strategy into practice step by step. The newer videos already look more considered: tighter openings, text hooks and a cleaner look.</p>
+        <p style="margin: 0; font-size: 14px; color: var(--muted);">Results will be added once the changes are fully in place and there’s enough data to compare.</p>
+      </div>
+      <figure class="stack" style="grid-column: 1 / span 7; margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <img src="/_blob/0563403f1ce679d78e89f2b2df8af595" alt="Fahim’s reels feed now: graded visuals and a text hook on every video" loading="lazy" style="width: 100%; display: block; border-radius: 8px;">
+        <figcaption style="font-size: 13px; color: var(--muted);">His reels feed now: a cleaner look, and a text hook on every video.</figcaption>
+      </figure>
+      <div class="stack" style="grid-column: 9 / -1; display: flex; flex-direction: column; gap: 12px;">
+        <p class="label">Recent videos</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;"><a class="reel" href="https://www.facebook.com/reel/1498730062184191" target="_blank" rel="noopener noreferrer" aria-label="A recent Nuport video"><span>Facebook</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a><a class="reel" href="https://www.facebook.com/reel/1788843699613234" target="_blank" rel="noopener noreferrer" aria-label="A recent Nuport video"><span>Facebook</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a><a class="reel" href="https://www.facebook.com/reel/4678682175711172" target="_blank" rel="noopener noreferrer" aria-label="A recent Nuport video"><span>Facebook</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a><a class="reel" href="https://www.facebook.com/reel/1698178435012506" target="_blank" rel="noopener noreferrer" aria-label="A recent Nuport video"><span>Facebook</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span><span>Watch ↗</span></a></div>
+      </div>
+      <div class="stack" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 20px; padding-top: 32px;">
+        <div style="grid-column: 1 / span 5;"><p class="label">How success will be measured</p><div style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px;">
+          <div class="box" style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 18px;"><strong>Follower growth</strong><span style="color: var(--muted); font-size: 14px;">pending</span></div>
+          <div class="box" style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 18px;"><strong>Average views per post</strong><span style="color: var(--muted); font-size: 14px;">pending</span></div>
+          <div class="box" style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 18px;"><strong>Engagement per post</strong><span style="color: var(--muted); font-size: 14px;">pending</span></div>
+        </div></div>
+        <div style="grid-column: 7 / -1;"><p class="label">What success looks like</p><ul style="margin: 16px 0 0; padding: 0; list-style: none;">
+          <li class="check" style="font-size: 16px;"><span class="num">✓</span>The feed no longer feels like repeated product selling.</li>
+          <li class="check" style="font-size: 16px;"><span class="num">✓</span>Fahim becomes a reason to follow, not just the person presenting features.</li>
+          <li class="check" style="font-size: 16px;"><span class="num">✓</span>Separate top, middle and bottom-of-funnel audiences that paid ads can target later.</li>
+          <li class="check" style="font-size: 16px;"><span class="num">✓</span>Scripts and packaging keep improving through testing.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- 08 ROLE -->
+    <section id="role" class="chap">
+      <div class="chap-head"><p class="label">08 — My role</p><h2 class="h2" style="margin-top: 14px;">Strategy only.</h2></div>
+      <div class="chap-body">
+        <p class="p">This was a strategy gig. I didn’t script, shoot or edit the new videos. Fahim’s team does that.</p>
+      </div>
+      <ol class="stack" style="grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;">
+        <li class="node human" style="min-height: 96px;"><small style="color: var(--muted);">Step 1</small>Audit the content</li>
+        <li class="node human" style="min-height: 96px;"><small style="color: var(--muted);">Step 2</small>Find the gaps</li>
+        <li class="node human" style="min-height: 96px;"><small style="color: var(--muted);">Step 3</small>Build the strategy</li>
+        <li class="node auto" style="min-height: 96px;"><small>Step 4</small>Present the deck</li>
+        <li class="node human" style="min-height: 96px; border-style: dashed;"><small style="color: var(--muted);">Nuport’s team</small>Put it into practice</li>
+      </ol>
+    </section>
+
+    <!-- EVERYTHING FOR THIS ORGANISATION -->
+    <section aria-label="More work for Nuport" style="padding: 96px 0 0;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: 22px;">
+        <h2 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.04em;">Everything I made for Nuport</h2>
+        <span style="font-size: 13px; color: var(--muted);">Sorted by type of work</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; padding-top: 28px;">
+        <a href="#fix-1" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;"><img src="/_blob/0563403f1ce679d78e89f2b2df8af595" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; display: block;"><span style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 600;"><span>Campaigns</span><span style="color: var(--muted); font-weight: 500;">Content strategy →</span></span></a>
+      </div>
+    </section>
+
+    <!-- NEXT -->
+    <a class="next" href="Org-starbase.dc.html" style="margin: 96px 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding: 40px; border-radius: 4px; background: #0062FF; color: #FFFFFF; text-decoration: none; transition: background .25s;">
+      <span style="display: flex; flex-direction: column; gap: 12px;"><span style="font-size: 12px; font-weight: 600; letter-spacing: .14em; opacity: .85;">NEXT</span><span style="font-size: clamp(44px, 6vw, 96px); font-weight: 600; line-height: .88; letter-spacing: -0.06em;">Starbase</span></span>
+      <span style="font-size: 16px; font-weight: 600;">See the work →</span>
+    </a>
+  </main>
+
+  <footer style="border-top: 1px solid var(--rule); padding: 56px 28px 40px; margin-top: 96px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px; align-items: end;">
+      <div>
+        <p class="label" style="margin-bottom: 14px;">Where I’ve worked</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.9; color: var(--body2);"><a href="Client-startup-bangladesh.dc.html">Startup Bangladesh</a> · <a href="Org-cop-culture.dc.html">Cop Culture</a> · <a href="Org-nuport.dc.html" style="color: var(--ink); font-weight: 600; text-decoration-color: var(--accent);">Nuport</a> · <a href="Org-starbase.dc.html">Starbase</a> · <a href="Org-mechanic-dako.dc.html">Mechanic Dako</a> · <a href="Org-coal-and-coffee.dc.html">Coal &amp; Coffee</a> · <a href="Org-winterhill-media.dc.html">Winterhill Media</a></p>
+        <p style="margin: 20px 0 0; font-size: 14px; display: flex; gap: 20px; flex-wrap: wrap;"><a href="https://www.instagram.com/yonduwu" target="_blank" rel="noopener noreferrer" style="text-decoration-color: var(--accent); text-underline-offset: 4px;">Instagram ↗</a><a href="https://www.behance.net/sazzadrahman_" target="_blank" rel="noopener noreferrer" style="text-decoration-color: var(--accent); text-underline-offset: 4px;">Behance ↗</a></p>
+      </div>
+      <div style="text-align: right;">
+        <p style="margin: 0; font-size: clamp(48px, 7vw, 96px); font-weight: 500; line-height: .9; letter-spacing: -0.06em;"><span style="color: var(--accent);">let’s create</span><br>something.</p>
+        <a href="mailto:sazzadrahman73157@gmail.com" style="display: inline-block; margin-top: 18px; font-size: clamp(18px, 2vw, 24px); font-weight: 500; letter-spacing: -0.03em; text-decoration-color: var(--accent); text-underline-offset: 5px;">sazzadrahman73157@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10400}}'>
+var TOPICS = {
+  tof: [
+    ['Talking-head educational','আপনার ecommerce business-এর profit কোথায় আসলে নষ্ট হচ্ছে?'],
+    ['Myth busting','বেশি order মানেই বেশি profit — এই ধারণাটা ভুল।'],
+    ['Data and number breakdown','১০০০টা order-এর মধ্যে ২০০টা return হলে আসলে কত টাকা loss?'],
+    ['Common mistakes','Ecommerce business-এর ৫টা mistake যেগুলো founders খুব late-এ বুঝতে পারে।'],
+    ['Explainer','COD business-এ return rate এত dangerous কেন?'],
+    ['Contrarian opinion','আপনার ecommerce business-এর জন্য Facebook Ads হয়তো biggest problem না।'],
+    ['Skits and relatable comedy','Founder vs warehouse team যখন inventory match করে না।'],
+    ['Ranking','Best purchases for an e-commerce business, ranked'],
+    ['Comment reply','দিনে ১০০টা order হলে কি ERP দরকার?'],
+    ['Story or scenario','কালকে আপনার order ৩ গুণ হয়ে গেলে business কি সেটা handle করতে পারবে?']
+  ],
+  mof: [
+    ['Founder POV','১০ বছর ecommerce businesses-এর সাথে কাজ করার পর আমি এই একটা জিনিস শিখেছি যেটা আপনাদেরকে আগামি ১ মিনিটের মধ্যে শিখাবো'],
+    ['Storytelling','গত ঈদের পর একটা ক্লোথিং ব্র্যান্ডের ফাউন্ডার আমার কাছে আসে। তাদের দিনে ৫০০ অর্ডার হিট করেছিল, আর এটাই তাদের বিজনেস প্রায় ধ্বংস করে দিচ্ছিল'],
+    ['Customer success story','এই brand-এর biggest problem ছিল sales না — operation.'],
+    ['Failure story','এই ecommerce businessটা একটা ভুলের কারণে হাজার হাজার টাকা হারাচ্ছিল।'],
+    ['Behind the scenes','একটা ecommerce business-এর operation ভেতর থেকে আসলে কেমন দেখায়?'],
+    ['Interview or conversation','Fahim talks to an e-commerce founder about their biggest operational problem.'],
+    ['Hot take or debate','১০০০ order/day chase করার আগে আপনার ৫টা জিনিস ঠিক করা উচিত।'],
+    ['Case breakdown','এই brand কীভাবে তাদের fulfillment process completely changed করল।'],
+    ['Nuport POV','আমরা যখন কোনো ecommerce business দেখি, প্রথমে এই ৩টা জিনিস দেখি।'],
+    ['Journey content','১০ order/day → ১০০ → ৫০০: প্রতিটা stage-এ কী problem আসে?']
+  ],
+  bof: [
+    ['Pain to solution','Warehouse আর website-এর inventory mismatch হলে Nuport কীভাবে solve করে।'],
+    ['Product demo','একটা order আসা থেকে fulfillment হওয়া পর্যন্ত Nuport-এ কীভাবে কাজ করে।'],
+    ['Feature to benefit','Real-time inventory feature কীভাবে overselling থেকে বাঁচায়।'],
+    ['Case study','এই brand Nuport ব্যবহার করে কী operational problem solve করেছে।'],
+    ['Before and after','Spreadsheet থেকে Nuport: একটা ecommerce operation-এর transformation.'],
+    ['Comparison','Spreadsheet বনাম proper inventory management system — কখন কোনটা?'],
+    ['Objection handling','আমাদের existing system আছে — তাহলে Nuport কেন লাগবে?'],
+    ['ROI breakdown','Nuport-এর খরচ কতটা save করতে পারে?'],
+    ['Feature walkthrough','৫ মিনিটে দেখাই Nuport-এর inventory management কীভাবে কাজ করে।'],
+    ['Direct offer','দিনে ২০০+ order handle করলে এই ভিডিওটা আপনার জন্য।']
+  ]
+};
+var STAGES = [['tof','Top of funnel'],['mof','Middle of funnel'],['bof','Bottom of funnel']];
+var FORMATS = [
+  ['Green screen','Fahim reacts to a headline, screenshot or data point behind him.',['Dccz0orRbXD']],
+  ['Replying to comments','A real audience question becomes the topic, and the comment is the hook.',['DFrPQHBgIuI']],
+  ['Ranking videos','Ranked lists give viewers a reason to watch to the end.',['DZd0i_LpzXT']],
+  ['Carousels','Swipeable and saveable. Good for frameworks and numbers.',['DceDjy9kaJb']],
+  ['Raw conversations, lightly polished','Real interactions, cleaned up just enough to watch comfortably.',['DcUvgwHtxt4','DcB5QQduXnz']],
+  ['Stitch hooks','Borrow a proven opening clip, then switch to Nuport’s take.',['DcQmwPNBPtA','DZ-uQaWxQok']],
+  ['B-roll with text','No talking head. Footage and on-screen text carry the message.',['DcvPStPIVoq','DZuNlH7sQ2U','DXzPMMrz_Fa','DcClIIROOVK']],
+  ['Founder memes','Fahim in funny, relatable moments: a person, not a pitch.',['DYQzjNut3HS','DcMsYUnE-gN']]
+];
+class Component extends DCLogic {
+  constructor(props){ super(props); this.state = { theme: 'light', stage: 'tof' }; }
+  componentDidMount(){
+    if (typeof window === 'undefined') return;
+    var saved = null; try { saved = window.localStorage.getItem('mekanik-theme'); } catch(_){}
+    var dark = false; try { dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch(_){}
+    var t = (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light');
+    if (t !== this.state.theme) this.setState({ theme: t });
+  }
+  renderVals() {
+    var s = this.state; var self = this;
+    var on = 'background: var(--ink); color: var(--bg); border: 1.5px solid var(--ink);';
+    var off = 'background: transparent; color: var(--ink); border: 1.5px solid var(--rule);';
+    return {
+      theme: s.theme, isDark: s.theme === 'dark', isLight: s.theme !== 'dark',
+      themeLabel: s.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      toggleTheme: function(){ var t = self.state.theme === 'dark' ? 'light' : 'dark'; self.setState({ theme: t }); try { window.localStorage.setItem('mekanik-theme', t); } catch(_){} },
+      stageTabs: STAGES.map(function(st){ var sel = s.stage === st[0]; return { label: st[1], on: sel ? 'true' : 'false', style: sel ? on : off, pick: function(){ self.setState({ stage: st[0] }); } }; }),
+      topics: TOPICS[s.stage].map(function(r){ return { f: r[0], t: r[1], lang: /[ঀ-৿]/.test(r[1]) ? 'bn' : 'en' }; }),
+      formats: FORMATS.map(function(f, i){ return { n: (i < 9 ? '0' : '') + (i + 1), name: f[0], desc: f[1], links: f[2].map(function(c){ return { url: 'https://www.instagram.com/p/' + c + '/', platform: 'Instagram', label: 'Example: ' + f[0] }; }) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>
