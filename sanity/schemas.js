@@ -21,7 +21,7 @@ export const gallery = defineType({
     defineField({ name: 'key', title: 'Spot on the site', type: 'string', readOnly: true, description: 'Which gallery on the site this fills. Set when it was made.' }),
     defineField({ name: 'items', title: 'Items', type: 'array', of: [defineArrayMember({ type: 'galleryItem' })], description: 'Drag to reorder. The layout repeats its pattern for extra items.' }),
   ],
-  preview: { select: { title: 'title', subtitle: 'page', media: 'items.0.image' } },
+  preview: { select: { title: 'title', count: 'items', media: 'items.0.image' }, prepare: ({ title, count, media }) => ({ title: (title || '').replace(/^[^·]+·\s*/, ''), subtitle: `${(count || []).length} items`, media }) },
 });
 
 export const timelineEntry = defineType({
@@ -98,3 +98,43 @@ export const strays = defineType({
 });
 
 export const schemaTypes = [galleryItem, gallery, timelineEntry, timeline, shortVideo, videoGroup, shortForm, stray, strays];
+
+// ---- the desk on the home page ----
+// [key, name in the Studio, extra fields]
+export const DESK_CARDS = [
+  ['poster', '01 · Posters', ['image']],
+  ['branding', '02 · Branding', ['image']],
+  ['grading', '03 · Colour grading', ['before', 'after']],
+  ['phone', '04 · Short-form', ['image']],
+  ['browser', '05 · Web', ['image', 'address']],
+  ['sticky', '06 · Systems', []],
+  ['packaging', '07 · Packaging', []],
+  ['strategy', '08 · Strategy', ['label']],
+  ['food', '09 · Food photography', ['image']],
+  ['carousel', '10 · Carousels', ['image']],
+  ['cinema', '11 · Cinematography', ['video', 'still']],
+];
+const imageWithAlt = (name, title, description) => defineField({ name, title, type: 'image', options: { hotspot: true }, description,
+  fields: [defineField({ name: 'alt', title: 'Description', type: 'string', description: 'What the picture shows.' })] });
+const EXTRA = {
+  image: () => imageWithAlt('image', 'Picture'),
+  before: () => imageWithAlt('before', 'Before (log) frame', 'The ungraded frame, shown on the left.'),
+  after: () => imageWithAlt('after', 'After (graded) frame', 'The graded frame, shown on the right. Use the same shot and size as the before frame.'),
+  address: () => defineField({ name: 'address', title: 'Address bar text', type: 'string' }),
+  label: () => defineField({ name: 'label', title: 'Word on the card', type: 'string' }),
+  video: () => defineField({ name: 'video', title: 'Clip (MP4)', type: 'file', options: { accept: 'video/mp4' }, description: 'A short muted loop, ideally under 5 MB.' }),
+  still: () => imageWithAlt('still', 'Still', 'Shown while the clip loads.'),
+};
+export const desk = defineType({
+  name: 'desk', title: 'Desk cards', type: 'document',
+  fields: DESK_CARDS.map(([key, title, extra]) => defineField({
+    name: key, title, type: 'object', options: { collapsible: true, collapsed: true },
+    fields: [
+      defineField({ name: 'title', title: 'Title', type: 'string', description: 'The link text under the card.' }),
+      defineField({ name: 'subtitle', title: 'Subtitle', type: 'string' }),
+      ...extra.map((x) => EXTRA[x]()),
+    ],
+  })),
+  preview: { prepare: () => ({ title: 'Desk cards' }) },
+});
+schemaTypes.push(desk);

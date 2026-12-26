@@ -60,6 +60,9 @@ a{color:inherit}a:hover{color:var(--accent)}
 .hide-m{display:none !important}
 .top{flex-direction:column;align-items:flex-start !important}
 }
+.dcmp .dline{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#FFFFFF;pointer-events:none}
+.dcmp .dknob{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#FFFFFF;color:#111111;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.dcmp input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
 </style>
 </helmet>
 <div class="site" data-theme="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; min-height: 100vh;">
@@ -111,59 +114,59 @@ a{color:inherit}a:hover{color:var(--accent)}
 
 
           <div class="{{p.poster.cls}}" style="{{p.poster.style}}">
-            <div class="part" style="width: 200px; height: 260px;"><img src="/_blob/960abc07d7a5296e3616e0f7562417c3" alt="Sample poster work" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div>
-            <div class="meta"><span class="no">01</span><a href="Work-posters.dc.html" style="text-decoration: none;">Posters →</a></div>
-            <p class="sub">43 posters, 5 groups</p>
+            <div class="part" style="width: 200px; height: 260px;"><img data-cms-field="desk.poster.image" src="/_blob/960abc07d7a5296e3616e0f7562417c3" alt="Sample poster work" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div>
+            <div class="meta"><span class="no">01</span><a href="Work-posters.dc.html" style="text-decoration: none;"><span data-cms-field="desk.poster.title">Posters</span> →</a></div>
+            <p class="sub" data-cms-field="desk.poster.subtitle">43 posters, 5 groups</p>
           </div>
           <div class="{{p.branding.cls}}" style="{{p.branding.style}}">
-            <div class="part" style="width: 260px; height: 200px;"><img src="/_blob/7726d41dd6233e88c8b63ba22ea16cd7" alt="Safety Dwell brand identity cover" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div>
-            <div class="meta"><span class="no">02</span><a href="Work-branding.dc.html" style="text-decoration: none;">Branding →</a></div>
-            <p class="sub">Safety Dwell, Winterhill</p>
+            <div class="part" style="width: 260px; height: 200px;"><img data-cms-field="desk.branding.image" src="/_blob/7726d41dd6233e88c8b63ba22ea16cd7" alt="Safety Dwell brand identity cover" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div>
+            <div class="meta"><span class="no">02</span><a href="Work-branding.dc.html" style="text-decoration: none;"><span data-cms-field="desk.branding.title">Branding</span> →</a></div>
+            <p class="sub" data-cms-field="desk.branding.subtitle">Safety Dwell, Winterhill</p>
           </div>
           <div class="{{p.grading.cls}}" style="{{p.grading.style}}">
-            <div class="part" style="width: 340px; height: 200px;"><div style="position: absolute; inset: 0; display: flex;"><div style="position: relative; flex: 1; overflow: hidden;"><img src="/_blob/28d1f8aeae754f8eaeb36f9a8cacbd0e" alt="Ungraded log frame" draggable="false" style="position: absolute; left: 0; top: 0; width: 340px; height: 200px; object-fit: cover;"></div><div style="position: relative; flex: 1; overflow: hidden;"><img src="/_blob/f19a4078074a704505c702962378c1cc" alt="Graded frame" draggable="false" style="position: absolute; right: 0; top: 0; width: 340px; height: 200px; object-fit: cover;"></div></div><div style="position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #FFFFFF;"></div><span style="position: absolute; left: 10px; bottom: 8px; font-size: 10px; font-weight: 600; letter-spacing: .1em; color: #FFFFFF;">LOG</span><span style="position: absolute; right: 10px; bottom: 8px; font-size: 10px; font-weight: 600; letter-spacing: .1em; color: #FFFFFF;">GRADED</span></div>
-            <div class="meta"><span class="no">03</span><a href="Work-colour-grading.dc.html" style="text-decoration: none;">Colour grading →</a></div>
-            <p class="sub">Before / after</p>
+            <div class="part dcmp" style="width: 340px; height: 200px;" onPointerMove="{{gradeHover}}"><img data-cms-field="desk.grading.before" src="/_blob/28d1f8aeae754f8eaeb36f9a8cacbd0e" alt="Ungraded log frame" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><div style="position: absolute; inset: 0; {{gradeOver}}"><img data-cms-field="desk.grading.after" src="/_blob/f19a4078074a704505c702962378c1cc" alt="Graded frame" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div><span class="dline" style="left: {{gradePos}}%;"></span><span class="dknob" style="left: {{gradePos}}%;">↔</span><span style="position: absolute; left: 10px; bottom: 8px; font-size: 10px; font-weight: 600; letter-spacing: .1em; color: #FFFFFF; pointer-events: none;">LOG</span><span style="position: absolute; right: 10px; bottom: 8px; font-size: 10px; font-weight: 600; letter-spacing: .1em; color: #FFFFFF; pointer-events: none;">GRADED</span><input type="range" min="0" max="100" step="1" value="{{gradePos}}" onInput="{{gradeSet}}" aria-label="Drag to compare the log and graded frame"></div>
+            <div class="meta"><span class="no">03</span><a href="Work-colour-grading.dc.html" style="text-decoration: none;"><span data-cms-field="desk.grading.title">Colour grading</span> →</a></div>
+            <p class="sub" data-cms-field="desk.grading.subtitle">Before / after</p>
           </div>
           <div class="{{p.phone.cls}}" style="{{p.phone.style}}">
-            <div class="part" style="width: 160px; height: 260px;"><img src="/_blob/a3a739df82431f7b5a664826d12ff61e" alt="Sample short-form frame" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; margin: -20px 0 0 -20px;"><circle cx="12" cy="12" r="11" fill="#FFFFFF"></circle><path d="M10 8l6 4-6 4z" fill="#0062FF"></path></svg></div>
-            <div class="meta"><span class="no">04</span><a href="Work-video-short-form.dc.html" style="text-decoration: none;">Short-form →</a></div>
-            <p class="sub">9:16</p>
+            <div class="part" style="width: 160px; height: 260px;"><img data-cms-field="desk.phone.image" src="/_blob/a3a739df82431f7b5a664826d12ff61e" alt="Sample short-form frame" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; margin: -20px 0 0 -20px;"><circle cx="12" cy="12" r="11" fill="#FFFFFF"></circle><path d="M10 8l6 4-6 4z" fill="#0062FF"></path></svg></div>
+            <div class="meta"><span class="no">04</span><a href="Work-video-short-form.dc.html" style="text-decoration: none;"><span data-cms-field="desk.phone.title">Short-form</span> →</a></div>
+            <p class="sub" data-cms-field="desk.phone.subtitle">9:16</p>
           </div>
           <div class="{{p.browser.cls}}" style="{{p.browser.style}}">
-            <div class="part" style="width: 340px; height: 220px; background: #FFFFFF;"><div style="height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 10px; border-bottom: 1px solid #E6E6E6; background: #FFFFFF;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D9D9D9;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D9D9D9;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D9D9D9;"></span><span style="margin-left: 8px; font-size: 10px; color: var(--muted);">safetydwell.com</span></div><div style="position: absolute; left: 0; right: 0; top: 22px; bottom: 0;"><img src="/_blob/6969980c4e8301402912d436c51608d6" alt="Sample site hero image" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div></div>
-            <div class="meta"><span class="no">05</span><a href="Work-web.dc.html" style="text-decoration: none;">Web — Safety Dwell →</a></div>
-            <p class="sub">Designed and built</p>
+            <div class="part" style="width: 340px; height: 220px; background: #FFFFFF;"><div style="height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 10px; border-bottom: 1px solid #E6E6E6; background: #FFFFFF;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D9D9D9;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D9D9D9;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D9D9D9;"></span><span data-cms-field="desk.browser.address" style="margin-left: 8px; font-size: 10px; color: var(--muted);">safetydwell.com</span></div><div style="position: absolute; left: 0; right: 0; top: 22px; bottom: 0;"><img data-cms-field="desk.browser.image" src="/_blob/6969980c4e8301402912d436c51608d6" alt="Sample site hero image" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div></div>
+            <div class="meta"><span class="no">05</span><a href="Work-web.dc.html" style="text-decoration: none;"><span data-cms-field="desk.browser.title">Web — Safety Dwell</span> →</a></div>
+            <p class="sub" data-cms-field="desk.browser.subtitle">Designed and built</p>
           </div>
           <div class="{{p.sticky.cls}}" style="{{p.sticky.style}}">
             <div class="part" style="width: 240px; height: 200px;"><svg viewBox="0 0 158 132" fill="none" stroke="#111111" stroke-width="1.4" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%;"><rect x="10" y="14" width="56" height="26" fill="#FFFFFF"></rect><rect x="92" y="14" width="56" height="26" fill="#FFFFFF"></rect><rect x="48" y="90" width="62" height="28" fill="#0062FF" stroke="#0062FF"></rect><path d="M66 27h26M38 40v26h92V40M79 66v24"></path><text x="38" y="31" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8" font-weight="600" fill="#111111" stroke="none">ORDER</text><text x="120" y="31" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8" font-weight="600" fill="#111111" stroke="none">SHEET</text><text x="79" y="108" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8" font-weight="600" fill="#FFFFFF" stroke="none">TEAM ✓</text></svg></div>
-            <div class="meta"><span class="no">06</span><a href="Work-systems.dc.html" style="text-decoration: none;">Systems →</a></div>
-            <p class="sub">Zero hands</p>
+            <div class="meta"><span class="no">06</span><a href="Work-systems.dc.html" style="text-decoration: none;"><span data-cms-field="desk.sticky.title">Systems</span> →</a></div>
+            <p class="sub" data-cms-field="desk.sticky.subtitle">Zero hands</p>
           </div>
           <div class="{{p.packaging.cls}}" style="{{p.packaging.style}}">
             <div class="part" style="width: 200px; height: 200px;"><svg viewBox="0 0 96 96" fill="none" stroke="#111111" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%;"><path d="M18 32l30-14 30 14v34L48 80 18 66z" fill="#FFFFFF"></path><path d="M18 32l30 14 30-14M48 46v34"></path><path d="M56 56l14-7v10l-14 7z" fill="#0062FF" stroke="#0062FF"></path></svg></div>
-            <div class="meta"><span class="no">07</span><a href="Org-dessert-delight.dc.html#packaging" style="text-decoration: none;">Packaging →</a></div>
-            <p class="sub">Boxes, bags, labels</p>
+            <div class="meta"><span class="no">07</span><a href="Org-dessert-delight.dc.html#packaging" style="text-decoration: none;"><span data-cms-field="desk.packaging.title">Packaging</span> →</a></div>
+            <p class="sub" data-cms-field="desk.packaging.subtitle">Boxes, bags, labels</p>
           </div>
           <div class="{{p.strategy.cls}}" style="{{p.strategy.style}}">
-            <div class="part" style="width: 340px; height: 200px;"><svg viewBox="0 0 258 152" fill="none" stroke="#111111" stroke-width="1.4" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%;"><circle cx="70" cy="76" r="44"></circle><circle cx="70" cy="76" r="28"></circle><circle cx="70" cy="76" r="13" fill="#0062FF" stroke="#0062FF"></circle><path d="M70 76l100-44M70 76l116-2M70 76l100 40" stroke-dasharray="5 4"></path><path d="M190 38h50M190 58h36M190 78h46M190 98h28"></path></svg><span style="position: absolute; left: 16px; bottom: 12px; font-size: 24px; font-weight: 600; letter-spacing: -0.05em;">Nuport</span></div>
-            <div class="meta"><span class="no">08</span><a href="Org-nuport.dc.html" style="text-decoration: none;">Strategy →</a></div>
-            <p class="sub">Nuport</p>
+            <div class="part" style="width: 340px; height: 200px;"><svg viewBox="0 0 258 152" fill="none" stroke="#111111" stroke-width="1.4" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%;"><circle cx="70" cy="76" r="44"></circle><circle cx="70" cy="76" r="28"></circle><circle cx="70" cy="76" r="13" fill="#0062FF" stroke="#0062FF"></circle><path d="M70 76l100-44M70 76l116-2M70 76l100 40" stroke-dasharray="5 4"></path><path d="M190 38h50M190 58h36M190 78h46M190 98h28"></path></svg><span data-cms-field="desk.strategy.label" style="position: absolute; left: 16px; bottom: 12px; font-size: 24px; font-weight: 600; letter-spacing: -0.05em;">Nuport</span></div>
+            <div class="meta"><span class="no">08</span><a href="Org-nuport.dc.html" style="text-decoration: none;"><span data-cms-field="desk.strategy.title">Strategy</span> →</a></div>
+            <p class="sub" data-cms-field="desk.strategy.subtitle">Nuport</p>
           </div>
           <div class="{{p.food.cls}}" style="{{p.food.style}}">
-            <div class="part" style="width: 200px; height: 250px;"><img src="/_blob/9febb27f1e891b88f4b9660e0a3e6c0b" alt="Beef sizzling, a Coal and Coffee food post" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div>
-            <div class="meta"><span class="no">09</span><a href="Work-photography.dc.html" style="text-decoration: none;">Food photography →</a></div>
-            <p class="sub">Coal &amp; Coffee · Dropbeat</p>
+            <div class="part" style="width: 200px; height: 250px;"><img data-cms-field="desk.food.image" src="/_blob/9febb27f1e891b88f4b9660e0a3e6c0b" alt="Beef sizzling, a Coal and Coffee food post" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div>
+            <div class="meta"><span class="no">09</span><a href="Work-photography.dc.html" style="text-decoration: none;"><span data-cms-field="desk.food.title">Food photography</span> →</a></div>
+            <p class="sub" data-cms-field="desk.food.subtitle">Coal &amp; Coffee · Dropbeat</p>
           </div>
           <div class="{{p.carousel.cls}}" style="{{p.carousel.style}}">
-            <div class="part" style="width: 200px; height: 200px;"><div style="position: absolute; left: 40px; top: 16px; width: 150px; height: 168px; background: #0062FF;"></div><img src="/_blob/f3a5635dad04db717025be0bfa43f406" alt="First slide of a Club Gelato carousel" draggable="false" style="position: absolute; left: 14px; top: 28px; width: 150px; height: 168px; object-fit: cover; border: 1.5px solid #111111; box-sizing: border-box;"></div>
-            <div class="meta"><span class="no">10</span><a href="Work-branding.dc.html#carousels" style="text-decoration: none;">Carousels →</a></div>
-            <p class="sub">Swipe-worthy</p>
+            <div class="part" style="width: 200px; height: 200px;"><div style="position: absolute; left: 40px; top: 16px; width: 150px; height: 168px; background: #0062FF;"></div><img data-cms-field="desk.carousel.image" src="/_blob/f3a5635dad04db717025be0bfa43f406" alt="First slide of a Club Gelato carousel" draggable="false" style="position: absolute; left: 14px; top: 28px; width: 150px; height: 168px; object-fit: cover; border: 1.5px solid #111111; box-sizing: border-box;"></div>
+            <div class="meta"><span class="no">10</span><a href="Work-branding.dc.html#carousels" style="text-decoration: none;"><span data-cms-field="desk.carousel.title">Carousels</span> →</a></div>
+            <p class="sub" data-cms-field="desk.carousel.subtitle">Swipe-worthy</p>
           </div>
           <div class="{{p.cinema.cls}}" style="{{p.cinema.style}}">
-            <div class="part" style="width: 340px; height: 200px;"><video src="/_blob/39d33e7d26ec7899c2a29760a96d3f18" poster="/_blob/0d1715592d6f5c31b649605ba613d676" autoplay muted loop playsinline aria-label="Silent loop from Silhouettes" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></video><div style="position: absolute; left: 0; right: 0; top: 0; height: 22px; background: #111111;"></div><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #111111;"></div><span style="position: absolute; right: 10px; top: 5px; font-size: 10px; font-weight: 600; color: #FFFFFF; letter-spacing: .08em;">00:01:24:12</span><span style="position: absolute; left: 10px; top: 5px; font-size: 10px; font-weight: 600; color: #FF3B30; letter-spacing: .08em;">● REC</span></div>
-            <div class="meta"><span class="no">11</span><a href="Work-cinematography.dc.html" style="text-decoration: none;">Cinematography →</a></div>
-            <p class="sub"><em>Silhouettes</em>, from my gallery</p>
+            <div class="part" style="width: 340px; height: 200px;"><video data-cms-field="desk.cinema.video" src="/_blob/39d33e7d26ec7899c2a29760a96d3f18" poster="/_blob/0d1715592d6f5c31b649605ba613d676" autoplay muted loop playsinline aria-label="Silent loop from Silhouettes" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></video><div style="position: absolute; left: 0; right: 0; top: 0; height: 22px; background: #111111;"></div><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #111111;"></div><span style="position: absolute; right: 10px; top: 5px; font-size: 10px; font-weight: 600; color: #FFFFFF; letter-spacing: .08em;">00:01:24:12</span><span style="position: absolute; left: 10px; top: 5px; font-size: 10px; font-weight: 600; color: #FF3B30; letter-spacing: .08em;">● REC</span></div>
+            <div class="meta"><span class="no">11</span><a href="Work-cinematography.dc.html" style="text-decoration: none;"><span data-cms-field="desk.cinema.title">Cinematography</span> →</a></div>
+            <p class="sub" data-cms-field="desk.cinema.subtitle"><em>Silhouettes</em>, from my gallery</p>
           </div>
 
           <a class="otc" href="Off-the-clock.dc.html" style="left: {{cardX}}px;">
@@ -221,7 +224,7 @@ function snap(v){ return Math.round(v / SNAP) * SNAP; }
 class Component extends DCLogic {
   constructor(props){
     super(props);
-    this.state = { theme: 'light', pos: tidyPos(), top: 40, dragId:null, scale:1, wrapH:700, mobile:false, panning:false };
+    this.state = { theme: 'light', pos: tidyPos(), top: 40, dragId:null, gradePos:50, scale:1, wrapH:700, mobile:false, panning:false };
     this.drag = null; this.pan = null; this.h = {};
     var self = this;
     this.onResize = function(){
@@ -254,7 +257,7 @@ class Component extends DCLogic {
     this.h[id] = {
       down: function(e){
         if (self.state.mobile) return;
-        if (e.target && e.target.closest && e.target.closest('a,button')) return;
+        if (e.target && e.target.closest && e.target.closest('a,button,input')) return;
         if (e.stopPropagation) e.stopPropagation();
         var el = e.currentTarget; if (!el) return;
         try { el.setPointerCapture(e.pointerId); } catch(_){}
@@ -303,6 +306,10 @@ class Component extends DCLogic {
       theme: s.theme, isDark: s.theme === 'dark', isLight: s.theme !== 'dark',
       themeLabel: s.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
       toggleTheme: function(){ var t = self.state.theme === 'dark' ? 'light' : 'dark'; self.setState({ theme: t }); try { window.localStorage.setItem('mekanik-theme', t); } catch(_){} },
+      gradePos: s.gradePos,
+      gradeOver: 'clip-path: inset(0 0 0 ' + s.gradePos + '%);',
+      gradeSet: function(e){ self.setState({ gradePos: +e.target.value }); },
+      gradeHover: function(e){ if (e.pointerType !== 'mouse' || e.buttons) return; var r = e.currentTarget.getBoundingClientRect(); if (!r.width) return; self.setState({ gradePos: Math.max(0, Math.min(100, Math.round((e.clientX - r.left) / r.width * 100))) }); },
       p: p, cardX: CARD_X,
       wrapH: s.wrapH, trackW: Math.round(CONTENT_W * s.scale), stageStyle: stageStyle,
       deskClass: 'desk' + (s.dragId ? '' : ' anim'),
@@ -313,7 +320,7 @@ class Component extends DCLogic {
       scrollRight: function(){ step(1); },
       panDown: function(e){
         if (s.mobile) return;
-        if (e.target && e.target.closest && e.target.closest('a,button')) return;
+        if (e.target && e.target.closest && e.target.closest('a,button,input')) return;
         var w = e.currentTarget; if (!w) return;
         self.pan = { sx: e.clientX, sy: e.clientY, sl: w.scrollLeft, moved: false, touch: e.pointerType === 'touch', el: w, onPiece: !!(e.target && e.target.closest && e.target.closest('.piece')) };
         if (!self.pan.touch) { try { w.setPointerCapture(e.pointerId); } catch(_){} }

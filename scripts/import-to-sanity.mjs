@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createClient } from '@sanity/client';
 import { readTemplate } from '../src/lib/build-page.mjs';
-import { galleryItems, readItem } from '../src/lib/content.mjs';
+import { galleryItems, readItem, readFields } from '../src/lib/content.mjs';
 import { rewriteLinks } from '../src/lib/routes.mjs';
 import { projectId, dataset, apiVersion } from '../sanity.env.mjs';
 
@@ -83,6 +83,23 @@ for (const file of ['Work-posters', 'Work-photography', 'Work-cinematography', '
     const [title, page] = GALLERIES[key] || [key, file];
     await save({ _id: `gallery-${key}`, _type: 'gallery', key, title, page, items });
   }
+}
+
+// ---- the desk on the home page ----
+{
+  const doc = { _id: 'desk', _type: 'desk' };
+  for (const [key, f] of Object.entries(readFields(readTemplate('Home-alt').ast))) {
+    const [, card, name] = key.split('.');
+    doc[card] = doc[card] || { _type: 'object' };
+    if (f.tag === 'text') doc[card][name] = f.value;
+    else if (f.tag === 'img') doc[card][name] = { ...(await upload(f.value, 'image')), alt: f.alt || undefined };
+    else if (f.tag === 'video') {
+      doc[card][name] = await upload(f.value, 'file');
+      if (f.still) doc[card].still = await upload(f.still, 'image');
+    }
+  }
+  for (const c of Object.values(doc)) if (c && c._type === 'object') delete c._type;
+  await save(doc);
 }
 
 // ---- where I've worked ----

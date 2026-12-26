@@ -103,8 +103,48 @@ function setVar(script, name, value, extra = '') {
   return script.replace(/^class Component /m, () => line + 'class Component ');
 }
 
+// single editable spots: <img>/<video> get a new file, anything else gets new text
+function applyFields(ast, fields) {
+  const walk = (nodes) => {
+    for (const n of nodes) {
+      if (!isEl(n)) continue;
+      const f = n[1]['data-cms-field'];
+      if (f) {
+        if (n[0] === 'img') {
+          if (fields[f]) { n[1].src = fields[f]; delete n[1].srcset; }
+          if (fields[f + 'Alt']) n[1].alt = fields[f + 'Alt'];
+        } else if (n[0] === 'video') {
+          if (fields[f]) n[1].src = fields[f];
+          if (fields[f + 'Still']) n[1].poster = fields[f + 'Still'];
+        } else if (typeof fields[f] === 'string' && fields[f].trim()) {
+          n[2] = [fields[f]];
+          continue;
+        }
+      }
+      walk(n[2] || []);
+    }
+  };
+  walk(ast);
+}
+
+// the editable spots in a template, as { key: {tag, value, alt|still} } (used by the import script)
+export function readFields(ast, out = {}) {
+  for (const n of ast) {
+    if (!isEl(n)) continue;
+    const f = n[1]['data-cms-field'];
+    if (f) {
+      if (n[0] === 'img') out[f] = { tag: 'img', value: n[1].src, alt: n[1].alt || '' };
+      else if (n[0] === 'video') out[f] = { tag: 'video', value: n[1].src, still: n[1].poster || '' };
+      else out[f] = { tag: 'text', value: (n[2] || []).map((c) => (typeof c === 'string' ? c : (c[2] || []).filter((x) => typeof x === 'string').join(''))).join('').trim() };
+    }
+    readFields(n[2] || [], out);
+  }
+  return out;
+}
+
 export function applyContent(file, ast, script, content) {
   if (!content) return { ast, script };
+  if (content.fields) applyFields(ast, content.fields);
   if (content.galleries) applyGalleries(ast, content.galleries);
   script = rebuildLightbox(ast, script);
 
