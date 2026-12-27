@@ -13,6 +13,8 @@ import { projectId, dataset, apiVersion } from '../sanity.env.mjs';
 
 const token = process.env.SANITY_API_TOKEN;
 const overwrite = process.argv.includes('--overwrite');
+// --replace=desk,timeline replaces just those documents, keeping everything else as it is in Sanity
+const replace = new Set(((process.argv.find((a) => a.startsWith('--replace=')) || '').split('=')[1] || '').split(',').map((x) => x.trim()).filter(Boolean));
 if (!projectId) { console.error('No Sanity project ID. Add it to sanity.env.mjs or set SANITY_PROJECT_ID.'); process.exit(1); }
 if (!token) { console.error('No SANITY_API_TOKEN. Add it as a repository secret in GitHub.'); process.exit(1); }
 
@@ -23,10 +25,11 @@ const MEDIA = JSON.parse(fs.readFileSync('src/media.json', 'utf8'));
 const uploaded = new Map();
 async function upload(ref, kind) {
   const id = (/[0-9a-f]{32}/.exec(ref || '') || [])[0];
-  if (!id || !MEDIA[id]) return undefined;
-  const key = kind + id;
+  const named = !id && /^\/media\/[\w.-]+$/.test(ref || '') ? ref.slice(7) : null;
+  if (!named && (!id || !MEDIA[id])) return undefined;
+  const key = kind + (id || named);
   if (!uploaded.has(key)) {
-    const file = path.join('public/media', `${id}.${MEDIA[id]}`);
+    const file = path.join('public/media', named || `${id}.${MEDIA[id]}`);
     const asset = await client.assets.upload(kind, fs.createReadStream(file), { filename: path.basename(file) });
     uploaded.set(key, asset._id);
     process.stdout.write('.');
@@ -38,7 +41,7 @@ const k = () => 'k' + (n++).toString(36);
 
 async function save(doc) {
   const exists = await client.getDocument(doc._id);
-  if (exists && !overwrite) { console.log(`\n• ${doc._id}: already in Sanity, left as it is`); return; }
+  if (exists && !overwrite && !replace.has(doc._id)) { console.log(`\n• ${doc._id}: already in Sanity, left as it is`); return; }
   await client.createOrReplace(doc);
   console.log(`\n✓ ${doc._id}`);
 }

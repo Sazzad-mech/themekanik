@@ -105,12 +105,12 @@ export const DESK_CARDS = [
   ['poster', '01 · Posters', ['image']],
   ['branding', '02 · Branding', ['image']],
   ['grading', '03 · Colour grading', ['before', 'after']],
-  ['phone', '04 · Short-form', ['image']],
+  ['phone', '04 · Short-form', ['video', 'still']],
   ['browser', '05 · Web', ['image', 'address']],
-  ['sticky', '06 · Systems', []],
-  ['packaging', '07 · Packaging', []],
-  ['strategy', '08 · Strategy', ['label']],
-  ['food', '09 · Food photography', ['image']],
+  ['sticky', '06 · Systems', ['image']],
+  ['packaging', '07 · Packaging', ['image', 'image2']],
+  ['strategy', '08 · Strategy', ['image', 'label']],
+  ['food', '09 · Photography', ['image']],
   ['carousel', '10 · Carousels', ['image']],
   ['cinema', '11 · Cinematography', ['video', 'still']],
 ];
@@ -118,11 +118,12 @@ const imageWithAlt = (name, title, description) => defineField({ name, title, ty
   fields: [defineField({ name: 'alt', title: 'Description', type: 'string', description: 'What the picture shows.' })] });
 const EXTRA = {
   image: () => imageWithAlt('image', 'Picture'),
+  image2: () => imageWithAlt('image2', 'Second picture', 'Shown beside the first one.'),
   before: () => imageWithAlt('before', 'Before (log) frame', 'The ungraded frame, shown on the left.'),
   after: () => imageWithAlt('after', 'After (graded) frame', 'The graded frame, shown on the right. Use the same shot and size as the before frame.'),
   address: () => defineField({ name: 'address', title: 'Address bar text', type: 'string' }),
   label: () => defineField({ name: 'label', title: 'Word on the card', type: 'string' }),
-  video: () => defineField({ name: 'video', title: 'Clip (MP4)', type: 'file', options: { accept: 'video/mp4' }, description: 'A short muted loop, ideally under 5 MB.' }),
+  video: () => defineField({ name: 'video', title: 'Video (MP4)', type: 'file', options: { accept: 'video/mp4' }, description: 'A short muted loop, ideally under 5 MB.' }),
   still: () => imageWithAlt('still', 'Still', 'Shown while the clip loads.'),
 };
 export const desk = defineType({

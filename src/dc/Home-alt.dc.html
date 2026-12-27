@@ -27,7 +27,7 @@ a{color:inherit}a:hover{color:var(--accent)}
 .piece:hover{translate:0 -5px}
 .piece:hover .meta{color:var(--accent)}
 .desk.anim .piece{transition:left .55s cubic-bezier(.2,.9,.25,1.1), top .55s cubic-bezier(.2,.9,.25,1.1), transform .4s ease, translate .2s, filter .2s}
-.deskwrap{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--accent) var(--track);cursor:grab;touch-action:pan-x}
+.deskwrap{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--accent) var(--track);cursor:grab;touch-action:pan-x pan-y}
 .deskwrap.panning{cursor:grabbing}
 .tidy{position:relative;display:inline-flex;align-items:center;gap:10px;font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:600;letter-spacing:-0.01em;padding:0 22px 0 18px;min-height:48px;border-radius:999px;border:none;background:#0062FF;color:#FFFFFF;cursor:pointer;box-shadow:0 10px 24px rgba(0,98,255,.35)}
 .tidy::before{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid #0062FF;animation:ring 1.8s ease-out infinite;pointer-events:none}
@@ -49,7 +49,7 @@ a{color:inherit}a:hover{color:var(--accent)}
 .nav a:hover{border-bottom-color:var(--accent)}
 .nav sup{font-size:10px;font-weight:600;color:#0062FF;margin-right:3px}
 @media (max-width:760px){
-.deskwrap{height:auto !important;overflow:visible}
+.deskwrap{height:auto !important;overflow:visible;touch-action:auto;cursor:auto}
 .track{width:auto !important;height:auto !important}
 .desk{display:flex;flex-direction:column;align-items:center;gap:40px;padding:32px 20px 48px !important}
 .piece{position:relative !important;left:auto !important;top:auto !important;transform:none !important;touch-action:auto;cursor:default}
@@ -62,6 +62,22 @@ a{color:inherit}a:hover{color:var(--accent)}
 }
 .dcmp .dline{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#FFFFFF;pointer-events:none}
 .dcmp .dknob{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#FFFFFF;color:#111111;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+a.thumb{display:block;color:inherit;text-decoration:none;-webkit-user-drag:none}
+.dcmp a.thumb{position:absolute;inset:0}
+.piece .part{cursor:pointer}
+.reel{background:#000}
+.reel-top{position:absolute;left:10px;top:8px;font-size:11px;font-weight:700;color:#FFFFFF;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.reel-side{position:absolute;right:6px;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:9px;font-weight:600;color:#FFFFFF;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.reel-side span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.reel-cap{position:absolute;left:8px;right:34px;bottom:12px;font-size:9px;line-height:1.3;color:#FFFFFF;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.reel-cap b{display:block;font-size:10px}
+.reel-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.3)}
+.reel-bar i{position:absolute;left:0;top:0;bottom:0;background:#FFFFFF;animation:reelbar 9s linear infinite}
+@keyframes reelbar{from{width:0}to{width:100%}}
+.reel-tag{position:absolute;left:8px;top:30px;padding:3px 7px;border-radius:999px;background:#0062FF;color:#FFFFFF;font-size:9px;font-weight:700;letter-spacing:.04em}
+.rm{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:-0.01em;padding-bottom:4px;border-bottom:1px solid #EEEEEE}
+.rm i{font-style:normal;width:16px;height:16px;border-radius:50%;background:#111111;color:#FFFFFF;font-size:9px;display:flex;align-items:center;justify-content:center;flex:none}
+@media (hover:hover) and (pointer:fine){.dcmp input[type=range]{display:none}}
 .dcmp input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
 </style>
 </helmet>
@@ -70,7 +86,6 @@ a{color:inherit}a:hover{color:var(--accent)}
   <header class="top" style="display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 18px 28px; border-bottom: 1px solid var(--rule);">
     <a href="#top" style="text-decoration: none; display: flex; align-items: baseline; gap: 12px;">
       <span style="font-weight: 600; font-size: 24px; letter-spacing: -0.045em;">the mekanik</span>
-      <span class="hide-m" style="font-size: 13px; color: var(--muted);">a person in progress</span>
     </a>
     <nav aria-label="Main" class="nav" style="display: flex; gap: 28px; flex-wrap: wrap; align-items: center;">
       <a href="#top" aria-current="page" style="border-bottom-color: var(--accent);">Desk</a>
@@ -94,8 +109,7 @@ a{color:inherit}a:hover{color:var(--accent)}
     </div>
     <figure style="margin: 0;">
       <img src="/_blob/4f6a93371b97acd9d3118b2b849e3def" alt="Sazzad in silhouette at a window over Dhaka at sunset" style="display: block; width: 100%; height: clamp(340px, 64vh, 760px); object-fit: cover; object-position: 45% 55%;">
-      <figcaption style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 14px 0 0; font-size: 13px; color: var(--muted);">
-        <span><span style="color: var(--accent); font-weight: 600;">Fig. 01</span>&nbsp;&nbsp;Me, at a window over Dhaka, golden hour.</span>
+      <figcaption style="display: flex; justify-content: flex-end; padding: 14px 0 0; font-size: 13px; color: var(--muted);">
         <span>Scroll down for the desk ↓</span>
       </figcaption>
     </figure>
@@ -108,63 +122,63 @@ a{color:inherit}a:hover{color:var(--accent)}
       <h2 style="grid-column: span 6; margin: 0; font-size: clamp(28px, 3vw, 44px); font-weight: 600; line-height: 1; letter-spacing: -0.05em;">Things I’ve made, from posters to systems.</h2>
       <p class="hide-m" style="grid-column: span 3; margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); text-align: right;">Drag the desk sideways.</p>
     </div>
-    <div class="deskwrap" style="height: {{wrapH}}px;" onPointerDown="{{panDown}}" onPointerMove="{{panMove}}" onPointerUp="{{panUp}}" onPointerCancel="{{panUp}}" aria-label="The desk. Drag or scroll sideways to see more work.">
+    <div class="deskwrap" style="height: {{wrapH}}px;" onPointerDown="{{panDown}}" onPointerMove="{{panMove}}" onPointerUp="{{panUp}}" onPointerCancel="{{panUp}}" onClick="{{panClick}}" aria-label="The desk. Drag or scroll sideways to see more work.">
       <div class="track" style="position: relative; width: {{trackW}}px; height: {{wrapH}}px;">
         <div class="{{deskClass}}" style="{{stageStyle}}">
 
 
           <div class="{{p.poster.cls}}" style="{{p.poster.style}}">
-            <div class="part" style="width: 200px; height: 260px;"><img data-cms-field="desk.poster.image" src="/_blob/960abc07d7a5296e3616e0f7562417c3" alt="Sample poster work" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div>
+            <a class="thumb" href="Work-posters.dc.html" draggable="false" tabindex="-1" aria-hidden="true"><div class="part" style="width: 200px; height: 260px;"><img data-cms-field="desk.poster.image" src="/_blob/bdd0bb6a84852d922286c035522768d2" alt="Dessert Delight Eid al-Adha poster" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div></a>
             <div class="meta"><span class="no">01</span><a href="Work-posters.dc.html" style="text-decoration: none;"><span data-cms-field="desk.poster.title">Posters</span> →</a></div>
             <p class="sub" data-cms-field="desk.poster.subtitle">43 posters, 5 groups</p>
           </div>
           <div class="{{p.branding.cls}}" style="{{p.branding.style}}">
-            <div class="part" style="width: 260px; height: 200px;"><img data-cms-field="desk.branding.image" src="/_blob/7726d41dd6233e88c8b63ba22ea16cd7" alt="Safety Dwell brand identity cover" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div>
+            <a class="thumb" href="Work-branding.dc.html" draggable="false" tabindex="-1" aria-hidden="true"><div class="part" style="width: 260px; height: 200px;"><img data-cms-field="desk.branding.image" src="/_blob/7726d41dd6233e88c8b63ba22ea16cd7" alt="Safety Dwell brand identity cover" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div></a>
             <div class="meta"><span class="no">02</span><a href="Work-branding.dc.html" style="text-decoration: none;"><span data-cms-field="desk.branding.title">Branding</span> →</a></div>
             <p class="sub" data-cms-field="desk.branding.subtitle">Safety Dwell, Winterhill</p>
           </div>
           <div class="{{p.grading.cls}}" style="{{p.grading.style}}">
-            <div class="part dcmp" style="width: 340px; height: 200px;" onPointerMove="{{gradeHover}}"><img data-cms-field="desk.grading.before" src="/_blob/28d1f8aeae754f8eaeb36f9a8cacbd0e" alt="Ungraded log frame" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><div style="position: absolute; inset: 0; {{gradeOver}}"><img data-cms-field="desk.grading.after" src="/_blob/f19a4078074a704505c702962378c1cc" alt="Graded frame" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div><span class="dline" style="left: {{gradePos}}%;"></span><span class="dknob" style="left: {{gradePos}}%;">↔</span><span style="position: absolute; left: 10px; bottom: 8px; font-size: 10px; font-weight: 600; letter-spacing: .1em; color: #FFFFFF; pointer-events: none;">LOG</span><span style="position: absolute; right: 10px; bottom: 8px; font-size: 10px; font-weight: 600; letter-spacing: .1em; color: #FFFFFF; pointer-events: none;">GRADED</span><input type="range" min="0" max="100" step="1" value="{{gradePos}}" onInput="{{gradeSet}}" aria-label="Drag to compare the log and graded frame"></div>
+            <div class="part dcmp" style="width: 340px; height: 200px;" onPointerMove="{{gradeHover}}"><a class="thumb" href="Work-colour-grading.dc.html" draggable="false" tabindex="-1" aria-hidden="true"><img data-cms-field="desk.grading.before" src="/_blob/b7cbce46f30997f6427408bf39b768ab" alt="Cop Culture FW26 title card, straight off the phone in log" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><div style="position: absolute; inset: 0; {{gradeOver}}"><img data-cms-field="desk.grading.after" src="/_blob/0b1ccb717a27ec74e44fcb575d31c47b" alt="Cop Culture FW26 title card, graded" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div></a><span class="dline" style="left: {{gradePos}}%;"></span><span class="dknob" style="left: {{gradePos}}%;">↔</span><span style="position: absolute; left: 10px; bottom: 8px; font-size: 10px; font-weight: 600; letter-spacing: .1em; color: #FFFFFF; pointer-events: none;">LOG</span><span style="position: absolute; right: 10px; bottom: 8px; font-size: 10px; font-weight: 600; letter-spacing: .1em; color: #FFFFFF; pointer-events: none;">GRADED</span><input type="range" min="0" max="100" step="1" value="{{gradePos}}" onInput="{{gradeSet}}" aria-label="Drag to compare the log and graded frame"></div>
             <div class="meta"><span class="no">03</span><a href="Work-colour-grading.dc.html" style="text-decoration: none;"><span data-cms-field="desk.grading.title">Colour grading</span> →</a></div>
             <p class="sub" data-cms-field="desk.grading.subtitle">Before / after</p>
           </div>
           <div class="{{p.phone.cls}}" style="{{p.phone.style}}">
-            <div class="part" style="width: 160px; height: 260px;"><img data-cms-field="desk.phone.image" src="/_blob/a3a739df82431f7b5a664826d12ff61e" alt="Sample short-form frame" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; margin: -20px 0 0 -20px;"><circle cx="12" cy="12" r="11" fill="#FFFFFF"></circle><path d="M10 8l6 4-6 4z" fill="#0062FF"></path></svg></div>
+            <a class="thumb" href="Work-video-short-form.dc.html" draggable="false" tabindex="-1" aria-hidden="true"><div class="part reel" style="width: 160px; height: 260px;"><video data-cms-field="desk.phone.video" src="/media/desk-shortform.mp4" poster="/media/desk-shortform.jpg" autoplay muted loop playsinline aria-label="A short-form video I rewrote for Nuport" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></video><span class="reel-top">Reels</span><span class="reel-side" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.2 5 6.6 5c2 0 3.6 1.1 5.4 3 1.8-1.9 3.4-3 5.4-3 3.4 0 5.4 3.6 4.1 6.8C19.5 16.4 12 21 12 21z" fill="#FF3B5C"></path></svg>48.2K</span><span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path></svg>1.1K</span><span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 11l18-7-7 18-2.5-8z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path></svg>Share</span></span><span class="reel-cap"><b>@nuport</b> Hook rewritten. Same founder, same camera.</span><span class="reel-bar" aria-hidden="true"><i></i></span><span class="reel-tag">Before → after</span></div></a>
             <div class="meta"><span class="no">04</span><a href="Work-video-short-form.dc.html" style="text-decoration: none;"><span data-cms-field="desk.phone.title">Short-form</span> →</a></div>
             <p class="sub" data-cms-field="desk.phone.subtitle">9:16</p>
           </div>
           <div class="{{p.browser.cls}}" style="{{p.browser.style}}">
-            <div class="part" style="width: 340px; height: 220px; background: #FFFFFF;"><div style="height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 10px; border-bottom: 1px solid #E6E6E6; background: #FFFFFF;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D9D9D9;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D9D9D9;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D9D9D9;"></span><span data-cms-field="desk.browser.address" style="margin-left: 8px; font-size: 10px; color: var(--muted);">safetydwell.com</span></div><div style="position: absolute; left: 0; right: 0; top: 22px; bottom: 0;"><img data-cms-field="desk.browser.image" src="/_blob/6969980c4e8301402912d436c51608d6" alt="Sample site hero image" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div></div>
+            <a class="thumb" href="Work-web.dc.html" draggable="false" tabindex="-1" aria-hidden="true"><div class="part" style="width: 340px; height: 220px; background: #FFFFFF;"><div style="height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 10px; border-bottom: 1px solid #E6E6E6; background: #FFFFFF;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D9D9D9;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D9D9D9;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D9D9D9;"></span><span data-cms-field="desk.browser.address" style="margin-left: 8px; font-size: 10px; color: var(--muted);">safetydwell.com</span></div><div style="position: absolute; left: 0; right: 0; top: 22px; bottom: 0;"><img data-cms-field="desk.browser.image" src="/_blob/412d8c75c2b5d97c7e3a476495bc6ab4" alt="Safety Dwell homepage" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center;"></div></div></a>
             <div class="meta"><span class="no">05</span><a href="Work-web.dc.html" style="text-decoration: none;"><span data-cms-field="desk.browser.title">Web — Safety Dwell</span> →</a></div>
             <p class="sub" data-cms-field="desk.browser.subtitle">Designed and built</p>
           </div>
           <div class="{{p.sticky.cls}}" style="{{p.sticky.style}}">
-            <div class="part" style="width: 240px; height: 200px;"><svg viewBox="0 0 158 132" fill="none" stroke="#111111" stroke-width="1.4" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%;"><rect x="10" y="14" width="56" height="26" fill="#FFFFFF"></rect><rect x="92" y="14" width="56" height="26" fill="#FFFFFF"></rect><rect x="48" y="90" width="62" height="28" fill="#0062FF" stroke="#0062FF"></rect><path d="M66 27h26M38 40v26h92V40M79 66v24"></path><text x="38" y="31" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8" font-weight="600" fill="#111111" stroke="none">ORDER</text><text x="120" y="31" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8" font-weight="600" fill="#111111" stroke="none">SHEET</text><text x="79" y="108" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8" font-weight="600" fill="#FFFFFF" stroke="none">TEAM ✓</text></svg></div>
+            <a class="thumb" href="Work-systems.dc.html" draggable="false" tabindex="-1" aria-hidden="true"><div class="part" style="width: 240px; height: 200px; background: #F4F4F4;"><img data-cms-field="desk.sticky.image" src="/_blob/dfe70ba95e210342db365fb86078a8b0" alt="The Make.com scenario behind Cop Culture’s order automation" draggable="false" style="position: absolute; top: 50%; left: 0; height: 150%; width: auto; max-width: none; transform: translateY(-50%);"><span style="position: absolute; left: 10px; bottom: 8px; font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #111111; background: #FFFFFF; padding: 3px 6px; border-radius: 4px;">RUNS BY ITSELF</span></div></a>
             <div class="meta"><span class="no">06</span><a href="Work-systems.dc.html" style="text-decoration: none;"><span data-cms-field="desk.sticky.title">Systems</span> →</a></div>
             <p class="sub" data-cms-field="desk.sticky.subtitle">Zero hands</p>
           </div>
           <div class="{{p.packaging.cls}}" style="{{p.packaging.style}}">
-            <div class="part" style="width: 200px; height: 200px;"><svg viewBox="0 0 96 96" fill="none" stroke="#111111" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%;"><path d="M18 32l30-14 30 14v34L48 80 18 66z" fill="#FFFFFF"></path><path d="M18 32l30 14 30-14M48 46v34"></path><path d="M56 56l14-7v10l-14 7z" fill="#0062FF" stroke="#0062FF"></path></svg></div>
+            <a class="thumb" href="Org-dessert-delight.dc.html#packaging" draggable="false" tabindex="-1" aria-hidden="true"><div class="part" style="width: 200px; height: 200px;"><img data-cms-field="desk.packaging.image" src="/_blob/9169c8d02bc9f694172234adc3ceaaaa" alt="Dessert Delight cake box: Life is short, grab a dessert" draggable="false" style="position: absolute; left: 0; top: 0; width: 62%; height: 100%; object-fit: cover;"><img data-cms-field="desk.packaging.image2" src="/_blob/7ef165cb678e0032334b4f5fa203705d" alt="Inside of the Dessert Delight box: Your box of happiness" draggable="false" style="position: absolute; right: 0; top: 0; width: 38%; height: 100%; object-fit: cover; border-left: 2px solid #FFFFFF;"></div></a>
             <div class="meta"><span class="no">07</span><a href="Org-dessert-delight.dc.html#packaging" style="text-decoration: none;"><span data-cms-field="desk.packaging.title">Packaging</span> →</a></div>
             <p class="sub" data-cms-field="desk.packaging.subtitle">Boxes, bags, labels</p>
           </div>
           <div class="{{p.strategy.cls}}" style="{{p.strategy.style}}">
-            <div class="part" style="width: 340px; height: 200px;"><svg viewBox="0 0 258 152" fill="none" stroke="#111111" stroke-width="1.4" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%;"><circle cx="70" cy="76" r="44"></circle><circle cx="70" cy="76" r="28"></circle><circle cx="70" cy="76" r="13" fill="#0062FF" stroke="#0062FF"></circle><path d="M70 76l100-44M70 76l116-2M70 76l100 40" stroke-dasharray="5 4"></path><path d="M190 38h50M190 58h36M190 78h46M190 98h28"></path></svg><span data-cms-field="desk.strategy.label" style="position: absolute; left: 16px; bottom: 12px; font-size: 24px; font-weight: 600; letter-spacing: -0.05em;">Nuport</span></div>
+            <a class="thumb" href="Org-nuport.dc.html" draggable="false" tabindex="-1" aria-hidden="true"><div class="part" style="width: 340px; height: 200px; background: #FFFFFF;"><img data-cms-field="desk.strategy.image" src="/_blob/52d4801e2fc749a4568ab8ba05b9b436" alt="One of the Nuport founder’s short-form videos I audited" draggable="false" style="position: absolute; left: 0; top: 0; width: 113px; height: 200px; object-fit: cover;"><div style="position: absolute; left: 133px; right: 14px; top: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 5px; color: #111111;"><span style="font-size: 10px; font-weight: 700; letter-spacing: .12em; color: #0062FF;">THE ROADMAP</span><span class="rm"><i>1</i>Funnel mix</span><span class="rm"><i>2</i>Content pillars</span><span class="rm"><i>3</i>Script system</span><span class="rm"><i>4</i>Formats</span><span class="rm"><i>5</i>Visuals</span><span data-cms-field="desk.strategy.label" style="margin-top: auto; font-size: 18px; font-weight: 600; letter-spacing: -0.05em; line-height: 1;">Nuport</span></div></div></a>
             <div class="meta"><span class="no">08</span><a href="Org-nuport.dc.html" style="text-decoration: none;"><span data-cms-field="desk.strategy.title">Strategy</span> →</a></div>
             <p class="sub" data-cms-field="desk.strategy.subtitle">Nuport</p>
           </div>
           <div class="{{p.food.cls}}" style="{{p.food.style}}">
-            <div class="part" style="width: 200px; height: 250px;"><img data-cms-field="desk.food.image" src="/_blob/9febb27f1e891b88f4b9660e0a3e6c0b" alt="Beef sizzling, a Coal and Coffee food post" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div>
-            <div class="meta"><span class="no">09</span><a href="Work-photography.dc.html" style="text-decoration: none;"><span data-cms-field="desk.food.title">Food photography</span> →</a></div>
+            <a class="thumb" href="Work-photography.dc.html" draggable="false" tabindex="-1" aria-hidden="true"><div class="part" style="width: 200px; height: 250px;"><img data-cms-field="desk.food.image" src="/_blob/9febb27f1e891b88f4b9660e0a3e6c0b" alt="Beef sizzling, a Coal and Coffee food post" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div></a>
+            <div class="meta"><span class="no">09</span><a href="Work-photography.dc.html" style="text-decoration: none;"><span data-cms-field="desk.food.title">Photography</span> →</a></div>
             <p class="sub" data-cms-field="desk.food.subtitle">Coal &amp; Coffee · Dropbeat</p>
           </div>
           <div class="{{p.carousel.cls}}" style="{{p.carousel.style}}">
-            <div class="part" style="width: 200px; height: 200px;"><div style="position: absolute; left: 40px; top: 16px; width: 150px; height: 168px; background: #0062FF;"></div><img data-cms-field="desk.carousel.image" src="/_blob/f3a5635dad04db717025be0bfa43f406" alt="First slide of a Club Gelato carousel" draggable="false" style="position: absolute; left: 14px; top: 28px; width: 150px; height: 168px; object-fit: cover; border: 1.5px solid #111111; box-sizing: border-box;"></div>
+            <a class="thumb" href="Work-branding.dc.html#carousels" draggable="false" tabindex="-1" aria-hidden="true"><div class="part" style="width: 200px; height: 200px;"><div style="position: absolute; left: 40px; top: 16px; width: 150px; height: 168px; background: #0062FF;"></div><img data-cms-field="desk.carousel.image" src="/_blob/f3a5635dad04db717025be0bfa43f406" alt="First slide of a Club Gelato carousel" draggable="false" style="position: absolute; left: 14px; top: 28px; width: 150px; height: 168px; object-fit: cover; border: 1.5px solid #111111; box-sizing: border-box;"></div></a>
             <div class="meta"><span class="no">10</span><a href="Work-branding.dc.html#carousels" style="text-decoration: none;"><span data-cms-field="desk.carousel.title">Carousels</span> →</a></div>
             <p class="sub" data-cms-field="desk.carousel.subtitle">Swipe-worthy</p>
           </div>
           <div class="{{p.cinema.cls}}" style="{{p.cinema.style}}">
-            <div class="part" style="width: 340px; height: 200px;"><video data-cms-field="desk.cinema.video" src="/_blob/39d33e7d26ec7899c2a29760a96d3f18" poster="/_blob/0d1715592d6f5c31b649605ba613d676" autoplay muted loop playsinline aria-label="Silent loop from Silhouettes" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></video><div style="position: absolute; left: 0; right: 0; top: 0; height: 22px; background: #111111;"></div><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #111111;"></div><span style="position: absolute; right: 10px; top: 5px; font-size: 10px; font-weight: 600; color: #FFFFFF; letter-spacing: .08em;">00:01:24:12</span><span style="position: absolute; left: 10px; top: 5px; font-size: 10px; font-weight: 600; color: #FF3B30; letter-spacing: .08em;">● REC</span></div>
+            <a class="thumb" href="Work-cinematography.dc.html" draggable="false" tabindex="-1" aria-hidden="true"><div class="part" style="width: 340px; height: 200px;"><video data-cms-field="desk.cinema.video" src="/_blob/39d33e7d26ec7899c2a29760a96d3f18" poster="/_blob/0d1715592d6f5c31b649605ba613d676" autoplay muted loop playsinline aria-label="Silent loop from Silhouettes" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></video><div style="position: absolute; left: 0; right: 0; top: 0; height: 22px; background: #111111;"></div><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #111111;"></div><span style="position: absolute; right: 10px; top: 5px; font-size: 10px; font-weight: 600; color: #FFFFFF; letter-spacing: .08em;">00:01:24:12</span><span style="position: absolute; left: 10px; top: 5px; font-size: 10px; font-weight: 600; color: #FF3B30; letter-spacing: .08em;">● REC</span></div></a>
             <div class="meta"><span class="no">11</span><a href="Work-cinematography.dc.html" style="text-decoration: none;"><span data-cms-field="desk.cinema.title">Cinematography</span> →</a></div>
             <p class="sub" data-cms-field="desk.cinema.subtitle"><em>Silhouettes</em>, from my gallery</p>
           </div>
@@ -172,7 +186,7 @@ a{color:inherit}a:hover{color:var(--accent)}
           <a class="otc" href="Off-the-clock.dc.html" style="left: {{cardX}}px;">
             <span style="font-size: 13px; font-weight: 600; letter-spacing: .14em; opacity: .85;">NEXT — 05</span>
             <span style="display: block; font-size: 96px; font-weight: 600; line-height: .86; letter-spacing: -0.06em;">Off the<br>clock</span>
-            <span style="display: block; font-size: 20px; line-height: 1.4; letter-spacing: -0.02em; max-width: 340px;">The person behind the work. Movies, songs and artists I love, animals, pictures, videos, and goofing around on my scooter.</span>
+            <span style="display: block; font-size: 20px; line-height: 1.4; letter-spacing: -0.02em; max-width: 340px;">The person behind the work. Things I’m up to when I’m not working.</span>
             <span style="display: flex; align-items: center; justify-content: space-between; gap: 20px;">
               <span style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em;">Come say hi →</span>
               <span class="breathe" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#FFFFFF"></circle><path d="M38 60h44M64 42l18 18-18 18" fill="none" stroke="#0062FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
@@ -320,20 +334,25 @@ class Component extends DCLogic {
       scrollRight: function(){ step(1); },
       panDown: function(e){
         if (s.mobile) return;
-        if (e.target && e.target.closest && e.target.closest('a,button,input')) return;
+        if (e.target && e.target.closest && e.target.closest('button,input,.meta a')) return;
         var w = e.currentTarget; if (!w) return;
-        self.pan = { sx: e.clientX, sy: e.clientY, sl: w.scrollLeft, moved: false, touch: e.pointerType === 'touch', el: w, onPiece: !!(e.target && e.target.closest && e.target.closest('.piece')) };
-        if (!self.pan.touch) { try { w.setPointerCapture(e.pointerId); } catch(_){} }
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        self.pan = { sx: e.clientX, sy: e.clientY, sl: w.scrollLeft, moved: false, touch: e.pointerType !== 'mouse', el: w, id: e.pointerId };
+        if (e.pointerType === 'mouse' && e.target && e.target.closest && e.target.closest('a') && e.preventDefault) e.preventDefault();
       },
       panMove: function(e){
         var pn = self.pan; if (!pn) return;
         var dx = e.clientX - pn.sx;
-        if (Math.abs(dx) > 4 || Math.abs(e.clientY - pn.sy) > 4) pn.moved = true;
+        if (!pn.moved && (Math.abs(dx) > 5 || Math.abs(e.clientY - pn.sy) > 5)) { pn.moved = true; if (!pn.touch) { try { pn.el.setPointerCapture(pn.id); } catch(_){} } }
         if (!pn.touch && pn.moved) { pn.el.scrollLeft = pn.sl - dx; if (!self.state.panning) self.setState({ panning: true }); }
       },
       panUp: function(e){
         var pn = self.pan; if (!pn) return; self.pan = null;
+        if (pn.moved && !pn.touch) { self.justPanned = true; setTimeout(function(){ self.justPanned = false; }, 50); }
         if (self.state.panning) self.setState({ panning: false });
+      },
+      panClick: function(e){
+        if (self.justPanned && e.preventDefault) { e.preventDefault(); if (e.stopPropagation) e.stopPropagation(); }
       }
     };
   }
