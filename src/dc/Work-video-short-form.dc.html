@@ -96,6 +96,20 @@ a.chip:hover{border-color:var(--accent);color:var(--accent)}
 .ttable td:first-child{width:30%;font-weight:600}
 @media (max-width:900px){.beat{grid-template-columns:minmax(0,1fr)}}
 .site[data-theme="dark"] .logo-adapt{filter:invert(1) hue-rotate(180deg)}
+.vp{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.vp-box{display:flex;flex-direction:column;gap:10px;max-width:96vw}
+.vp-bar{display:flex;align-items:center;gap:14px;color:#FFFFFF;font-size:13px}
+.vp-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp-title b{font-weight:700;margin-right:6px}
+.vp-out{color:#FFFFFF;font-weight:600;text-decoration:none;white-space:nowrap;opacity:.85}
+.vp-out:hover{opacity:1;text-decoration:underline}
+.vp-x{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#FFFFFF;font-size:22px;line-height:1;cursor:pointer;flex:none}
+.vp-frame{position:relative;background:#000;border-radius:14px;overflow:hidden;margin:0 auto}
+.vp-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vp-tall{width:min(400px,92vw,calc((100vh - 120px) * 9 / 16));aspect-ratio:9/16}
+.vp-post{width:min(420px,92vw,calc((100vh - 120px) * 0.56));aspect-ratio:9/16;background:#FFFFFF}
+.vp-wide{width:min(960px,92vw,calc((100vh - 120px) * 16 / 9));aspect-ratio:16/9}
+.vp-note{margin:0;font-size:11px;color:rgba(255,255,255,.55);text-align:center}
 </style>
 </helmet>
 <div class="site" data-theme="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; min-height: 100vh;">
@@ -156,7 +170,7 @@ a.chip:hover{border-color:var(--accent);color:var(--accent)}
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 20px; padding-top: 28px;">
         <sc-for list="{{top}}" as="v" hint-placeholder-count="6">
-          <a href="{{v.url}}" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px;">
+          <a href="{{v.url}}" target="_blank" rel="noopener noreferrer" onClick="{{v.open}}" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px;">
             <div style="{{v.poster}}">
               <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;"><span>{{v.brand}}</span><span style="opacity: .75;">{{v.platform}}</span></div>
               <div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 36px; font-weight: 600; letter-spacing: -0.05em; line-height: 1;">{{v.views}}</span><span style="font-size: 12px; opacity: .75;">views</span></div>
@@ -171,7 +185,7 @@ a.chip:hover{border-color:var(--accent);color:var(--accent)}
     <section aria-label="All videos by brand" style="padding: 96px 0 0;">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: 22px;">
         <h2 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.04em;">Everything, by brand</h2>
-        <span style="font-size: 13px; color: var(--muted);">Every card opens the original post</span>
+        <span style="font-size: 13px; color: var(--muted);">Click a card to play it here</span>
       </div>
       <div role="group" aria-label="Filter by brand" style="display: flex; gap: 6px; flex-wrap: wrap; padding-top: 20px;">
         <sc-for list="{{filters}}" as="f" hint-placeholder-count="14"><button type="button" class="tab" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}}</button></sc-for>
@@ -195,7 +209,7 @@ a.chip:hover{border-color:var(--accent);color:var(--accent)}
             <sc-for list="{{g.items}}" as="v" hint-placeholder-count="6">
               <div style="display: flex; flex-direction: column; gap: 8px;">
                 <sc-if value="{{v.linked}}" hint-placeholder-val="{{ true }}">
-                  <a href="{{v.url}}" target="_blank" rel="noopener noreferrer" aria-label="{{v.aria}}" style="text-decoration: none; display: block;">
+                  <a href="{{v.url}}" target="_blank" rel="noopener noreferrer" onClick="{{v.open}}" aria-label="{{v.aria}}" style="text-decoration: none; display: block;">
                     <div style="{{v.poster}}">
                       <div style="display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;"><span>{{v.brand}}</span><span style="opacity: .75;">{{v.platform}}</span></div>
                       <span style="font-size: 19px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em;">{{v.title}}</span>
@@ -237,6 +251,20 @@ a.chip:hover{border-color:var(--accent);color:var(--accent)}
       </div>
     </div>
   </footer>
+
+  <sc-if value="{{play}}" hint-placeholder-val="{{ false }}">
+    <div class="vp" role="dialog" aria-modal="true" aria-label="{{play.label}}" onClick="{{closeBackdrop}}">
+      <div class="vp-box">
+        <div class="vp-bar">
+          <span class="vp-title"><b>{{play.brand}}</b> {{play.title}}</span>
+          <a class="vp-out" href="{{play.url}}" target="_blank" rel="noopener noreferrer">Open on {{play.platform}} ↗</a>
+          <button type="button" class="vp-x" onClick="{{closePlay}}" aria-label="Close the video">×</button>
+        </div>
+        <div class="{{play.frameClass}}"><iframe src="{{play.src}}" title="{{play.label}}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <p class="vp-note">If it doesn’t load here, {{play.platform}} may not allow this video to play on other sites. Use “Open on {{play.platform}}”.</p>
+      </div>
+    </div>
+  </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9800}}'>
@@ -329,6 +357,18 @@ var GROUPS = [
 function platform(u){ if(!u) return ''; if(u.indexOf('tiktok')>-1) return 'TikTok'; if(u.indexOf('instagram')>-1) return 'Instagram'; if(u.indexOf('facebook')>-1) return 'Facebook'; if(u.indexOf('youtu')>-1) return 'YouTube'; if(u.indexOf('drive.google')>-1) return 'Drive'; return 'Link'; }
 function num(v){ if(!v) return 0; var s=v.replace(/,/g,''); var m=parseFloat(s); if(/M$/.test(s)) return m*1e6; if(/K$/.test(s)) return m*1e3; return m; }
 function poster(bg, fg){ return 'aspect-ratio: 9 / 16; border-radius: 10px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; background: ' + bg + '; color: ' + fg + ';'; }
+// the platform's own player for a video link, or null when it has none
+function embedOf(url){
+  if (!url) return null;
+  var m;
+  if ((m = /tiktok\.com\/@[^/]+\/video\/(\d+)/.exec(url))) return { kind: 'vp-tall', src: 'https://www.tiktok.com/player/v1/' + m[1] + '?autoplay=1&loop=1&rel=0' };
+  if ((m = /instagram\.com\/(?:p|reel|reels)\/([\w-]+)/.exec(url))) return { kind: 'vp-post', src: 'https://www.instagram.com/p/' + m[1] + '/embed/' };
+  if ((m = /(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([\w-]{6,})/.exec(url))) return { kind: 'vp-tall', src: 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1&rel=0&playsinline=1' };
+  if ((m = /drive\.google\.com\/file\/d\/([\w-]+)/.exec(url))) return { kind: 'vp-wide', src: 'https://drive.google.com/file/d/' + m[1] + '/preview' };
+  if (/facebook\.com\/share\/p\//.test(url)) return { kind: 'vp-post', src: 'https://www.facebook.com/plugins/post.php?show_text=true&width=400&href=' + encodeURIComponent(url) };
+  if (/facebook\.com\/(?:reel|share\/r|watch|[^/]+\/videos)\//.test(url)) return { kind: 'vp-tall', src: 'https://www.facebook.com/plugins/video.php?show_text=false&autoplay=1&width=400&href=' + encodeURIComponent(url) };
+  return null;
+}
 class Component extends DCLogic {
   constructor(props){ super(props); this.state = { theme: 'light', brand: 'all' }; }
   componentDidMount(){
@@ -337,16 +377,29 @@ class Component extends DCLogic {
     var dark = false; try { dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch(_){}
     var t = (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light');
     if (t !== this.state.theme) this.setState({ theme: t });
+    var self = this;
+    window.addEventListener('keydown', function(e){ if (e.key === 'Escape' && self.state.play) { self.setState({ play: null }); try { document.documentElement.style.overflow = ''; } catch(_){} } });
   }
   renderVals() {
     var s = this.state; var self = this;
+    function openFn(url, title, brand){
+      return function(e){
+        if (!e || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        var em = embedOf(url); if (!em) return;
+        e.preventDefault();
+        var pf = platform(url);
+        self.setState({ play: { src: em.src, frameClass: 'vp-frame ' + em.kind, url: url, title: title, brand: brand, platform: pf, label: title + ', ' + brand + ', playing from ' + pf } });
+        try { document.documentElement.style.overflow = 'hidden'; } catch(_){}
+      };
+    }
+    function close(){ self.setState({ play: null }); try { document.documentElement.style.overflow = ''; } catch(_){} }
     var on = 'background: var(--ink); color: var(--bg); border: 1.5px solid var(--ink);';
     var off = 'background: transparent; color: var(--ink); border: 1.5px solid var(--rule);';
     var all = []; var total = 0;
     var groups = GROUPS.map(function(g){
       var items = g[9].map(function(it){
-        var o = { brand: it[3] || g[0], title: it[0], views: it[1] || '—', url: it[2], platform: platform(it[2]), linked: !!it[2], unlinked: !it[2], poster: poster(g[5], g[6]), n: num(it[1]) };
-        o.aria = it[0] + ', ' + g[0] + (it[1] ? ', ' + it[1] + ' views' : '') + ', opens ' + o.platform;
+        var o = { open: openFn(it[2], it[0], it[3] || g[0]), brand: it[3] || g[0], title: it[0], views: it[1] || '—', url: it[2], platform: platform(it[2]), linked: !!it[2], unlinked: !it[2], poster: poster(g[5], g[6]), n: num(it[1]) };
+        o.aria = it[0] + ', ' + g[0] + (it[1] ? ', ' + it[1] + ' views' : '') + ', plays here from ' + o.platform;
         all.push(o); total++;
         return o;
       });
@@ -362,6 +415,9 @@ class Component extends DCLogic {
       theme: s.theme, isDark: s.theme === 'dark', isLight: s.theme !== 'dark',
       themeLabel: s.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
       toggleTheme: function(){ var t = self.state.theme === 'dark' ? 'light' : 'dark'; self.setState({ theme: t }); try { window.localStorage.setItem('mekanik-theme', t); } catch(_){} },
+      play: s.play || null,
+      closePlay: close,
+      closeBackdrop: function(e){ if (e && e.target === e.currentTarget) close(); },
       top: top, filters: filters, totalCount: total, brandCount: GROUPS.length + 4,
       groups: s.brand === 'all' ? groups : groups.filter(function(g){ return g.key === s.brand; })
     };
