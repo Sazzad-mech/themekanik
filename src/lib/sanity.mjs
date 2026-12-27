@@ -6,7 +6,8 @@ const QUERY = `{
   "timeline": *[_id == "timeline"][0].entries[]{ kind, kindLabel, when, org, role, "logo": logo.asset->url, initials, points, note, links[]{ label, href } },
   "shortForm": *[_id == "shortForm"][0].groups[]{ name, page, "logo": logo.asset->url, logoAdapts, logoHeight, background, text, through, note, videos[]{ title, views, url, "thumbnail": thumbnail.asset->url } },
   "strays": *[_id == "strays"][0].items[]{ "photo": photo.asset->url, "video": video.asset->url, alt, line },
-  "desk": *[_id == "desk"][0]
+  "desk": *[_id == "desk"][0],
+  "cv": *[_id == "settings"][0].cv.asset->url
 }`;
 const DESK_ASSETS = `*[_type in ["sanity.imageAsset", "sanity.fileAsset"] && _id in $ids]{ _id, url }`;
 
@@ -42,6 +43,8 @@ export async function loadContent() {
         }
       }
     }
+    // the CV: downloads with a proper file name
+    if (d.cv) fields['site.cv'] = d.cv + '?dl=Sazzad-Rahman-CV.pdf';
     const galleries = {};
     for (const g of d.galleries || []) {
       galleries[g.key] = (g.items || []).filter((i) => i && (i.image || i.video)).map((i) => ({ ...i, image: sized(i.image) }));

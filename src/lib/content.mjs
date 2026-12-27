@@ -113,6 +113,8 @@ function applyFields(ast, fields) {
         if (n[0] === 'img') {
           if (fields[f]) { n[1].src = fields[f]; delete n[1].srcset; }
           if (fields[f + 'Alt']) n[1].alt = fields[f + 'Alt'];
+        } else if (n[0] === 'a') {
+          if (fields[f]) n[1].href = fields[f];
         } else if (n[0] === 'video') {
           if (fields[f]) n[1].src = fields[f];
           if (fields[f + 'Still']) n[1].poster = fields[f + 'Still'];

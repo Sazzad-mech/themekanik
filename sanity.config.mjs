@@ -3,7 +3,7 @@ import { structureTool } from 'sanity/structure';
 import { schemaTypes } from './sanity/schemas.js';
 import { projectId, dataset } from './sanity.env.mjs';
 
-const SINGLETONS = ['desk', 'timeline', 'shortForm', 'strays'];
+const SINGLETONS = ['desk', 'timeline', 'shortForm', 'strays', 'settings'];
 
 // the Studio's sidebar, one entry per page of the site
 const structure = (S) => {
@@ -14,7 +14,7 @@ const structure = (S) => {
   const page = (title, items) => S.listItem().title(title).id(title.toLowerCase().replace(/\W+/g, '-')).child(S.list().title(title).items(items));
   return S.list().title('Pages').items([
     page('Home', [single('Desk cards', 'desk')]),
-    single('Where I’ve worked', 'timeline'),
+    page('Where I’ve worked', [single('Timeline', 'timeline'), single('CV', 'settings')]),
     S.listItem().title('Posters').id('posters').child(galleries('Posters', 'Posters')),
     S.listItem().title('Photography').id('photography').child(galleries('Photography', 'Photography')),
     S.listItem().title('Cinematography').id('cinematography').child(galleries('Cinematography', 'Cinematography')),

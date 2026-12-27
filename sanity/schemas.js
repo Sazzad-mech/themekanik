@@ -140,3 +140,13 @@ export const desk = defineType({
   preview: { prepare: () => ({ title: 'Desk cards' }) },
 });
 schemaTypes.push(desk);
+
+// ---- one-off settings: the CV ----
+export const settings = defineType({
+  name: 'settings', title: 'CV', type: 'document',
+  fields: [
+    defineField({ name: 'cv', title: 'CV (PDF)', type: 'file', options: { accept: 'application/pdf' }, description: 'The “Download my CV” button on Where I’ve worked. Upload a new PDF here and publish to replace it.' }),
+  ],
+  preview: { prepare: () => ({ title: 'CV' }) },
+});
+schemaTypes.push(settings);
