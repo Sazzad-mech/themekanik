@@ -2,6 +2,10 @@
 import { ROUTES, buildPage, readTemplate } from '../lib/build-page.mjs';
 import { loadContent } from '../lib/sanity.mjs';
 import { fetchThumbs } from '../lib/thumbs.mjs';
+import fs from 'node:fs';
+// covers saved by hand (src/covers.json, files in public/covers) win over fetched ones;
+// a cover uploaded in the Studio wins over both
+const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return {}; } };
 
 export async function getStaticPaths() {
   return ROUTES.map((r) => ({ params: { slug: r.path === '/' ? undefined : r.path.slice(1) }, props: { file: r.file } }));
@@ -13,7 +17,11 @@ if (Astro.props.file === 'Work-video-short-form') {
   const groups = content && content.shortForm && content.shortForm.length
     ? content.shortForm.map((g) => (g.videos || []).map((v) => v.url))
     : new Function('DCLogic', readTemplate('Work-video-short-form').script + ';return GROUPS')(class {}).map((g) => g[9].map((v) => v[2]));
-  extra.THUMBS = await fetchThumbs(groups.flat());
+  const saved = readJson('src/covers.json');
+  const fetched = await fetchThumbs(groups.flat().filter((u) => !saved[u]));
+  extra.THUMBS = { ...fetched, ...saved };
+  // Facebook share links, resolved to the reel they open, so the player can embed them
+  extra.LINKS = readJson('src/video-links.json');
 }
 const { head, body } = buildPage(Astro.props.file, content, extra);
 ---

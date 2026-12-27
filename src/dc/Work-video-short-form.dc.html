@@ -343,6 +343,7 @@ var THUMBS = (typeof THUMBS !== 'undefined' && THUMBS) || {};
 // the platform's own player for a video link, or null when it has none
 function embedOf(url){
   if (!url) return null;
+  if (typeof LINKS !== 'undefined' && LINKS && LINKS[url]) url = LINKS[url];
   var m;
   if ((m = /tiktok\.com\/@[^/]+\/video\/(\d+)/.exec(url))) return { kind: 'vp-tall', src: 'https://www.tiktok.com/player/v1/' + m[1] + '?autoplay=1&loop=1&rel=0' };
   if ((m = /instagram\.com\/(?:p|reel|reels)\/([\w-]+)/.exec(url))) return { kind: 'vp-post', src: 'https://www.instagram.com/p/' + m[1] + '/embed/' };
