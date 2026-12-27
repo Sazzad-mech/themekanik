@@ -157,7 +157,7 @@ export function applyContent(file, ast, script, content) {
   if (file === 'Work-video-short-form' && content.shortForm && content.shortForm.length) {
     script = setVar(script, 'GROUPS', content.shortForm.map((g) => [
       g.name || '', g.page || '', g.logo || '', g.logoAdapts ? 1 : 0, g.logoHeight || 0, g.background || '#111111', g.text || '#FFFFFF',
-      g.through || '', g.note || '', (g.videos || []).map((v) => [v.title || '', v.views || '', v.url || '']),
+      g.through || '', g.note || '', (g.videos || []).map((v) => [v.title || '', v.views || '', v.url || '', '', v.thumbnail || '']),
     ]));
   }
   if (file === 'Off-the-clock' && content.strays && content.strays.length) {

@@ -4,7 +4,7 @@ import { projectId, dataset, apiVersion } from '../../sanity.env.mjs';
 const QUERY = `{
   "galleries": *[_type == "gallery" && defined(key)]{ key, "items": items[]{ alt, caption, "image": image.asset->url, "video": video.asset->url } },
   "timeline": *[_id == "timeline"][0].entries[]{ kind, kindLabel, when, org, role, "logo": logo.asset->url, initials, points, note, links[]{ label, href } },
-  "shortForm": *[_id == "shortForm"][0].groups[]{ name, page, "logo": logo.asset->url, logoAdapts, logoHeight, background, text, through, note, videos[]{ title, views, url } },
+  "shortForm": *[_id == "shortForm"][0].groups[]{ name, page, "logo": logo.asset->url, logoAdapts, logoHeight, background, text, through, note, videos[]{ title, views, url, "thumbnail": thumbnail.asset->url } },
   "strays": *[_id == "strays"][0].items[]{ "photo": photo.asset->url, "video": video.asset->url, alt, line },
   "desk": *[_id == "desk"][0]
 }`;
@@ -50,7 +50,7 @@ export async function loadContent() {
       fields,
       galleries,
       timeline: (d.timeline || []).map((e) => ({ ...e, logo: sized(e.logo, 200) })),
-      shortForm: (d.shortForm || []).map((g) => ({ ...g, logo: sized(g.logo, 400) })),
+      shortForm: (d.shortForm || []).map((g) => ({ ...g, logo: sized(g.logo, 400), videos: (g.videos || []).map((v) => ({ ...v, thumbnail: sized(v.thumbnail, 540) })) })),
       strays: (d.strays || []).map((s) => ({ ...s, photo: sized(s.photo, 1400) })),
     };
     console.log(`[sanity] loaded ${Object.keys(galleries).length} galleries, ${cached.timeline.length} timeline entries, ${cached.shortForm.length} video groups, ${cached.strays.length} strays`);

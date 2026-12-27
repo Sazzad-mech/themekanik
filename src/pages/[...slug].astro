@@ -1,12 +1,21 @@
 ---
-import { ROUTES, buildPage } from '../lib/build-page.mjs';
+import { ROUTES, buildPage, readTemplate } from '../lib/build-page.mjs';
 import { loadContent } from '../lib/sanity.mjs';
+import { fetchThumbs } from '../lib/thumbs.mjs';
 
 export async function getStaticPaths() {
   return ROUTES.map((r) => ({ params: { slug: r.path === '/' ? undefined : r.path.slice(1) }, props: { file: r.file } }));
 }
 const content = await loadContent();
-const { head, body } = buildPage(Astro.props.file, content);
+const extra = {};
+if (Astro.props.file === 'Work-video-short-form') {
+  // every video link on the page, from Sanity or from the template
+  const groups = content && content.shortForm && content.shortForm.length
+    ? content.shortForm.map((g) => (g.videos || []).map((v) => v.url))
+    : new Function('DCLogic', readTemplate('Work-video-short-form').script + ';return GROUPS')(class {}).map((g) => g[9].map((v) => v[2]));
+  extra.THUMBS = await fetchThumbs(groups.flat());
+}
+const { head, body } = buildPage(Astro.props.file, content, extra);
 ---
 <html lang="en">
 <head><Fragment set:html={head} /></head>

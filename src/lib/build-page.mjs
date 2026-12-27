@@ -66,12 +66,15 @@ export function readTemplate(file) {
   };
 }
 
-export function buildPage(file, content) {
+export function buildPage(file, content, extra = {}) {
   const route = BY_FILE[file];
   let { title, helmet, ast, script } = readTemplate(file);
 
   // content from Sanity, when it is set up
   ({ ast, script } = applyContent(file, ast, script, content));
+
+  // values worked out at build time (e.g. video covers), set before the page's logic runs
+  for (const [k, v] of Object.entries(extra)) script = `var ${k} = ${JSON.stringify(v)};\n` + script;
 
   // internal links -> site routes
   const relink = (nodes) => nodes.map((n) => {

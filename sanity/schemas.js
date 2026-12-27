@@ -53,8 +53,9 @@ export const shortVideo = defineType({
     defineField({ name: 'title', title: 'Title', type: 'string', validation: (r) => r.required() }),
     defineField({ name: 'views', title: 'Views', type: 'string', description: 'For example: 9.1M or 540K. Leave empty if unknown.' }),
     defineField({ name: 'url', title: 'Link', type: 'url', description: 'TikTok, Instagram, Facebook or YouTube link.' }),
+    defineField({ name: 'thumbnail', title: 'Cover', type: 'image', description: 'Optional. TikTok, YouTube and most Instagram covers are fetched by themselves; Facebook ones need uploading here (a screenshot works).' }),
   ],
-  preview: { select: { title: 'title', subtitle: 'views' } },
+  preview: { select: { title: 'title', subtitle: 'views', media: 'thumbnail' } },
 });
 
 export const videoGroup = defineType({

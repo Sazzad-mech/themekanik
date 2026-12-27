@@ -162,25 +162,6 @@ a.chip:hover{border-color:var(--accent);color:var(--accent)}
       <p style="margin: 18px 0 0; font-size: 12px; color: var(--muted); max-width: 820px;">View counts were noted at different times and mostly count one platform only, so the real totals are higher. Videos without a number are marked “—”.</p>
     </section>
 
-    <!-- BIGGEST -->
-    <section aria-label="Biggest hits" style="padding: 88px 0 0;">
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: 22px;">
-        <h2 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.04em;">The biggest hits</h2>
-        <span style="font-size: 13px; color: var(--muted);">Sorted by views</span>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 20px; padding-top: 28px;">
-        <sc-for list="{{top}}" as="v" hint-placeholder-count="6">
-          <a href="{{v.url}}" target="_blank" rel="noopener noreferrer" onClick="{{v.open}}" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px;">
-            <div style="{{v.poster}}">
-              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;"><span>{{v.brand}}</span><span style="opacity: .75;">{{v.platform}}</span></div>
-              <div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 36px; font-weight: 600; letter-spacing: -0.05em; line-height: 1;">{{v.views}}</span><span style="font-size: 12px; opacity: .75;">views</span></div>
-              <div style="display: flex; align-items: center; gap: 10px;"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid currentColor; display: flex; align-items: center; justify-content: center; flex: none;"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg></span><span style="font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em;">{{v.title}}</span></div>
-            </div>
-          </a>
-        </sc-for>
-      </div>
-    </section>
-
     <!-- ALL, BY BRAND -->
     <section aria-label="All videos by brand" style="padding: 96px 0 0;">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: 22px;">
@@ -356,7 +337,9 @@ var GROUPS = [
 ];
 function platform(u){ if(!u) return ''; if(u.indexOf('tiktok')>-1) return 'TikTok'; if(u.indexOf('instagram')>-1) return 'Instagram'; if(u.indexOf('facebook')>-1) return 'Facebook'; if(u.indexOf('youtu')>-1) return 'YouTube'; if(u.indexOf('drive.google')>-1) return 'Drive'; return 'Link'; }
 function num(v){ if(!v) return 0; var s=v.replace(/,/g,''); var m=parseFloat(s); if(/M$/.test(s)) return m*1e6; if(/K$/.test(s)) return m*1e3; return m; }
-function poster(bg, fg){ return 'aspect-ratio: 9 / 16; border-radius: 10px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; background: ' + bg + '; color: ' + fg + ';'; }
+function poster(bg, fg, thumb){ return 'aspect-ratio: 9 / 16; border-radius: 10px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; background: ' + (thumb ? 'linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 45%, rgba(0,0,0,.8) 100%), url("' + thumb + '") center / cover no-repeat, ' + bg + '; color: #FFFFFF; text-shadow: 0 1px 6px rgba(0,0,0,.45);' : bg + '; color: ' + fg + ';'); }
+// covers fetched when the site is built: { video link: image }
+var THUMBS = (typeof THUMBS !== 'undefined' && THUMBS) || {};
 // the platform's own player for a video link, or null when it has none
 function embedOf(url){
   if (!url) return null;
@@ -398,7 +381,7 @@ class Component extends DCLogic {
     var all = []; var total = 0;
     var groups = GROUPS.map(function(g){
       var items = g[9].map(function(it){
-        var o = { open: openFn(it[2], it[0], it[3] || g[0]), brand: it[3] || g[0], title: it[0], views: it[1] || '—', url: it[2], platform: platform(it[2]), linked: !!it[2], unlinked: !it[2], poster: poster(g[5], g[6]), n: num(it[1]) };
+        var o = { open: openFn(it[2], it[0], it[3] || g[0]), brand: it[3] || g[0], title: it[0], views: it[1] || '—', url: it[2], platform: platform(it[2]), linked: !!it[2], unlinked: !it[2], poster: poster(g[5], g[6], it[4] || THUMBS[it[2]]), n: num(it[1]) };
         o.aria = it[0] + ', ' + g[0] + (it[1] ? ', ' + it[1] + ' views' : '') + ', plays here from ' + o.platform;
         all.push(o); total++;
         return o;
