@@ -52,7 +52,7 @@ const GALLERIES = {
   'posters-starbase': ['Posters · Starbase', 'Posters'], 'posters-sbl': ['Posters · Startup Bangladesh', 'Posters'], 'posters-personal': ['Posters · Just for me', 'Posters'],
   'photography-beat': ['Photography · Beat the Heat', 'Photography'], 'photography-slow': ['Photography · Slow mornings', 'Photography'],
   'photography-menu': ['Photography · The menu', 'Photography'], 'photography-drop': ['Photography · Dropbeat Clothing', 'Photography'],
-  'cinema-opener': ['Cinematography · Opening clip', 'Cinematography'], 'cinema-wide': ['Cinematography · Wide', 'Cinematography'], 'cinema-tall': ['Cinematography · Tall', 'Cinematography'],
+  'cinema-wide': ['Cinematography · Wide', 'Cinematography'], 'cinema-tall': ['Cinematography · Tall', 'Cinematography'],
   'otc-photos-warm': ['Off the clock · Photos · Warm', 'Off the clock'], 'otc-photos-fog': ['Off the clock · Photos · Fog', 'Off the clock'],
   'otc-photos-night': ['Off the clock · Photos · Night', 'Off the clock'], 'otc-photos-blue': ['Off the clock · Photos · Blue', 'Off the clock'],
   'otc-films-favourites': ['Off the clock · Movies · The two favourites', 'Off the clock'], 'otc-films-wall': ['Off the clock · Movies · The wall', 'Off the clock'],
